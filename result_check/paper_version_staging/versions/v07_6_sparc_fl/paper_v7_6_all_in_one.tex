@@ -77,7 +77,8 @@ lightweight server-side detector that uses only the models clients
 return. In each audit cycle the server compares every client's update
 norm and layer profile with those of its peers, and removes a client only
 when the same statistic singles it out in two audit slots and again in a
-later cycle; unconfirmed suspicion leads only to temporary quarantine.
+later cycle. A client under unconfirmed suspicion is only quarantined
+temporarily.
 The audit slots carry the ordinary global model, so detection needs no
 extra communication, client computation or auxiliary model. On MNIST and
 CIFAR-10 with IID and non-IID data and four free-rider strategies at 30\%
