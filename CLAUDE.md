@@ -97,3 +97,15 @@ Add a dated line here at the end of each working session so the next session
   Open: CIFAR-10 IID oracle runs were still running (table shows "--"; rerun
   the refresh with a later cutoff when done); response letter not yet updated
   for v7.6; v7.5/v7.6 commits not yet pushed to GitHub.
+- 2026-11-29 (later): Second pass on v7.6 after review feedback.
+  - The abstract leads with ordinary dispatch. It gives no raw counts, no
+    failure list and no semicolons; the validator enforces this.
+  - Three contributions instead of four.
+  - Slots A/B are now defined as labels on rounds: under ordinary dispatch a
+    slot's peers span up to five global models.
+  - The challenge equation moved to the setup.
+  - Narrowed claims: the oracle is a reference, not a bound; norm/profile is a
+    trade-off; the median/MAD comparison is one round only.
+  - Not done (optional, need approval): ordinary-dispatch repetitions 2–3
+    (64 runs) and a repeated median/MAD baseline. The CIFAR-10 IID oracle runs
+    have not started yet.
