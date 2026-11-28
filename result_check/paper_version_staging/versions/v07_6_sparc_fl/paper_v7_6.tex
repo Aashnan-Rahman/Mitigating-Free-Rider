@@ -388,8 +388,9 @@ deviation (MAD) of the peer norms,
  z_i^{n,a}=\frac{r_i^a-m_i^a}{d_i^a/\Phi^{-1}(0.75)},
 \end{equation}
 where the factor $\Phi^{-1}(0.75)$ normalizes the MAD without assuming
-normal updates. With $\widetilde p_{-i}^a$ the coordinatewise peer median
-profile, $\rho_i^a=\|p_i^a-\widetilde p_{-i}^a\|_2$, and $\mu_i^a$,
+normal updates. With $\widetilde p_{-i}^a$ the coordinatewise median of
+the peers' profiles~\eqref{eq:profile},
+$\rho_i^a=\|p_i^a-\widetilde p_{-i}^a\|_2$, and $\mu_i^a$,
 $\delta_i^a$ the median and MAD of the peers' distances to the same
 reference,
 \begin{equation}\label{eq:profile-score}
@@ -461,8 +462,9 @@ $g>I_U$ and
  \quad\text{or}\quad
  \frac{I_U}{|\mathcal U|-1}<\frac{I_V}{|\mathcal V|-1},
 \end{equation}
-with the individual distance above the peer median. Both tests ask that
-the cohort be separated from its peers by more than its own spread, a
+with the individual distance above the peer median. Both
+tests,~\eqref{eq:norm-certificate} and~\eqref{eq:profile-certificate},
+ask that the cohort be separated from its peers by more than its own spread, a
 geometric criterion rather than a calibrated test. The same statistic
 must certify a client in both slots. Each client receives one cycle
 outcome, $\mathsf{strong}$, $\mathsf{unresolved}$ or $\mathsf{clear}$
@@ -643,8 +645,8 @@ scheduling, feature preparation and decisions, averaged
 \TimingMnistAuditingMs{}~ms per round on MNIST and
 \TimingCifarAuditingMs{}~ms on CIFAR-10, or 0.58\% and 0.89\% of all
 per-round computation. These runs used challenge dispatch; ordinary
-dispatch skips challenge construction (1.8 and 18~ms), so its checking
-is slightly cheaper. STD-DAGMM's checking, dominated by fitting its
+dispatch skips constructing the challenges in~\eqref{eq:trap} (1.8 and
+18~ms), so its checking is slightly cheaper. STD-DAGMM's checking, dominated by fitting its
 autoencoder, took \TimingMnistDetector{} and \TimingCifarDetector{}~s per
 round, 75 and 54 times longer: SPARC-FL needs about 98\% less checking
 time. STD-DAGMM flagged no free rider in these runs
@@ -808,8 +810,8 @@ $M$ audit cycles and $A$ sparse audits, total detector work is
 \begin{equation}\label{eq:detector-work}
 \mathcal W_{\rm det}=O\bigl(TNP+(M+A)\bigl[N^2(L+\log N)+B(N+K)\bigr]\bigr).
 \end{equation}
-The detector is linear in model size and quadratic in client count, and
-no auxiliary model is trained. Working state is $O(NL+BN+BK)$ plus $O(N)$
+By~\eqref{eq:detector-work}, the detector is linear in model size and
+quadratic in client count, and no auxiliary model is trained. Working state is $O(NL+BN+BK)$ plus $O(N)$
 counters and fingerprints; challenge dispatch adds $O(P)$ for the two
 stored challenges, which ordinary dispatch does not need. Communication
 is the $O(NP)$ per round of FedAvg (Supplementary Tables S3--S4).
