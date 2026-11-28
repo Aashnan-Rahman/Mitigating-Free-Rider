@@ -1,0 +1,2257 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{iftex}
+\ifPDFTeX
+\else
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}
+\fi
+\usepackage{amsmath,amssymb,booktabs,array,multirow,enumitem,algorithm,algpseudocode,microtype,graphicx,pgfplots,placeins}
+\usepackage{cite}
+\usepackage{tikz,adjustbox}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={SPARC-FL: Lightweight Free-Rider Detection in Federated Learning Using Only Returned Models},pdfauthor={Aashnan Rahman},pdfkeywords={federated learning,free-rider detection,lightweight detection,robust statistics}}
+\pgfplotsset{compat=1.18}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 3pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt plus 1fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@dblfpsep}{8pt plus 1fil}
+\setlength{\@dblfpbot}{0pt plus 1fil}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{1.6ex plus .3ex}{0.8ex}{\normalfont\normalsize\centering\scshape}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{1.4ex plus .3ex}{0.6ex}{\normalfont\normalsize\itshape}}
+\makeatother
+\usepgfplotslibrary{groupplots,fillbetween}
+\definecolor{honestblue}{HTML}{2878A5}
+\definecolor{riderorange}{HTML}{D66B27}
+\definecolor{baitteal}{HTML}{187F8C}
+\definecolor{comparisongray}{HTML}{6C7078}
+\definecolor{ordinaryblue}{HTML}{2A78D6}
+\definecolor{challengeaqua}{HTML}{1BAF7A}
+\definecolor{removal}{HTML}{A33333}
+\definecolor{fr1col}{HTML}{0072B2}
+\definecolor{fr2col}{HTML}{009E73}
+\definecolor{fr3col}{HTML}{E69F00}
+\definecolor{fr4col}{HTML}{CC79A7}
+\providecommand*{\algorithmautorefname}{Algorithm}
+
+
+
+
+
+
+
+\title{SPARC-FL: Lightweight Free-Rider Detection in Federated Learning Using Only Returned Models}
+\author{Aashnan~Rahman\\{\normalsize Department of Computer Science and Engineering\\Islamic University of Technology}}
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}
+
+\begin{abstract}
+\bfseries
+A free rider in federated learning returns a model it never trained, yet
+receives every new global model. Existing detectors fit auxiliary models,
+collect extra client reports or plant canaries in client training, which
+makes detection expensive or changes the protocol. We present SPARC-FL, a
+lightweight server-side detector that uses only the models clients
+return. In each audit cycle the server compares every client's update
+norm and layer profile with those of its peers, and removes a client only
+when the same statistic singles it out in two audit slots and again in a
+later cycle; unconfirmed suspicion leads only to temporary quarantine.
+The audit slots carry the ordinary global model, so detection needs no
+extra communication, client computation or auxiliary model. On MNIST and
+CIFAR-10 with IID and non-IID data and four free-rider strategies at 30\%
+and 40\% prevalence, SPARC-FL removed all 3,360 free riders in
+96 runs with 99.91\% precision. With ordinary
+audit slots it removed all 1,120 free riders and no honest client,
+and final accuracy stayed within 0.35 percentage points of an
+oracle that excludes free riders before training, whereas undefended
+aggregation lost up to 2.73 points. Server-side checking
+took 0.22~s per round on MNIST and 0.79~s on CIFAR-10 with 100 clients,
+under 1\% of per-round computation and about 98\% less than the
+autoencoder-based STD-DAGMM detector. Detection requires at least 10\%
+free riders, fails under extreme label skew, and can be evaded by
+attackers with oracle knowledge of honest update norms.
+\end{abstract}
+
+\begin{IEEEkeywords}
+federated learning, free-rider detection, lightweight detection, peer
+auditing, robust statistics
+\end{IEEEkeywords}
+
+\section{Introduction}
+Federated learning (FL) lets clients train a shared model without handing
+over their data. In each round the server sends the current global model,
+clients update it on local data, and the server aggregates the returned
+updates~\cite{mcmahan2017communication}. The arrangement relies on every
+client doing the local training it is credited with, which the server
+cannot observe directly.
+
+A free rider exploits this. Unlike poisoning or backdoor attacks, which
+aim to damage the global
+model~\cite{kairouz2021advances,bagdasaryan2020backdoor}, a free rider
+wants the shared model without paying for
+training~\cite{lin2019freeriders,fraboni2021freerider}. It returns the
+model it received, a noisy copy, or an update assembled from earlier
+global models. Such responses rarely break training, so defenses aimed at
+harmful updates can miss them, yet they shift the training burden onto
+honest clients, can lower accuracy, and reward clients who contribute
+nothing (Figure~\ref{fig:free-rider-attack}).
+
+\begin{figure}[!t]
+\centering
+
+% BEGIN SOURCE: figures/free_rider_attack.tex (embedded vector drawing)
+\adjustbox{max width=\columnwidth}{\begingroup
+% BEGIN SOURCE: figures/diagram_style.tex
+
+\pgfplotsset{compat=1.18}
+\definecolor{challenge}{HTML}{187F8C}
+\definecolor{removal}{HTML}{A33333}
+\definecolor{honestblue}{HTML}{2878A5}
+\definecolor{riderorange}{HTML}{D66B27}
+\tikzset{
+ every picture/.style={font=\normalfont\fontsize{11}{13}\selectfont},
+ process/.style={rectangle,draw=black!65,line width=.5pt,
+   align=center,minimum height=.85cm,inner sep=6pt},
+ state/.style={process,rounded corners=5pt,minimum height=.9cm},
+ flow/.style={-{Latex[length=2.2mm]},draw=black!65,line width=.6pt},
+ feedback/.style={flow,dashed},
+ note/.style={align=center,font=\normalfont\fontsize{10.5}{12}\selectfont},
+ trap/.style={process,draw=challenge,text=challenge}
+}
+
+% END SOURCE: figures/diagram_style.tex
+
+\definecolor{sharedmodel}{HTML}{7040B0}
+\definecolor{honest}{HTML}{2878A5}
+\definecolor{rider}{HTML}{D66B27}
+
+\begin{tikzpicture}[font=\fontsize{10}{12}\selectfont,
+ sent/.style={flow,draw=sharedmodel},
+ trained/.style={flow,draw=honest},
+ fabricated/.style={flow,draw=rider,dashed},
+ card/.style={draw=black!45,rounded corners=3pt,line width=.6pt,
+ minimum width=2.4cm,minimum height=2.7cm},
+ key/.style={font=\fontsize{9}{11}\selectfont,anchor=west}]
+\node[draw=black!60,rounded corners=3pt,minimum width=8.3cm,
+ minimum height=1.8cm,line width=.65pt] (server) at (2.9,0) {};
+\node[font=\bfseries\fontsize{11}{13}\selectfont] at (2.7,.48) {Federated server};
+\node[font=\fontsize{9.5}{11}\selectfont] at (2.7,-.02) {Broadcast global model};
+\node[font=\fontsize{9.5}{11}\selectfont] at (2.9,-.59)
+ {Aggregate returned local models};
+\foreach \y in {-.16,.12,.40} {
+ \draw[black!60,rounded corners=.5pt] (-.85,\y-.09) rectangle (.35,\y+.09);
+ \fill[honest] (-.68,\y) circle (.025);
+ \draw[black!40] (-.5,\y)--(.17,\y);
+}
+\foreach \yy in {-.2,.32} { \foreach \zz in {-.3,.06,.42} {
+ \draw[sharedmodel!45,line width=.4pt] (5.05,\yy)--(5.68,\zz);
+ \draw[sharedmodel!45,line width=.4pt] (5.68,\zz)--(6.31,\yy);
+}}
+\foreach \xx/\yy in {5.05/-.2,5.05/.32,5.68/-.3,5.68/.06,5.68/.42,6.31/-.2,6.31/.32}
+ \fill[sharedmodel] (\xx,\yy) circle (.035);
+\foreach \xx/\id in {0/1,2.9/2} {
+ \begin{scope}[shift={(\xx,-3.5)}]
+  \node[card,draw=honest!75,fill=honest!3] {};
+  \node[font=\bfseries,text=honest] at (0,.98) {Honest \id};
+  \draw[honest,line width=.6pt] (-.93,-.05)--(-.93,.40)
+   arc[start angle=180,end angle=360,x radius=.23,y radius=.08]
+   --(-.47,-.05) arc[start angle=0,end angle=-180,x radius=.23,y radius=.08];
+  \draw[honest,line width=.6pt] (-.70,.40) ellipse[x radius=.23,y radius=.08];
+  \draw[black!65,rounded corners=1pt,line width=.6pt] (-.27,-.12) rectangle (.91,.56);
+  \draw[black!65,line width=.6pt] (-.38,-.22)--(1.02,-.22)--(.88,-.34)--(-.24,-.34)--cycle;
+  \begin{scope}[shift={(.32,.22)},x=.85cm,y=.7cm]
+   \foreach \a in {-.3,.3} { \foreach \b in {-.4,0,.4} {
+    \draw[honest!55,line width=.4pt] (-.45,\a)--(0,\b);
+    \draw[honest!55,line width=.4pt] (0,\b)--(.45,\a);
+   }}
+   \foreach \nx/\ny in {-.45/-.3,-.45/.3,0/-.4,0/0,0/.4,.45/-.3,.45/.3}
+    \fill[honest] (\nx,\ny) circle[radius=1pt];
+  \end{scope}
+  \node[font=\fontsize{9.5}{11}\selectfont] at (0,-.78) {Local training};
+ \end{scope}
+}
+\begin{scope}[shift={(5.8,-3.5)}]
+ \node[card,draw=rider!80,fill=rider!4] {};
+ \node[font=\bfseries,text=rider] at (0,.98) {Free rider};
+ \draw[black!65,rounded corners=1pt,line width=.6pt] (-.72,-.12) rectangle (.72,.56);
+ \draw[black!65,line width=.6pt] (-.85,-.22)--(.85,-.22)--(.70,-.34)--(-.70,-.34)--cycle;
+ \node[text=rider] at (0,.22) {$\widehat w_{t,i}$};
+ \node[font=\fontsize{9.5}{11}\selectfont,align=center] at (0,-.78) {Skips local\\training};
+\end{scope}
+\foreach \xx in {0,2.9,5.8} {
+ \draw[sent] (\xx-.16,-.90)--(\xx-.16,-2.15);
+ \node[font=\fontsize{10}{12}\selectfont,text=sharedmodel,anchor=east]
+  at (\xx-.31,-1.5) {$w_t$};
+}
+\foreach \xx in {0,2.9} \draw[trained] (\xx+.16,-2.15)--(\xx+.16,-.90);
+\draw[fabricated] (5.96,-2.15)--(5.96,-.90);
+\draw[sent] (-1.05,-5.35)--(-.40,-5.35);
+\node[key,text=sharedmodel] at (-.25,-5.35) {Global model};
+\draw[trained] (-.40,-5.91)--(-1.05,-5.91);
+\node[key,text=honest] at (-.25,-5.91) {Trained local model};
+\draw[fabricated] (-.40,-6.47)--(-1.05,-6.47);
+\node[key,text=rider] at (-.25,-6.47) {Fabricated local model};
+\draw[honest,line width=.55pt] (4.15,-6.08)--(4.15,-5.66)
+ arc[start angle=180,end angle=360,x radius=.23,y radius=.08]
+ --(4.61,-6.08) arc[start angle=0,end angle=-180,x radius=.23,y radius=.08];
+\draw[honest,line width=.55pt] (4.38,-5.66) ellipse[x radius=.23,y radius=.08];
+\node[key] at (4.82,-5.91) {Local data};
+\end{tikzpicture}
+
+
+\endgroup}
+% END SOURCE: figures/free_rider_attack.tex
+
+\caption{Free riding in federated learning. The server broadcasts the
+global model. Honest clients return locally trained models, while a free
+rider returns a fabricated model without local training.}
+\label{fig:free-rider-attack}
+\end{figure}
+
+Detecting free riders is hard because unusual updates are not unique to
+them: honest clients differ in data volume, class mix and trajectory,
+especially under non-IID data~\cite{kairouz2021advances}. Existing
+detectors cope by adding machinery. STD-DAGMM fits an autoencoder and a
+Gaussian mixture to full update vectors every
+round~\cite{lin2019freeriders}; FRIDA has honest clients train on
+server-supplied canaries or infers properties of client
+data~\cite{recasens2026frida}; WEF-Defense and FRAD rely on
+client-computed or client-reported
+information~\cite{chen2022wef,wang2024frad}; PASS has clients evaluate one
+another's models~\cite{wang2024pass}. This machinery costs server time and
+memory, adds client work, or changes what clients reveal. A detector that
+runs every round on a server already coordinating many clients should
+instead be \emph{lightweight}: cheap to compute, small in state, and
+invisible to honest clients.
+
+We propose \emph{SPARC-FL} (Statistical Peer Auditing with Repeated
+Confirmation), a detector built only from the models clients return. Two
+inexpensive statistics, the update norm and the way that norm is spread
+across layers, are compared within groups of peers that answered the same
+audit slot. A fabricated update tends to stand apart from trained ones in
+one of the two. Because a single anomaly may simply reflect an unusual
+honest client, SPARC-FL removes a client only when the same statistic
+singles it out in two slots and again in a later cycle, and it limits
+unconfirmed suspicion to a quarantine that expires.
+
+Our evaluation measures what matters for such a detector: whether it
+removes free riders without removing honest clients, whether the
+resulting model is as accurate as one trained without free riders, and
+what the detection costs. It covers two datasets, IID and non-IID data,
+four free-rider strategies and two prevalences, followed by ablations
+that remove one component at a time and stress tests that probe the
+method's limits.
+
+\noindent Our contributions are:
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]
+\item \textbf{A response-only detector.} SPARC-FL scores update norms and
+layer profiles against per-slot peer references, certifies only
+supported, geometrically separated cohorts, and removes a client only on
+repeated same-statistic evidence. It needs no auxiliary model, client
+report, training loss or canary data.
+\item \textbf{Detection without loss of accuracy.} SPARC-FL removed every
+free rider at 30\% and 40\% prevalence with 99.91\% precision,
+and its final accuracy was within 0.35 percentage points of
+an oracle that never aggregates a free rider.
+\item \textbf{Measured lightweight cost.} Checking took 0.22 and 0.79~s per
+round at 100 clients, under 1\% of per-round computation and about 98\%
+less than STD-DAGMM, with detector state of about 9 and 20~KiB. Audit
+slots carry the ordinary global model, so clients do no extra work and
+almost no honest update is withheld.
+\item \textbf{An account of what drives detection and where it fails.}
+Ablations show that both statistics and repeated confirmation are needed
+and that perturbed audit models are unnecessary. Stress tests identify
+the limits: small cohorts, extreme label skew, oracle-assisted norm
+matching and mixtures of strategies.
+\end{itemize}
+
+Section~\ref{sec:related} reviews related work and Section~\ref{sec:threat}
+defines the threat model. Section~\ref{sec:method} presents SPARC-FL and
+Section~\ref{sec:results} evaluates it. Section~\ref{sec:complexity}
+analyzes complexity, and Section~\ref{sec:discussion} discusses
+limitations before the conclusion.
+
+\section{Related Work}\label{sec:related}
+\textbf{Free-rider attacks and detectors.} Lin \emph{et al.} introduced
+fabrication attacks and STD-DAGMM, which combines update statistics with
+an autoencoder and Gaussian mixture~\cite{lin2019freeriders,zong2018dagmm}.
+Fraboni \emph{et al.} analyzed unchanged-model and disguised free riders
+that add decaying noise~\cite{fraboni2021freerider}, and Zhu \emph{et al.}
+proposed scaled-delta attacks that imitate training
+trajectories~\cite{zhu2021advanced}; we evaluate both published attacks.
+FRAD combines learned detection with client-reported resource,
+contribution and reputation information~\cite{wang2024frad}. PASS has
+clients evaluate peers' models on their local data~\cite{wang2024pass},
+which exposes models to other clients and can confuse heterogeneity with
+omitted training. FRIDA uses membership and property inference: its
+membership variants have honest clients train on server-supplied
+canaries, and its property variants infer dataset
+characteristics~\cite{recasens2026frida}.
+
+\textbf{Weight evolution and training integrity.} WEF-Defense asks clients
+to upload weight-evolution matrices~\cite{chen2022wef}, and the S2-WEF
+preprint adds server-simulated attack patterns~\cite{nakamura2026s2wef}.
+FLET mitigates free riding with test tasks and a game-theoretic
+mechanism~\cite{guo2026flet}, and FLoomChecker verifies training
+integrity~\cite{liang2024floom}. Proof-of-learning and VeriML provide
+evidence about executed or outsourced
+training~\cite{jia2021prooflearning,zhao2021veriml}. These methods obtain
+information or computation beyond the returned model.
+
+\textbf{Robust aggregation and valuation.} Krum, trimmed aggregation and
+geometric-median methods limit the influence of Byzantine
+updates~\cite{blanchard2017krum,yin2018byzantine,pillutla2022rfa}, and
+FLTrust uses a trusted server dataset~\cite{cao2021fltrust}. Rejecting a
+harmful update does not establish whether its sender trained. FedProx,
+SCAFFOLD and FedNova improve optimization under
+heterogeneity~\cite{li2020fedprox,karimireddy2020scaffold,wang2020fednova}
+but do not audit participation. Data Shapley and federated valuation
+estimate marginal usefulness~\cite{ghorbani2019datashapley,jia2019datavaluation,liu2022gtgshapley},
+which differs from evidence that a client trained.
+
+\textbf{Positioning.} SPARC-FL targets the setting in which the server
+sees only returned models and wants detection to be cheap. Table~S1 in the
+supplement lists what each method requires. Because the methods above
+consume different information, we compare SPARC-FL with them by these
+requirements and by measured cost, and we do not claim a matched
+detection ranking.
+
+\section{Threat Model}\label{sec:threat}
+\subsection{Participants and Server Knowledge}
+A trusted server coordinates $N$ clients with persistent identities and
+reliable communication. Every active client responds in each round; there
+is no client sampling, late arrival or dropout. Removal ends
+participation. Quarantined clients still respond, but their responses are
+not aggregated. Honest clients train the model they receive with the
+prescribed optimizer on IID or non-IID local data.
+
+For client $i$ in round $t$, the server knows the model it sent,
+$w^{\rm send}_{t,i}$, and the model returned, $w^{\rm ret}_{t,i}$, giving
+\begin{equation}
+ \Delta_{t,i}=w^{\rm ret}_{t,i}-w^{\rm send}_{t,i},\qquad
+ r_{t,i}=\|\Delta_{t,i}\|_2.
+\end{equation}
+Detection uses only these responses and the server's own audit history.
+The server has no access to private data and no prior knowledge of which
+clients are free riders. Individual responses are visible to it, so the
+setting does not use secure aggregation.
+
+\subsection{Free-Rider Objective and Scope}
+Free riders seek the shared model while avoiding local training. They can
+store received models and perform the cheap arithmetic needed to
+fabricate a response; damaging the model is outside their objective. They
+perform no local optimization and do not collude, share responses or
+change identities. Partial training and on--off behavior are out of
+scope. We assume an honest majority, because detection looks for a
+separated minority of responses. The main experiments use four
+non-adaptive strategies, FR1--FR4, with one strategy shared by all free
+riders in a run; stress tests relax each of these restrictions.
+
+\subsection{Evaluated Free-Rider Behaviors}\label{sec:behaviors}
+Let $\widehat w_{t,i}$ denote the model returned by a free rider.
+
+\noindent\textbf{FR1: sendback.} Return the received model unchanged,
+$\widehat w_{t,i}=w^{\rm send}_{t,i}$, giving a zero update.
+
+\noindent\textbf{FR2: bounded random fabrication.} Add independent uniform
+noise to each floating entry:
+\begin{equation}
+ \widehat w_{t,i}=w^{\rm send}_{t,i}+\epsilon_{t,i},\quad
+ (\epsilon_{t,i})_j\sim\mathcal U(-10^{-3},10^{-3}).
+\end{equation}
+
+\noindent\textbf{FR3: received-history averaging.} Average the most recent
+$\min(H,t)$ received model states $\mathcal H_{t,i}$, including the
+current one:
+\begin{equation}
+ \widehat w_{t,i}=\frac{1}{|\mathcal H_{t,i}|}
+       \sum_{w\in\mathcal H_{t,i}}w .
+\end{equation}
+
+\noindent\textbf{FR4: received-trajectory imitation.} Let
+$d_{s,i}=w^{\rm send}_{s,i}-w^{\rm send}_{s-1,i}$ and let
+$\overline d_{t,i}$ average up to the five most recent differences. Then
+\begin{equation}
+ \widehat w_{t,i}=w^{\rm send}_{t,i}+\overline d_{t,i}+\eta_{t,i},
+\end{equation}
+where, for a standard Gaussian vector $z_{t,i}$,
+\begin{equation}\label{eq:fr4-noise}
+ \eta_{t,i}=0.1\,
+ \frac{\max(\|\overline d_{t,i}\|_2,\epsilon_0)}
+      {\max(\|z_{t,i}\|_2,\epsilon_0)}\,z_{t,i},
+ \qquad\epsilon_0=10^{-6}.
+\end{equation}
+Equation~\eqref{eq:fr4-noise} covers all floating entries. On the first
+response $\overline d_{1,i}=0$ and $\eta_{1,i}$ has independent
+$\mathcal N(0,10^{-8})$ entries.
+
+\noindent\textbf{Stress-test attacks.} \emph{NM-FR4} rescales the FR4
+update to $\nu_{t-1}$, the median honest update norm of the previous
+round, $\widehat w_{t,i}=w^{\rm send}_{t,i}+\nu_{t-1}u_{t,i}/\|u_{t,i}\|_2$
+with $u_{t,i}$ the FR4 update; $\nu_{t-1}$ is oracle information that a
+real free rider would have to estimate. \emph{Mixed} assigns ten free
+riders to each of FR1--FR4. The \emph{Fraboni} disguised free
+rider~\cite{fraboni2021freerider} adds decaying Gaussian noise,
+$\widehat w_{t,i}=w^{\rm send}_{t,i}+\sigma\max(1,t-1)^{-\gamma}z_{t,i}$
+with $\gamma=1$ and $\sigma$ the root-mean-square of the client's first
+nonzero received-model difference. The \emph{Zhu} scaled-delta
+attack~\cite{zhu2021advanced} adds the latest received-model difference
+scaled by the ratio of consecutive difference norms, without clipping. The
+two published attacks are our parameter-level adaptations, not the
+authors' code.
+
+\section{The SPARC-FL Detector}\label{sec:method}
+SPARC-FL interleaves audits with ordinary training. Each \emph{audit
+cycle} collects two comparable responses from every client, scores them
+against peers, and updates per-client evidence; a client is removed only
+when the evidence recurs. Figure~\ref{fig:audit-schedule} shows the round
+schedule, Figure~\ref{fig:challenge-mechanism} the decision path and
+Figure~\ref{fig:client-states} the client states.
+Table~\ref{tab:notation-settings} lists the notation and fixed settings.
+
+\begin{figure}[!t]
+\centering
+
+% BEGIN SOURCE: figures/audit_schedule.tex (embedded vector drawing)
+\adjustbox{max width=\columnwidth}{\begingroup
+% BEGIN SOURCE: figures/diagram_style.tex
+
+\pgfplotsset{compat=1.18}
+\definecolor{challenge}{HTML}{187F8C}
+\definecolor{removal}{HTML}{A33333}
+\definecolor{honestblue}{HTML}{2878A5}
+\definecolor{riderorange}{HTML}{D66B27}
+\tikzset{
+ every picture/.style={font=\normalfont\fontsize{11}{13}\selectfont},
+ process/.style={rectangle,draw=black!65,line width=.5pt,
+   align=center,minimum height=.85cm,inner sep=6pt},
+ state/.style={process,rounded corners=5pt,minimum height=.9cm},
+ flow/.style={-{Latex[length=2.2mm]},draw=black!65,line width=.6pt},
+ feedback/.style={flow,dashed},
+ note/.style={align=center,font=\normalfont\fontsize{10.5}{12}\selectfont},
+ trap/.style={process,draw=challenge,text=challenge}
+}
+
+% END SOURCE: figures/diagram_style.tex
+
+
+\begin{tikzpicture}[font=\fontsize{9.5}{11}\selectfont,
+ note/.style={font=\fontsize{8.5}{10}\selectfont,align=center},
+ phase/.style={font=\fontsize{8}{9.5}\selectfont\bfseries,text=black!55},
+ band/.style={draw=black!45,line width=.5pt},
+ slotbox/.style={draw=challenge,line width=.55pt,fill=white,minimum width=.5cm,
+   minimum height=.38cm,inner sep=0pt,font=\fontsize{8.5}{10}\selectfont,text=challenge}]
+\fill[black!6] (0,.6) rectangle (1.5,1.85);
+\fill[challenge!10] (1.5,.6) rectangle (4.5,1.85);
+\fill[black!3] (4.5,.6) rectangle (7.9,1.85);
+\draw[band] (0,.6) rectangle (7.9,1.85);
+\draw[band] (1.5,.6)--(1.5,1.85) (3,.6)--(3,1.85) (4.5,.6)--(4.5,1.85);
+\node[phase] at (.75,2.08) {I};
+\node[phase] at (2.25,2.08) {II};
+\node[phase] at (3.75,2.08) {III};
+\node[phase] at (6.2,2.08) {IV};
+\node[align=center] at (.75,1.22) {Warmup};
+\node[align=center] at (2.25,1.52) {Coverage};
+\node[slotbox] at (1.98,1.0) {A};
+\node[slotbox] at (2.52,1.0) {B};
+\node[align=center] at (3.75,1.52) {Confirm};
+\node[slotbox] at (3.48,1.0) {A};
+\node[slotbox] at (4.02,1.0) {B};
+\node[align=center] at (6.2,1.4) {Ordinary training};
+\node[note,text=black!60] at (6.2,.95) {sparse audits};
+\draw[flow] (0,.25)--(8.15,.25);
+\node[note,anchor=east] at (-.1,.25) {round};
+\foreach \xx/\rr in {0/0,1.5/10,3/20,4.5/30,6/40,7.5/50} {
+ \draw[black!55,line width=.55pt] (\xx,.18)--(\xx,.32);
+ \node[note,below=2pt] at (\xx,.18) {\rr};
+}
+\foreach \xx in {6,7.5}
+ \node[diamond,draw=challenge,fill=white,line width=.65pt,minimum size=6pt,inner sep=0pt] at (\xx,.25) {};
+\draw[removal,line width=.7pt,-{Latex[length=1.8mm]}] (4.5,-.62)--(4.5,-.2);
+\node[note,text=removal,anchor=north] at (4.5,-.62) {earliest removal};
+\node[diamond,draw=challenge,fill=white,line width=.65pt,minimum size=6pt,inner sep=0pt] at (6.25,-.78) {};
+\node[note,anchor=west] at (6.42,-.78) {single-slot audit};
+\node[note,anchor=west,text=black!70] at (0,-1.45) {\textbf{After a paired cycle}};
+\node[note,anchor=west] at (0,-1.95) {review or probation active};
+\draw[feedback,draw=challenge] (3.55,-1.95)--(4.15,-1.95);
+\node[note,anchor=west,text=challenge] at (4.25,-1.95) {another paired cycle};
+\node[note,anchor=west] at (0,-2.42) {otherwise};
+\draw[flow] (3.55,-2.42)--(4.15,-2.42);
+\node[note,anchor=west] at (4.25,-2.42) {ordinary training, audit every};
+\node[note,anchor=west] at (4.25,-2.82) {10 quiet rounds};
+\end{tikzpicture}
+
+
+\endgroup}
+% END SOURCE: figures/audit_schedule.tex
+
+\caption{Round schedule. After warmup, each audit cycle collects one
+selected response per client in each of two audit slots, A and B; outside
+cycles the server trains normally with sparse single-slot audits. Removal
+is possible from round 30.}
+\label{fig:audit-schedule}
+\end{figure}
+
+
+% BEGIN SOURCE: generated/notation_settings.tex
+\begin{table*}[t]\centering\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\caption{Principal notation and fixed protocol settings.}\label{tab:notation-settings}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{8.0cm}>{\raggedright\arraybackslash}p{4.8cm}}\toprule
+Symbol & Meaning & Study setting \\ \midrule
+$N,T$ & Initial client population and training horizon & 100 clients, 100 rounds \\
+$w_t,\tau_A,\tau_B$ & Global model and the two shared challenges & Updated globally, fixed per cycle \\
+$\Delta_i^a,r_i^a,p_i^a$ & Response change, its norm and its tensor profile & Measured from returned models \\
+$z_i^{n,a},z_i^{p,a}$ & Leave-one-out norm and profile scores & Population-derived \\
+$T_{\rm warm},\ell_{\rm cyc},I$ & Warmup, paired-cycle length and sparse-audit interval & 10, 10 and 10 rounds \\
+$\gamma,\epsilon_\tau$ & Relative challenge strength and tensor-scale floor & $0.01$, $10^{-4}$ \\
+$B$ & Bootstrap replicates & 1,000 \\
+$P,L$ & Floating model coordinates and floating tensors & Architecture-dependent \\
+$\mathcal U,\mathcal V$ & Nominated cohort and remaining active peers & Statistical certification sets \\
+$\mathcal S,\mathcal E$ & Client records and paired cycle decisions & Retained state and fresh evidence \\
+$\mathsf{strong}$, $\mathsf{unresolved}$, $\mathsf{clear}$ & Cycle outcomes & Distinct from retained client status \\
+$\mathcal F,\mathcal D,\mathcal F_{\rm elig}$ & Sparse findings, cooldown clients and eligible findings & $\mathcal F_{\rm elig}=\mathcal F\setminus\mathcal D$ \\
+$\mathcal W_{\rm det}$ & Total detector work over the training horizon & Bound in Section~\ref{sec:complexity} \\
+\bottomrule\end{tabular}
+\end{table*}
+
+% END SOURCE: generated/notation_settings.tex
+
+
+\subsection{Audit Slots}
+During the first $T_{\rm warm}=10$ rounds all clients are aggregated and
+no client is removed. Each subsequent audit cycle lasts
+$\ell_{\rm cyc}=10$ rounds. A random partition into at most ten groups,
+fixed before any response is observed, assigns every client one
+\emph{selected} response in each of two audit slots, $A$ and $B$. A
+client is compared only with peers selected for the same slot, so all
+compared responses start from the same model and the comparison does not
+drift with training. Two slots and a later cycle then test whether a
+difference recurs.
+
+In the recommended \emph{ordinary dispatch}, a slot is simply a round in
+which the client receives the current global model, and its response is
+aggregated as usual. Auditing therefore adds no communication, no client
+computation and no model to store, and clients cannot tell when they are
+audited. We also evaluate \emph{challenge dispatch}, our original design,
+in which each slot sends a frozen copy $w^{(c)}$ of the global model with
+small per-tensor noise,
+\begin{equation}\label{eq:trap}
+ \tau_{a,k}=w^{(c)}_k+
+ \gamma\max\{\operatorname{sd}(w^{(c)}_k),\epsilon_\tau\}\xi_{a,k},
+ \quad a\in\{A,B\},
+\end{equation}
+with independent $\xi_{a,k}\sim\mathcal N(0,I)$, $\gamma=0.01$ and
+$\epsilon_\tau=10^{-4}$, and challenge responses are withheld from
+aggregation. Section~\ref{sec:dispatch} shows that both modes remove the
+same free riders, so the perturbation is not needed.
+
+\subsection{Peer Statistics}
+For client $i$'s selected response in slot $a$, let $\Delta^a_{i,k}$ be
+the returned tensor $k$ minus the tensor sent. Its norm $r_i^a$ measures
+total update size, and the scale-free \emph{profile}
+\begin{equation}\label{eq:profile}
+ p^a_{i,k}=\frac{\|\Delta^a_{i,k}\|_2}
+                  {\sum_j\|\Delta^a_{i,j}\|_2}
+\end{equation}
+records how that size is spread across floating tensors (it is set to
+zero when the denominator is below $10^{-6}$). A client that does not
+train has no reason to match honest clients in either quantity.
+
+Each client is compared with all other active clients selected for the
+same slot. With $m_i^a$ and $d_i^a$ the median and median absolute
+deviation (MAD) of the peer norms,
+\begin{equation}\label{eq:norm-score}
+ z_i^{n,a}=\frac{r_i^a-m_i^a}{d_i^a/\Phi^{-1}(0.75)},
+\end{equation}
+where the factor $\Phi^{-1}(0.75)$ normalizes the MAD without assuming
+normal updates. With $\widetilde p_{-i}^a$ the coordinatewise median of
+the peers' profiles~\eqref{eq:profile},
+$\rho_i^a=\|p_i^a-\widetilde p_{-i}^a\|_2$, and $\mu_i^a$,
+$\delta_i^a$ the median and MAD of the peers' distances to the same
+reference,
+\begin{equation}\label{eq:profile-score}
+ z_i^{p,a}=\frac{\rho_i^a-\mu_i^a}
+                  {\delta_i^a/\Phi^{-1}(0.75)}.
+\end{equation}
+A missing comparison or zero MAD leaves a score undefined. Robust medians
+keep a large free-rider minority from shifting the reference, which is
+where a simple norm threshold fails (Section~\ref{sec:baselines}).
+
+Exact sendback is checked separately: a zero update, or a returned model
+whose fingerprint matches the model most recently sent to that client.
+The server keeps one fingerprint per client, not a history of models.
+
+\begin{figure*}[!t]
+\centering
+\subfloat[Decision path. Statistical removal needs a cohort certificate
+that recurs; exact sendback is checked separately.\label{fig:challenge-path}]{%
+\parbox[b]{.63\textwidth}{\centering
+
+% BEGIN SOURCE: figures/challenge_path.tex (embedded vector drawing)
+\adjustbox{max width=\linewidth,max totalheight=4.25cm}{\begingroup
+% BEGIN SOURCE: figures/diagram_style.tex
+
+\pgfplotsset{compat=1.18}
+\definecolor{challenge}{HTML}{187F8C}
+\definecolor{removal}{HTML}{A33333}
+\definecolor{honestblue}{HTML}{2878A5}
+\definecolor{riderorange}{HTML}{D66B27}
+\tikzset{
+ every picture/.style={font=\normalfont\fontsize{11}{13}\selectfont},
+ process/.style={rectangle,draw=black!65,line width=.5pt,
+   align=center,minimum height=.85cm,inner sep=6pt},
+ state/.style={process,rounded corners=5pt,minimum height=.9cm},
+ flow/.style={-{Latex[length=2.2mm]},draw=black!65,line width=.6pt},
+ feedback/.style={flow,dashed},
+ note/.style={align=center,font=\normalfont\fontsize{10.5}{12}\selectfont},
+ trap/.style={process,draw=challenge,text=challenge}
+}
+
+% END SOURCE: figures/diagram_style.tex
+
+\newcommand{\dsm}{\fontsize{9}{10.2}\selectfont\color{black!72}}
+
+\begin{tikzpicture}[
+ box/.style={process,rounded corners=2pt,font=\normalfont\fontsize{10}{11.5}\selectfont,
+   inner sep=4pt},
+ slot/.style={box,text width=1.5cm,minimum height=.95cm},
+ stage/.style={box,text width=2.3cm,minimum height=2.0cm},
+ lab/.style={font=\normalfont\fontsize{8.5}{9.5}\selectfont,text=black!72,inner sep=2pt}]
+
+\node[box,text width=1.1cm,minimum height=2.0cm] (global) at (0,0) {Global\\model\\$w_t$};
+\node[slot] (a) at (2.05,.72) {Slot A\\[-1pt]{\fontsize{9}{10}\selectfont $w_t$ \textcolor{challenge}{or $\tau_A$}}};
+\node[slot] (b) at (2.05,-.72) {Slot B\\[-1pt]{\fontsize{9}{10}\selectfont $w_t$ \textcolor{challenge}{or $\tau_B$}}};
+\draw[flow] (global.east)--(a.west);
+\draw[flow] (global.east)--(b.west);
+
+\node[stage,anchor=west] (score) at ([xshift=.42cm]a.east|-global) {%
+ Peer scores\\[2pt]{\dsm\ignorespaces norm and profile vs.\ same-slot peers}};
+\node[stage,anchor=west] (cert) at ([xshift=.42cm]score.east) {%
+ Cohort certificate\\[2pt]{\dsm\ignorespaces Otsu split; ${\geq}10$ suspects at $n{=}100$}};
+\node[stage,anchor=west,draw=removal,line width=.7pt] (conf) at ([xshift=.42cm]cert.east) {%
+ \textcolor{removal}{Confirm, then remove}\\[2pt]{\dsm\ignorespaces same component on both slots, in two cycles}};
+\draw[flow] (a.east)--(score.west|-a.east);
+\draw[flow] (b.east)--(score.west|-b.east);
+\draw[flow] (score)--(cert);
+\draw[flow] (cert)--(conf);
+
+\node[box,anchor=north west,minimum height=.6cm,inner sep=3pt] (send)
+ at ([yshift=-.5cm]global.south west) {Sendback: zero update or unchanged model};
+\draw[flow] (b.south)--(b.south|-send.north);
+\draw[flow,rounded corners=3pt] (send.east)-|(conf.south);
+\node[lab,anchor=south] at ($(send.east)!.5!(send.east-|conf.south)$) {two cycles; no cohort needed};
+
+\node[lab,anchor=north west,align=left,text=challenge,inner sep=0pt]
+ at ([yshift=-.22cm]send.south west)
+ {$\tau_a$: perturbed copy (challenge dispatch only). Recommended ordinary dispatch sends $w_t$.};
+\end{tikzpicture}
+
+
+\endgroup}
+% END SOURCE: figures/challenge_path.tex
+}}
+\hfill
+\subfloat[Recorded responses: CIFAR-10, non-IID data, FR3, 40\% free
+riders, round 20. Axes show transformed paired mean scores.
+\label{fig:challenge-scores}]{%
+\parbox[b]{.345\textwidth}{\centering
+
+% BEGIN SOURCE: figures/challenge_scores.tex (embedded vector drawing)
+\adjustbox{max width=\linewidth,max totalheight=4.25cm}{\begingroup
+% BEGIN SOURCE: figures/diagram_style.tex
+
+\pgfplotsset{compat=1.18}
+\definecolor{challenge}{HTML}{187F8C}
+\definecolor{removal}{HTML}{A33333}
+\definecolor{honestblue}{HTML}{2878A5}
+\definecolor{riderorange}{HTML}{D66B27}
+\tikzset{
+ every picture/.style={font=\normalfont\fontsize{11}{13}\selectfont},
+ process/.style={rectangle,draw=black!65,line width=.5pt,
+   align=center,minimum height=.85cm,inner sep=6pt},
+ state/.style={process,rounded corners=5pt,minimum height=.9cm},
+ flow/.style={-{Latex[length=2.2mm]},draw=black!65,line width=.6pt},
+ feedback/.style={flow,dashed},
+ note/.style={align=center,font=\normalfont\fontsize{10.5}{12}\selectfont},
+ trap/.style={process,draw=challenge,text=challenge}
+}
+
+% END SOURCE: figures/diagram_style.tex
+
+
+\begin{tikzpicture}
+\begin{axis}[width=7.1cm,height=4.7cm,
+ xmin=-1.2,xmax=2.25,ymin=-1.75,ymax=2.95,
+ xtick={-1,0,1,2},ytick={-1,0,1,2},
+ xlabel={$\operatorname{asinh}(\bar z_{\rm norm})$},
+ ylabel={$\operatorname{asinh}(\bar z_{\rm profile})$},
+ xlabel style={yshift=3pt},ylabel style={yshift=-4pt},
+ label style={font=\fontsize{10.5}{12}\selectfont},
+ tick label style={font=\fontsize{10}{12}\selectfont},
+ axis line style={black!60},tick style={black!60},
+ legend style={draw=none,fill=none,inner sep=1pt,
+  font=\fontsize{10}{12}\selectfont,
+  at={(0.5,1.02)},anchor=south,legend columns=2,
+  /tikz/every even column/.append style={column sep=8pt}},
+ legend cell align=left,scaled ticks=false,clip=false]
+\addplot[only marks,mark=o,mark size=2pt,draw=honestblue]
+ table[x=x,y=y,row sep=\\] {% PLOT DATA: generated/visuals/scatter_cifar10_40_noniid_FR3_0.dat (60 data rows)
+x y \\
+0.6701794546474221 -0.5121170611476913 \\
+0.11262754653086965 -0.2427677065743296 \\
+0.7707552339816854 -0.2587920822940484 \\
+0.46890982985159446 -0.15451925988323942 \\
+-0.1007567756067337 -0.9611150693508578 \\
+0.6233887460937093 -1.4616112014815092 \\
+0.30887071823926066 0.05526296744521777 \\
+0.5487481457692832 -0.5689932838593805 \\
+0.22058916174574547 -0.15626731042171543 \\
+0.04815874270948856 -0.6674994522564285 \\
+0.06606808200669567 -0.4641939015555078 \\
+0.7471596536191437 -1.3605723347560228 \\
+-0.4879351674147808 2.460089839957911 \\
+0.18813407657757952 -0.34406595574219884 \\
+0.3523663906070874 -0.8031843782784643 \\
+1.8803413079565512 2.704795813923107 \\
+0.6302031827223412 -0.610899789194286 \\
+0.7694428848325895 -1.2921112869368052 \\
+0.410836635362308 -0.5832564912505601 \\
+0.6041300218324299 0.9456514413698807 \\
+0.4655664855092439 -0.5047427348035345 \\
+-0.19880158821032126 0.8754015496884053 \\
+0.18040452449769026 -0.9992818298201369 \\
+0.36591251597117713 0.6781144148314275 \\
+0.5273429603649553 0.053001391875643546 \\
+0.9019825057992666 -0.41528503117336574 \\
+0.07744608989344086 0.05407290938397404 \\
+0.24751236046027145 -1.1326098111263574 \\
+-0.07133551987030641 0.7938196405516135 \\
+-0.18092297986365466 1.0864477571668718 \\
+0.2560410996129003 -0.8477892474107666 \\
+0.454582131880149 0.6038499290526959 \\
+1.9845855947985613 2.6408026015234576 \\
+-0.5753027068374195 2.1207167095308272 \\
+0.4229523689271172 -1.328844388952915 \\
+0.3106179458024558 -1.0521626823156212 \\
+0.6360116100937022 -0.23454591282969084 \\
+0.4023262264350657 1.288369714715956 \\
+0.02604377234055962 0.20936547495061858 \\
+0.3016569714973536 -0.5093414228721875 \\
+0.636279261784757 -1.2254451428135091 \\
+0.4133452336599654 -1.1542056672073984 \\
+-0.25813710814903573 1.7416860560926883 \\
+0.05364838670912452 -1.0111199543188256 \\
+0.3603662236252994 0.23399331541980714 \\
+-0.18035978932833316 1.2076446055325043 \\
+0.1017822653174671 0.6719089906722611 \\
+0.5854220108033455 -0.33123831825264055 \\
+0.3879963688945996 -0.5597784294244804 \\
+-0.0002718635078779445 -0.23261789329503774 \\
+-0.10331157578523108 0.8538812643207765 \\
+0.36880721349623075 -0.6652404950369758 \\
+0.37240388069059194 -0.7186724541113371 \\
+0.2606511276930795 0.5615147309768543 \\
+0.2468264282340247 -0.17715950310494497 \\
+1.4552050399427474 2.3030504311290128 \\
+0.22522787394140123 -0.5483771651311298 \\
+1.4576588679665357 1.4385011178922262 \\
+0.6706701429267402 -0.6396089872230084 \\
+1.3588323536455238 1.909026473350222 \\
+};
+\addlegendentry{Honest (60)}
+\addplot[only marks,mark=triangle*,mark size=2.4pt,draw=riderorange,fill=riderorange]
+ table[x=x,y=y,row sep=\\] {% PLOT DATA: generated/visuals/scatter_cifar10_40_noniid_FR3_1.dat (40 data rows)
+x y \\
+-0.860343767913979 0.018614384514417125 \\
+-0.807957146590587 0.21515852973343477 \\
+-0.8607200157670079 0.8160665193510424 \\
+-0.8776775545420457 -0.3620265770334066 \\
+-0.8607200157670079 0.8160665193510424 \\
+-0.8776775545420457 -0.3620265770334066 \\
+-0.8819898192740541 0.16282071406316093 \\
+-0.8819898192740541 0.16282071406316093 \\
+-0.8607200157670079 0.8160665193510424 \\
+-0.860343767913979 0.018614384514417125 \\
+-0.8819898192740541 0.16282071406316093 \\
+-0.8819898192740541 0.16282071406316093 \\
+-0.860343767913979 0.018614384514417125 \\
+-0.8819898192740541 0.16282071406316093 \\
+-0.860343767913979 0.018614384514417125 \\
+-0.8819898192740541 0.16282071406316093 \\
+-0.8607200157670079 0.8160665193510424 \\
+-0.807957146590587 0.21515852973343477 \\
+-0.860343767913979 0.018614384514417125 \\
+-0.8607200157670079 0.8160665193510424 \\
+-0.807957146590587 0.21515852973343477 \\
+-0.8607200157670079 0.8160665193510424 \\
+-0.8776775545420457 -0.3620265770334066 \\
+-0.807957146590587 0.21515852973343477 \\
+-0.8819898192740541 0.16282071406316093 \\
+-0.8819898192740541 0.16282071406316093 \\
+-0.8607200157670079 0.8160665193510424 \\
+-0.807957146590587 0.21515852973343477 \\
+-0.8819898192740541 0.16282071406316093 \\
+-0.8607200157670079 0.8160665193510424 \\
+-0.8607200157670079 0.8160665193510424 \\
+-0.860343767913979 0.018614384514417125 \\
+-0.8607200157670079 0.8160665193510424 \\
+-0.8819898192740541 0.16282071406316093 \\
+-0.860343767913979 0.018614384514417125 \\
+-0.860343767913979 0.018614384514417125 \\
+-0.807957146590587 0.21515852973343477 \\
+-0.8776775545420457 -0.3620265770334066 \\
+-0.8819898192740541 0.16282071406316093 \\
+-0.860343767913979 0.018614384514417125 \\
+};
+\addlegendentry{Free rider (40)}
+\end{axis}
+\end{tikzpicture}
+
+
+\endgroup}
+% END SOURCE: figures/challenge_scores.tex
+}}
+\caption{From peer statistics to removal. Point shapes identify
+evaluation labels unavailable to the detector. In panel (b) the 40 free
+riders share five score pairs, so most triangles overlap; removal uses
+the per-slot certificates, not these averages.}
+\label{fig:challenge-mechanism}
+\end{figure*}
+
+\subsection{Screening and Certification}
+\textbf{Screening.} For each client, form $D_i^A=z_i^{p,A}-z_i^{n,A}$,
+$D_i^B=z_i^{p,B}-z_i^{n,B}$ and their average, which grow when a response
+is small and unusually distributed. Each view uses
+$\lceil\sqrt{n_v}\rceil$ histogram bins over the $n_v$ clients with valid
+scores, and Otsu's criterion~\cite{otsu1979threshold} selects a split
+whose lower side must hold a majority of active clients. Resampling
+clients in 1,000 bootstrap replicates gives a 99\% interval for each
+boundary~\cite{efron1979bootstrap}. A client above every upper boundary is
+nominated as suspicious, one below every lower boundary is clear, and
+the rest are unresolved. If no stable split exists, negative norm scores
+on both slots nominate suspicion. The intervals describe split stability,
+not an error rate.
+
+\textbf{Certification.} A nomination authorizes nothing by itself. Let
+$\mathcal U$ be the nominated cohort and $\mathcal V$ the other active
+clients. With $n$ active clients, certification first requires
+\begin{equation}\label{eq:cohort-support}
+ \left\lceil\frac{n}{\lceil\sqrt n\rceil}\right\rceil
+       \leq|\mathcal U|<|\mathcal V|,
+\end{equation}
+that is, at least ten nominated clients at $n=100$ and a strict minority.
+For a signal with empirical quantile $Q_q$ and cohort interquartile range
+$I_U=Q_{.75}(\mathcal U)-Q_{.25}(\mathcal U)$, low raw norms are certified
+when
+\begin{align}\label{eq:norm-certificate}
+ Q_{.25}(\mathcal V)-Q_{.75}(\mathcal U)&>I_U,\\
+ \min(\mathcal V)-Q_{.75}(\mathcal U)&>I_U,\nonumber
+\end{align}
+and the individual norm is below the peer median. For high profile
+distances, with $I_V$ the peer interquartile range and
+$g=Q_{.25}(\mathcal U)-Q_{.75}(\mathcal V)$, certification requires
+$g>I_U$ and
+\begin{equation}\label{eq:profile-certificate}
+ Q_{.25}(\mathcal U)-\max(\mathcal V)>I_U
+ \quad\text{or}\quad
+ \frac{I_U}{|\mathcal U|-1}<\frac{I_V}{|\mathcal V|-1},
+\end{equation}
+with the individual distance above the peer median. Both
+tests,~\eqref{eq:norm-certificate} and~\eqref{eq:profile-certificate},
+ask that the cohort be separated from its peers by more than its own spread, a
+geometric criterion rather than a calibrated test. The same statistic
+must certify a client in both slots. Each client receives one cycle
+outcome, $\mathsf{strong}$, $\mathsf{unresolved}$ or $\mathsf{clear}$
+(Table~\ref{tab:status-meaning}).
+
+\subsection{Repeated Confirmation and Bounded Quarantine}
+SPARC-FL keeps separate counts $M_{i,n}$ and $M_{i,p}$ of norm and profile
+certificates. A fresh certificate in a complete cycle increments its own
+count; ambiguous cycles leave the counts unchanged, and two consecutive
+clear cycles reset them. A client is removed when a fresh certificate
+brings its own count to two; mixed statistics never combine. Exact
+sendback instead requires two consecutive complete cycles. The earliest
+removal is therefore at round 30.
+
+A strong outcome places the client in quarantine for two review cycles,
+renewed only by fresh strong evidence; otherwise the quarantine expires
+even if the client stays unresolved. Two clear cycles rehabilitate a
+client. When no client is under review, the server trains normally and
+every ten rounds runs a single audit slot over all clients, which can
+open a review but cannot remove anyone. Algorithm~\ref{alg:overall}
+summarizes the procedure, and Supplementary Algorithms S1--S4 give the
+details.
+
+\begin{figure}[!t]
+\centering
+
+% BEGIN SOURCE: figures/client_states.tex (embedded vector drawing)
+\adjustbox{max width=\columnwidth}{\begingroup
+% BEGIN SOURCE: figures/diagram_style.tex
+
+\pgfplotsset{compat=1.18}
+\definecolor{challenge}{HTML}{187F8C}
+\definecolor{removal}{HTML}{A33333}
+\definecolor{honestblue}{HTML}{2878A5}
+\definecolor{riderorange}{HTML}{D66B27}
+\tikzset{
+ every picture/.style={font=\normalfont\fontsize{11}{13}\selectfont},
+ process/.style={rectangle,draw=black!65,line width=.5pt,
+   align=center,minimum height=.85cm,inner sep=6pt},
+ state/.style={process,rounded corners=5pt,minimum height=.9cm},
+ flow/.style={-{Latex[length=2.2mm]},draw=black!65,line width=.6pt},
+ feedback/.style={flow,dashed},
+ note/.style={align=center,font=\normalfont\fontsize{10.5}{12}\selectfont},
+ trap/.style={process,draw=challenge,text=challenge}
+}
+
+% END SOURCE: figures/diagram_style.tex
+
+
+\begin{tikzpicture}[font=\fontsize{10}{12}\selectfont,
+ note/.style={align=center,font=\fontsize{9.5}{11}\selectfont},
+ state/.append style={minimum height=.8cm,inner sep=4pt}]
+\node[state,text width=2.0cm] (eligible) at (4,0) {\textbf{Eligible}};
+\node[state,text width=2.3cm,line width=.7pt] (q) at (4,-2.0)
+ {\textbf{Quarantined}\\2 review cycles};
+\node[state,text width=1.8cm] (p) at (1,-3.6) {Probation};
+\node[state,text width=1.8cm] (c) at (7,-3.6) {Cooldown};
+\node[state,text width=2.0cm,draw=removal,text=removal] (removed) at (4,-5.8)
+ {\textbf{Removed}};
+\draw[flow] (eligible.south)--(q.north);
+\node[note,anchor=west] at (4.25,-.85) {Strong paired\\evidence};
+\draw[flow] (q.south west)--(p.north east);
+\node[note] at (1.15,-2.68) {2 clear\\cycles};
+\draw[flow] (q.south east)--(c.north west);
+\node[note] at (6.85,-2.68) {Budget\\expires};
+\draw[flow,draw=removal] (q.south)--(removed.north);
+\node[note,anchor=west,text=removal] at (4.2,-4.75) {Fresh\\confirmation};
+\draw[feedback] (p.west)--(-.2,-3.6)--(-.2,0)--(eligible.west);
+\node[note] at (.75,-1.05) {1 clear\\cycle};
+\draw[feedback] (c.east)--(8.2,-3.6)--(8.2,0)--(eligible.east);
+\node[note] at (7.25,-1.05) {2 sparse\\audits};
+\draw[flow] ([xshift=-3mm]eligible.north) to[out=110,in=70,looseness=2.8]
+ node[note,above]{Audit opens review} ([xshift=3mm]eligible.north);
+\draw[flow] (0,-6.85)--(.7,-6.85);
+\node[note,anchor=west] at (.85,-6.85) {Transition};
+\draw[feedback] (2.9,-6.85)--(3.6,-6.85);
+\node[note,anchor=west] at (3.75,-6.85) {Return};
+\draw[flow,draw=removal] (5.5,-6.85)--(6.2,-6.85);
+\node[note,anchor=west,text=removal] at (6.35,-6.85) {Removal};
+\end{tikzpicture}
+
+
+\endgroup}
+% END SOURCE: figures/client_states.tex
+
+\caption{Client participation and review. Fresh matching confirmation is
+tested for every non-removed client, including after quarantine expires.}
+\label{fig:client-states}
+\end{figure}
+
+\begin{algorithm}[!t]
+\caption{SPARC-FL training with repeated confirmation}\label{alg:overall}
+\begin{algorithmic}[1]\small
+\State Initialize model, client records, evidence counts and quiet clock
+\For{each round up to $T$}
+ \If{warmup is incomplete}
+  \State Send the global model; aggregate all active responses
+ \ElsIf{initial coverage, review or probation requires a cycle}
+  \State On cycle start, preselect each client's A and B slots
+  \State Collect responses; keep slot summaries and sendback checks
+  \State $\mathcal A_t\gets$ non-quarantined clients at round start
+  \If{both slots are complete for the cycle}
+   \State Score peers using~\eqref{eq:norm-score}--\eqref{eq:profile-score}
+   \State Apply support and certificates~\eqref{eq:cohort-support}--\eqref{eq:profile-certificate}
+   \State Update per-statistic counts and bounded review
+   \State Remove only on fresh matching confirmation
+   \State Release expired quarantine; reset counts after two clear cycles
+   \State Exclude new quarantines and removals from $\mathcal A_t$
+  \EndIf
+  \State Aggregate $\mathcal A_t$ using~\eqref{eq:method-aggregation}
+ \ElsIf{a sparse audit is due}
+  \State Score one audit slot; open review only for eligible findings
+ \Else
+  \State Train and aggregate non-quarantined responses
+ \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Aggregation.} With $\mathcal A_t$ the clients aggregated in round
+$t$ (not quarantined and, under challenge dispatch, not answering a
+challenge),
+\begin{equation}\label{eq:method-aggregation}
+ w_{t+1}=w_t+\frac{1}{|\mathcal A_t|}
+                 \sum_{i\in\mathcal A_t}\Delta_{t,i}
+\end{equation}
+over floating tensors with equal weights, so no client sample counts are
+needed; the no-defense baseline uses the same rule.
+
+\textbf{Settings.} Ten groups and ten-round cycles give a simple coverage
+schedule, and two slots with two confirming cycles are the smallest
+repeated-evidence design. These settings were fixed during development and
+held constant for every experiment in this paper, including the failures
+reported below; we do not claim they are optimal.
+
+\begin{table}[!t]\centering\footnotesize
+\caption{Cycle outcomes and participation status.}\label{tab:status-meaning}
+\begin{tabular}{p{.22\columnwidth}p{.68\columnwidth}}\toprule
+Term & Meaning \\ \midrule
+Strong & A current paired observation satisfies a certificate. Repetition, not this label alone, permits removal. \\
+Unresolved & Evidence neither certifies misconduct nor clears the client. The label alone does not exclude contributions. \\
+Clear & A complete paired observation meets the clearance rule. Repeated clear cycles reset the counts. \\
+Quarantined & Responses are temporarily not aggregated while review is active. \\
+Removed & Participation ends after fresh confirmation; permanent. \\ \bottomrule
+\end{tabular}\end{table}
+
+\section{Experiments}\label{sec:results}
+\subsection{Experimental Setup}\label{sec:setup}
+\textbf{Data, models and training.} We use MNIST and
+CIFAR-10~\cite{lecun1998gradient,krizhevsky2009learning} with 100 clients
+and 100 rounds. IID data are split into equal shuffled partitions;
+non-IID label proportions follow a Dirichlet distribution with
+$\alpha=0.5$ unless stated. Honest clients run three local SGD epochs
+(learning rate 0.01, momentum 0.9, batch size 32). The MNIST network has
+convolutional blocks with 16 and 32 channels and a 128-unit classifier;
+the CIFAR-10 network has 32, 64 and 128 channels with BatchNorm and a
+256-unit classifier. FR3 uses history length $H=5$. Runs use the CPU with
+six PyTorch threads.
+
+\textbf{Experiments.} Table~\ref{tab:inventory} lists the completed
+experiment sets. The main grid covers both datasets, both partitions,
+FR1--FR4 and 30\% and 40\% free riders, each repeated three times with
+independent data partitions, free-rider identities, initializations and
+training randomness (96 runs). It was run with challenge dispatch. The
+same grid was then run once with ordinary dispatch, and the remaining
+sets run once per setting, each matched to the first repetition and
+changing one factor. All runs complete 100 rounds, except the ten-round
+STD-DAGMM check, the synthetic scaling test and one Zhu run that
+diverged (Section~\ref{sec:attacks}). The main grid used an earlier
+engine whose sparse-audit clock differs from the corrected one in a
+corner case; the two agree on all 622 recorded main-grid
+audits (Supplementary Section~S5).
+
+\textbf{References.} \emph{No defense} is FedAvg aggregating every
+response. The \emph{oracle} excludes every free rider before training,
+which is the accuracy a perfect detector could reach; because no
+free-rider response is ever aggregated, one oracle run covers all four
+strategies. We also compare with a one-round robust norm threshold and
+with STD-DAGMM~\cite{lin2019freeriders}.
+
+\textbf{Metrics.} Precision is the fraction of removed clients that are
+free riders and recall the fraction of free riders removed; the
+completion round is when the last free rider is removed. Quarantine and
+unresolved labels do not count as detection. We report final test
+accuracy, honest removals, honest clients ever quarantined, and the share
+of honest client-rounds withheld from aggregation. Cost is measured per
+stage in instrumented runs; network transmission is not simulated.
+
+
+% BEGIN SOURCE: generated/v76/inventory_table.tex
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Completed experiment sets (100 clients; 100 rounds except the 10-round Lin-setting check). Rep.: independent repetitions per setting. Detection sets use challenge dispatch unless stated.}\label{tab:inventory}
+\begin{tabular}{llcrl}\toprule
+Set & FR (\%) & Rep. & Runs & Question \\ \midrule
+Main grid & 30, 40 & 3 & 96 & Detection, utility \\
+Ordinary dispatch & 30, 40 & 1 & 32 & Recommended mode \\
+No defense & 30, 40 & 1 & 32 & Accuracy reference \\
+Oracle exclusion & 30, 40 & 1 & 6 & Accuracy reference \\
+Honest only & 0 & 1 & 4 & False removals \\
+Lower prevalence & 5, 10, 20 & 1 & 48 & Cohort minimum \\
+Frozen copy ($\gamma{=}0$) & 40 & 1 & 16 & Role of perturbation \\
+Component arms & 40 & 1 & 64 & Channels, memory \\
+NM-FR4 and mixed & 40 & 1 & 8 & Adaptive attacks \\
+Published attacks & 30, 40 & 1 & 3 & Fraboni, Zhu \\
+Heterogeneity & 0, 40 & 1 & 12 & Dirichlet $\alpha=0.1, 1.0$ \\
+STD-DAGMM (Lin) & 1 & 1 & 2 & Baseline validity \\
+\midrule
+\multicolumn{3}{l}{Completed runs} & 323 & \\
+\bottomrule\end{tabular}
+\end{table}
+
+% END SOURCE: generated/v76/inventory_table.tex
+
+
+\subsection{Detection}
+Table~\ref{tab:performance} summarizes the main grid. Across the
+96 runs SPARC-FL removed all 3,360 free riders (recall
+100.00\%) and 3 of 6,240 honest client-cases, for
+a precision of 99.91\% and $F_1$ of 99.96\%. All three
+honest removals occurred in two MNIST non-IID runs at 40\%. Most runs
+completed at round 30, the first opportunity; the slowest completed at
+round 90, all under the history-based FR3 and FR4. FR1
+is removed through exact sendback, and FR2--FR4 through the norm and
+profile certificates.
+
+Run with ordinary dispatch, the same 32 settings gave the same result: all
+1,120 free riders removed and 0 honest clients
+removed, with identical completion rounds in 30 of 32
+settings and earlier completion in the other two (Table~\ref{tab:passive}).
+
+The statistics separate free riders from the first audit cycle. In the
+first cycle of the 40\% runs, the per-slot norm score ranks every free
+rider below every honest client (AUROC $=1.00$ in all 32 runs, 16 per
+dispatch mode), and the
+profile score's AUROC ranges from 0.54 to 1.00. Removal after round 30
+therefore reflects the cohort and confirmation rules, not missing signal.
+
+
+% BEGIN SOURCE: generated/performance.tex
+\begin{table*}[!tp]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Detection performance and final model accuracy.}\label{tab:performance}
+\begin{tabular}{llrrrrrrr}
+\toprule
+\multirow{2}{*}{Dataset} & \multirow{2}{*}{Partition} & \multirow{2}{*}{FR (\%)} & \multicolumn{2}{c}{Detection (\%)} & \multicolumn{4}{c}{Final test accuracy (\%)} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-9}
+& & & Precision & Recall & FR1 & FR2 & FR3 & FR4 \\
+\midrule
+\multirow{4}{*}{MNIST} & \multirow{2}{*}{IID} & 30 & 100.00 & 100.00 & $99.01 \pm 0.04$ & $99.01 \pm 0.04$ & $99.02 \pm 0.02$ & $98.90 \pm 0.07$ \\
+ &  & 40 & 100.00 & 100.00 & $98.93 \pm 0.06$ & $98.94 \pm 0.05$ & $98.92 \pm 0.07$ & $98.83 \pm 0.07$ \\
+\cmidrule(lr){2-9}
+ & \multirow{2}{*}{Non-IID} & 30 & 100.00 & 100.00 & $98.92 \pm 0.08$ & $98.93 \pm 0.06$ & $98.93 \pm 0.05$ & $98.91 \pm 0.05$ \\
+ &  & 40 & 99.38 & 100.00 & $98.91 \pm 0.07$ & $98.91 \pm 0.06$ & $98.90 \pm 0.05$ & $98.88 \pm 0.09$ \\
+\midrule
+\multirow{4}{*}{CIFAR-10} & \multirow{2}{*}{IID} & 30 & 100.00 & 100.00 & $77.84 \pm 0.53$ & $77.84 \pm 0.31$ & $77.76 \pm 0.46$ & $77.77 \pm 0.37$ \\
+ &  & 40 & 100.00 & 100.00 & $77.07 \pm 0.55$ & $77.13 \pm 0.53$ & $76.92 \pm 0.52$ & $76.97 \pm 0.46$ \\
+\cmidrule(lr){2-9}
+ & \multirow{2}{*}{Non-IID} & 30 & 100.00 & 100.00 & $75.94 \pm 0.33$ & $75.86 \pm 0.65$ & $75.77 \pm 0.52$ & $75.78 \pm 0.36$ \\
+ &  & 40 & 100.00 & 100.00 & $74.70 \pm 1.22$ & $74.88 \pm 1.09$ & $74.67 \pm 0.64$ & $74.51 \pm 1.16$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% END SOURCE: generated/performance.tex
+
+
+\subsection{Accuracy}
+Table~\ref{tab:accuracy} compares final accuracy with SPARC-FL (ordinary
+dispatch), without defense, and with the oracle. Across the
+three dataset--partition settings with an oracle reference,
+SPARC-FL's accuracy was on average 0.08 and at most
+0.35 percentage points below the oracle, so removing free
+riders recovers essentially all of the accuracy they cost. Without
+defense, accuracy fell by up to 2.73 points, mostly
+under FR3, which returns averages of stale global models; the loss is
+largest on CIFAR-10 with non-IID data. FR1 and FR2 cost less accuracy,
+and FR4, which replays the recent global trajectory, stays close to the
+oracle. For these strategies the harm of free riding is
+unfairness rather than accuracy: free riders receive the full model
+without contributing, which SPARC-FL prevents at no accuracy cost.
+
+
+% BEGIN SOURCE: generated/v76/accuracy_table.tex
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
+\caption{Final test accuracy (\%) with free riders present. SPARC-FL uses ordinary dispatch. The oracle excludes every free rider before training and is the best any detector can do.}\label{tab:accuracy}
+\begin{tabular}{llc cc cc c}\toprule
+& & & \multicolumn{2}{c}{No defense} & \multicolumn{2}{c}{SPARC-FL} & \\ \cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Dataset & Partition & FR (\%) & Mean & Worst & Mean & Worst & Oracle \\ \midrule
+MNIST & IID & 30 & 98.92 & 98.83 & 98.98 & 98.83 & 99.02 \\
+ &  & 40 & 98.77 & 98.61 & 98.90 & 98.82 & 98.98 \\
+\cmidrule(lr){2-8}
+MNIST & non-IID & 30 & 98.89 & 98.73 & 99.02 & 99.01 & 99.08 \\
+ &  & 40 & 98.78 & 98.44 & 98.97 & 98.95 & 99.02 \\
+\midrule
+CIFAR-10 & IID & 30 & 77.67 & 76.84 & 78.16 & 77.99 & -- \\
+ &  & 40 & 76.61 & 75.31 & 77.34 & 77.27 & -- \\
+\cmidrule(lr){2-8}
+CIFAR-10 & non-IID & 30 & 75.29 & 74.05 & 76.06 & 75.98 & 76.33 \\
+ &  & 40 & 74.17 & 72.55 & 75.26 & 74.95 & 75.28 \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize Mean and worst over FR1--FR4; matched runs share the data partition, free-rider identities and initialization. No defense: FedAvg aggregating every response. Oracle: one run per row, valid for all four strategies because no free-rider response is ever aggregated; --: not available.}
+\end{table}
+
+% END SOURCE: generated/v76/accuracy_table.tex
+
+
+\subsection{Server Cost}\label{sec:native-timing}
+Table~\ref{tab:std-segments} breaks down round time in instrumented runs
+(non-IID FR3, 40\% free riders). SPARC-FL's checking, which covers slot
+scheduling, feature preparation and decisions, averaged
+215.21~ms per round on MNIST and
+791.03~ms on CIFAR-10, or 0.58\% and 0.89\% of all
+per-round computation. These runs used challenge dispatch; ordinary
+dispatch skips constructing the challenges in~\eqref{eq:trap} (1.8 and
+18~ms), so its checking is slightly cheaper. STD-DAGMM's checking, dominated by fitting its
+autoencoder, took 16.14 and 43.03~s per
+round, 75 and 54 times longer: SPARC-FL needs about 98\% less checking
+time. STD-DAGMM flagged no free rider in these runs
+(Section~\ref{sec:baselines}), so this is a comparison of cost, not of
+detection.
+
+Memory and communication are equally small. Between rounds SPARC-FL keeps
+per-client slot summaries of about 8.6~KiB on MNIST and 19.5~KiB on
+CIFAR-10 at 100 clients, plus one fingerprint and a few counters per
+client; the STD-DAGMM encoder's first layer alone holds 128 weights per
+model coordinate. Under ordinary dispatch, clients receive and return
+exactly what FedAvg exchanges, and at most 1.2\% of honest
+client-rounds were withheld, all through quarantine, against
+11.0--18.5\% under challenge dispatch.
+
+
+% BEGIN SOURCE: generated/timing_compact_table.tex
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Round-time breakdown of the instrumented runs (non-IID FR3, 40\% free riders; SPARC-FL under challenge dispatch).}\label{tab:std-segments}
+\begin{tabular}{lrrrr}\toprule
+\multirow{2}{*}{Stage} & \multicolumn{2}{c}{MNIST} & \multicolumn{2}{c}{CIFAR-10} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & SPARC-FL & STD-DAGMM & SPARC-FL & STD-DAGMM \\ \midrule
+Honest local training & $34.30 \pm 0.94$ & $33.89 \pm 0.66$ & $81.37 \pm 5.40$ & $72.42 \pm 3.68$ \\
+Fabricated responses & $0.018 \pm 0.029$ & $0.066 \pm 0.011$ & $0.188 \pm 0.172$ & $0.224 \pm 0.022$ \\
+Client diagnostic evaluation & $0.161 \pm 0.248$ & $0$ & $0.899 \pm 0.752$ & $0$ \\
+Challenges and scheduling & $0.0018 \pm 0.0055$ & $0$ & $0.018 \pm 0.058$ & $0$ \\
+Response features and preparation & $0.198 \pm 0.050$ & $0.045 \pm 0.003$ & $0.729 \pm 0.179$ & $0.115 \pm 0.012$ \\
+Auxiliary detector fitting & $0$ & $15.76 \pm 1.25$ & $0$ & $42.09 \pm 1.87$ \\
+Scoring and state decisions & $0.016 \pm 0.071$ & $0.335 \pm 0.039$ & $0.043 \pm 0.145$ & $0.827 \pm 0.057$ \\
+Aggregation & $0.030 \pm 0.013$ & $0.043 \pm 0.003$ & $0.096 \pm 0.039$ & $0.136 \pm 0.014$ \\
+Global evaluation & $2.20 \pm 0.10$ & $2.13 \pm 0.04$ & $5.21 \pm 0.44$ & $4.24 \pm 0.20$ \\
+\midrule
+Logging and checkpoints & $3.99 \pm 0.61$ & $3.75 \pm 0.54$ & $11.34 \pm 1.79$ & $9.76 \pm 1.30$ \\
+Unassigned runtime & $0.0088 \pm 0.0026$ & $6.82 \pm 2.33$ & $0.054 \pm 0.044$ & $7.49 \pm 2.08$ \\
+\midrule
+Checking subtotal (included above) & $0.215 \pm 0.093$ & $16.14 \pm 1.25$ & $0.791 \pm 0.244$ & $43.03 \pm 1.91$ \\
+Checking share of all simulated computation (\%) & 0.58 & 30.89 & 0.89 & 35.84 \\
+\midrule
+\multicolumn{5}{l}{\textit{Observed difference between the measured workflows (STD-DAGMM minus SPARC-FL)}} \\
+Computation: s/round (\%) & \multicolumn{2}{c}{15.34 (29.35\%)} & \multicolumn{2}{c}{31.50 (26.23\%)} \\
+Elapsed: s/round (\%) & \multicolumn{2}{c}{21.91 (34.87\%)} & \multicolumn{2}{c}{37.35 (27.20\%)} \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{0.94\textwidth}{\scriptsize Times are mean $\pm$ sample SD in seconds per round over 100 rounds. Combined stages are summed per round before calculating SD. Checking subtotals are included in the preceding stages. The share includes simulated client training. Differences use complete-horizon means as percentages of STD-DAGMM, include stages unrelated to detection and are not detector savings (Section~\ref{sec:native-timing}).}
+\end{table*}
+
+% END SOURCE: generated/timing_compact_table.tex
+
+
+\textbf{Scaling.} Leave-one-out profile comparisons cost $O(N^2L)$
+(Section~\ref{sec:complexity}). On synthetic profiles
+(Table~\ref{tab:scaling}), the features for one audit decision took 0.29,
+6.93 and 27.93~s at 100, 500 and 1,000 clients, close to quadratic
+growth, while the split and certificates grew roughly linearly (0.03 to
+0.27~s). At 100 clients the cost is negligible; for federations of
+thousands, sampling the peer reference or maintaining medians
+incrementally would be needed.
+
+
+% BEGIN SOURCE: generated/v76/scaling_table.tex
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Synthetic scaling of one audit cycle with the client count (8 tensors, one PyTorch thread, three repeats).}\label{tab:scaling}
+\begin{tabular}{rcccc}\toprule
+& \multicolumn{2}{c}{Leave-one-out features} & \multicolumn{2}{c}{Split and certificates} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$N$ & Mean (s) & Ratio to $N{=}100$ & Mean (s) & Ratio to $N{=}100$ \\ \midrule
+100 & 0.29 & 1.0 & 0.030 & 1.0 \\
+500 & 6.93 & 24.0 & 0.135 & 4.5 \\
+1,000 & 27.93 & 96.8 & 0.267 & 9.0 \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize Synthetic continuous profiles without full models; one paired decision per repeat. Quadratic growth would give ratios of 25 and 100.}
+\end{table}
+
+% END SOURCE: generated/v76/scaling_table.tex
+
+
+\subsection{Honest-Client Impact}
+Table~\ref{tab:safety} reports the honest-client cost of the main grid.
+The three honest removals occurred under MNIST non-IID data at 40\%: two
+honest clients in one FR3 run received profile certificates in successive
+cycles, and one in an FR4 run received norm certificates in separated
+cycles. Figure~\ref{fig:honest-error} shows the FR3 case: the two removed
+clients sit at the high-profile edge of the honest population. An honest
+client's data do not change between cycles, so a persistently unusual
+honest client can collect repeated certificates; this is the main error
+mode of the method. 32 of 6,240 honest
+client-cases were ever quarantined, and none remained quarantined at the
+end. Most withheld work in Table~\ref{tab:safety} comes from challenge
+responses, which ordinary dispatch removes.
+
+
+% BEGIN SOURCE: generated/v76/honest_cost_table.tex
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Honest-client cost in the main study (challenge dispatch, three seeds).}\label{tab:safety}
+\begin{tabular}{llrrrr}\toprule
+Setting & FR (\%) & Cases & Removed & Quar. & Withh. (\%) \\ \midrule
+MNIST IID & 30 & 840 & 0 & 0 & 11.0 \\
+ & 40 & 720 & 0 & 0 & 11.2 \\
+MNIST non-IID & 30 & 840 & 0 & 4 & 11.5 \\
+ & 40 & 720 & 3 & 13 & 12.9 \\
+\midrule
+CIFAR-10 IID & 30 & 840 & 0 & 0 & 11.0 \\
+ & 40 & 720 & 0 & 0 & 11.0 \\
+CIFAR-10 non-IID & 30 & 840 & 0 & 4 & 12.5 \\
+ & 40 & 720 & 0 & 11 & 12.7 \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize Client-cases pooled over FR1--FR4 and three seeds. Quar.: honest client-cases ever quarantined. Withh.: active honest client-rounds excluded by challenges or quarantine, counted once. Supplementary Table~S2 gives attack-level means and ranges.}
+\end{table}
+
+% END SOURCE: generated/v76/honest_cost_table.tex
+
+
+% BEGIN SOURCE: generated/revision/honest_error_figure.tex
+\begin{figure*}[t]\centering\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.7cm},width=.39\textwidth,height=5cm,grid=major,grid style={black!8},xlabel={$\operatorname{asinh}(\bar z_{\rm norm})$},ylabel={$\operatorname{asinh}(\bar z_{\rm profile})$},tick label style={font=\footnotesize},label style={font=\footnotesize},title style={font=\small},unbounded coords=jump]
+\nextgroupplot[title={Round 20}]
+\addplot[only marks,mark=o,mark size=1.6pt,draw=honestblue] table[x=x,y=y,row sep=\\] {% PLOT DATA: generated/revision/error_honest_20.dat (58 data rows)
+x y \\
+1.007452495056477 -0.3235179208990485 \\
+0.489201235052194 -0.5575668632622613 \\
+0.22513767275665647 -0.38614712142719687 \\
+0.7654394556511567 -0.16847871628052116 \\
+0.7694113055549335 -0.5281487778259716 \\
+0.6346595468741965 -0.03428331145940987 \\
+1.0359593177693067 -0.6990161919096349 \\
+1.0603796751929457 -0.14490405003881482 \\
+0.9752294164333228 -0.4328340854974942 \\
+1.5345958608500554 -0.7382965187319586 \\
+0.589039384198732 -0.30622113629729647 \\
+-0.1756072803260052 -0.436222957576851 \\
+0.9468272551059284 -0.7106542057772947 \\
+1.2459655555142901 -0.7438686755243418 \\
+0.7481601159610972 -0.3348971881468389 \\
+0.609674448116855 -0.4111295735591068 \\
+1.3639291402586913 -0.6679279572354708 \\
+0.40055168038613154 -0.34530836740885834 \\
+-0.17711574565627922 0.4977785485784197 \\
+0.5198801990467745 -0.37641250986134034 \\
+0.7906872792552958 0.33984925776230573 \\
+0.4848565905035588 -0.2144763384478094 \\
+0.19394924750302847 -0.5221116967516978 \\
+0.5436566412839277 -0.12969805780294452 \\
+1.1744215987582047 -0.33027842595407014 \\
+1.2722704373551934 -0.5644950247342214 \\
+-0.2645431361197029 -0.3040527178594838 \\
+-0.14796752730576115 0.014439961988263845 \\
+0.6209674817263958 0.03978513330557131 \\
+0.20395534837250273 -0.43223727047265237 \\
+1.132853210351763 -0.5026885178594007 \\
+0.18406683214512623 0.21807643863510529 \\
+0.40925867409687444 -0.27523375290945606 \\
+-0.2048104960030042 -0.4919359883985535 \\
+1.0409741722606394 -0.3183821363231651 \\
+0.9671724947679846 -0.511574752473202 \\
+1.1380902985656376 -0.34534586780018456 \\
+1.5985870027088986 -0.6995163829091149 \\
+-0.2270779457497603 -0.5570586110605498 \\
+0.6733539493385495 -0.6867024901004075 \\
+0.6618616755766132 -0.05576748702092196 \\
+1.6468649168979037 -0.5390355126190196 \\
+1.189283822293529 -0.5084136145198092 \\
+0.9491664512697205 -0.49164378423129235 \\
+0.6852731348783109 0.10327242304489162 \\
+0.9810982661481277 -0.7087686798184412 \\
+1.0525386356232247 -0.42701741111692465 \\
+1.4882049727543971 -0.5021521215999831 \\
+1.1186283467168103 -0.23730208430337651 \\
+1.466057960310782 -0.3974592193113427 \\
+0.4217055188363508 -0.35987654830785726 \\
+1.1505544029481989 -0.6957701907615038 \\
+-0.20270360950830835 0.01203905991710798 \\
+0.23455922436189827 -0.3993596001694787 \\
+0.5375907034926437 -0.6332255523053789 \\
+0.18493296206656576 0.10656264210735812 \\
+-0.43954001570822887 0.5994015785168101 \\
+0.6790952198862802 -0.5000914388487644 \\
+};
+\addplot[only marks,mark=triangle*,mark size=2pt,draw=riderorange,fill=riderorange] table[x=x,y=y,row sep=\\] {% PLOT DATA: generated/revision/error_rider_20.dat (40 data rows)
+x y \\
+-0.7699415543491865 0.9400658052167656 \\
+-0.7699415543491865 0.9400658052167656 \\
+-0.71870721752817 0.9565907505775193 \\
+-0.7947531840576698 0.9134921452018818 \\
+-0.7138194132834639 0.749521611736949 \\
+-0.6048253050878466 0.8273627143203383 \\
+-0.7699415543491865 0.9400658052167656 \\
+-0.6048253050878466 0.8273627143203383 \\
+-0.7138194132834639 0.749521611736949 \\
+-0.7138194132834639 0.749521611736949 \\
+-0.6048253050878466 0.8273627143203383 \\
+-0.7699415543491865 0.9400658052167656 \\
+-0.71870721752817 0.9565907505775193 \\
+-0.7138194132834639 0.749521611736949 \\
+-0.7699415543491865 0.9400658052167656 \\
+-0.7699415543491865 0.9400658052167656 \\
+-0.7138194132834639 0.749521611736949 \\
+-0.7947531840576698 0.9134921452018818 \\
+-0.71870721752817 0.9565907505775193 \\
+-0.6048253050878466 0.8273627143203383 \\
+-0.6048253050878466 0.8273627143203383 \\
+-0.7699415543491865 0.9400658052167656 \\
+-0.7947531840576698 0.9134921452018818 \\
+-0.7699415543491865 0.9400658052167656 \\
+-0.6048253050878466 0.8273627143203383 \\
+-0.7138194132834639 0.749521611736949 \\
+-0.7138194132834639 0.749521611736949 \\
+-0.71870721752817 0.9565907505775193 \\
+-0.7138194132834639 0.749521611736949 \\
+-0.71870721752817 0.9565907505775193 \\
+-0.71870721752817 0.9565907505775193 \\
+-0.7138194132834639 0.749521611736949 \\
+-0.7947531840576698 0.9134921452018818 \\
+-0.71870721752817 0.9565907505775193 \\
+-0.7947531840576698 0.9134921452018818 \\
+-0.7947531840576698 0.9134921452018818 \\
+-0.7699415543491865 0.9400658052167656 \\
+-0.7138194132834639 0.749521611736949 \\
+-0.71870721752817 0.9565907505775193 \\
+-0.71870721752817 0.9565907505775193 \\
+};
+\addplot[only marks,mark=x,mark size=3.4pt,line width=1pt,draw=honestblue] table[x=x,y=y,row sep=\\] {% PLOT DATA: generated/revision/error_error_20.dat (2 data rows)
+x y \\
+-0.19511120745870333 0.39343611761311925 \\
+-0.45461766601386233 0.909049927667586 \\
+};
+\nextgroupplot[title={Round 30}]
+\addplot[only marks,mark=o,mark size=1.6pt,draw=honestblue] table[x=x,y=y,row sep=\\] {% PLOT DATA: generated/revision/error_honest_30.dat (58 data rows)
+x y \\
+0.7184125725417797 -0.6708174706785802 \\
+0.18255308083116864 -0.5187473854962943 \\
+0.008059084611330777 -0.16169319223059958 \\
+0.6653628937046563 -0.08881054661676333 \\
+0.5247057735443948 0.002783602982985151 \\
+0.345776761104023 -0.2643390013938472 \\
+0.5991453159858081 -0.7515032507368683 \\
+0.7555561780007662 0.0244313130340511 \\
+0.6516351345085966 -0.4263390299057761 \\
+1.0392602187772089 -0.5548384474032421 \\
+0.31552224202790924 0.06757013982634374 \\
+-0.08124826528696519 -0.03465820610394273 \\
+0.4538561062743678 -0.6249532086274843 \\
+0.6974005277481309 -0.573850293760915 \\
+0.397747606515093 -0.40887781125188005 \\
+0.25634523271082316 -0.04948863478316996 \\
+0.9717244552496093 -0.5640648724124231 \\
+0.189446592952823 -0.5821679448743925 \\
+0.06146848642003584 -0.1051568763335212 \\
+0.5197624742366483 -0.30068963183300507 \\
+0.5739467282176365 -0.3644240704704003 \\
+0.36934123022539467 0.35229058702215904 \\
+0.010044233646871254 -0.35679052652759224 \\
+0.1803198874178202 -0.44190382347060525 \\
+0.6676390895210317 -0.3996847339458145 \\
+0.7681443579276382 -0.2795456161023739 \\
+-0.18602050721215205 0.09857144023471663 \\
+0.0240953669705266 0.07776968264357881 \\
+0.8636981990883095 -0.5965240165088153 \\
+0.0009898577617452329 -0.3480446173063134 \\
+0.9120723591013343 -0.6246649847580551 \\
+0.15947018701770913 -0.049841893370049455 \\
+0.05162099638197081 -0.33453708660452686 \\
+-0.19844611863995207 -0.28423935279837426 \\
+0.6383691594854629 -0.2357157287434055 \\
+0.5476252644669575 -0.6453066742665925 \\
+0.7468245412757684 -0.4409373728718541 \\
+1.106154767222361 -0.7279642668406218 \\
+-0.2832221022544682 -0.5084553000337774 \\
+0.3047557182772692 -0.6055041160332152 \\
+0.5047247493212826 -0.22781232306941795 \\
+1.0323020027019867 -0.6390768460659174 \\
+0.9278487447427957 -0.5001052473038721 \\
+1.1122397629009046 -0.4909111818256106 \\
+0.5426590847140647 -0.3788776463473816 \\
+0.49332167898948764 -0.6650199372830662 \\
+0.7471717759633064 -0.4100234875880356 \\
+1.0012696752946462 -0.48964200124767276 \\
+0.716143576019847 -0.5868965386391082 \\
+2.0599674890515387 0.17887971810327213 \\
+0.07034335581103955 0.151040835740418 \\
+0.6901258719762418 -0.44467033590937544 \\
+-0.1286284730773505 -0.08898979943384214 \\
+0.036998041871289855 -0.4999124973155467 \\
+0.24407363950943242 -0.37811094663100203 \\
+-0.04723681929348483 0.16232451708357803 \\
+0.12336715488541693 -0.12140196139438114 \\
+0.3088639740051826 -0.5340972062447422 \\
+};
+\addplot[only marks,mark=triangle*,mark size=2pt,draw=riderorange,fill=riderorange] table[x=x,y=y,row sep=\\] {% PLOT DATA: generated/revision/error_rider_30.dat (40 data rows)
+x y \\
+-0.7633092435062286 1.144467544071806 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.6028801931727138 1.1573426367336501 \\
+-0.5081804444664733 1.1647941836012778 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.4801888210370803 1.180126526183217 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.7633092435062286 1.144467544071806 \\
+-0.7633092435062286 1.144467544071806 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.5102672902328748 1.1809002138239002 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.49285761279675483 1.1777473153398406 \\
+-0.6688021294517494 1.1424733506646836 \\
+-0.7036290707525459 1.1293908215883492 \\
+-0.2386264435988342 1.177629495571546 \\
+-0.5012250272426262 1.1824002137774623 \\
+-0.72765936515038 1.1601532536609784 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.47406775196266543 1.1522006224865429 \\
+-0.6056069116268251 1.127372013002761 \\
+-0.2113560112515184 1.1837540497455585 \\
+-0.7633092435062286 1.144467544071806 \\
+-0.7633092435062286 1.144467544071806 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.5670370643117467 1.1747392605474387 \\
+-0.6688021294517494 1.1424733506646836 \\
+-0.7633092435062286 1.144467544071806 \\
+-0.7633092435062286 1.144467544071806 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.6688021294517494 1.1424733506646836 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.5746597923899034 1.179442492424577 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.6268159553490236 1.190566630440373 \\
+-0.7864562673320539 1.1748573620029938 \\
+-0.7864562673320539 1.1748573620029938 \\
+};
+\addplot[only marks,mark=x,mark size=3.4pt,line width=1pt,draw=honestblue] table[x=x,y=y,row sep=\\] {% PLOT DATA: generated/revision/error_error_30.dat (2 data rows)
+x y \\
+-0.020115842860335884 0.739675124500126 \\
+-0.21053346715466092 0.5913127294265466 \\
+};
+\end{groupplot}\end{tikzpicture}
+\par\smallskip{\footnotesize\textcolor{honestblue}{$\circ$} Honest\quad\textcolor{riderorange}{$\blacktriangle$} Free rider\quad\textcolor{honestblue}{$\times$} Honest client removed at round 30}
+\caption{A recorded honest-client error case. MNIST non-IID FR3, 40\% free riders, one repetition of the main grid. Each point averages selected A/B scores. Crosses mark the two honest clients removed by repeated profile certificates. Points can coincide.}\label{fig:honest-error}
+\end{figure*}
+
+% END SOURCE: generated/revision/honest_error_figure.tex
+
+
+\subsection{What Drives Detection}\label{sec:dispatch}\label{sec:passive}\label{sec:ablation}
+We remove or alter one component at a time at 40\% prevalence
+(Table~\ref{tab:ablation}, Figure~\ref{fig:ablation}; Supplementary
+Table~S7 gives every setting).
+
+\textbf{Perturbed audit models are unnecessary.} Ordinary dispatch keeps
+the slots, statistics and confirmation rule but sends the current global
+model and aggregates every non-quarantined response. Across all 32
+settings at 30\% and 40\% it removed exactly the same free riders as
+challenge dispatch, never removed an honest client, and changed final
+accuracy by at most 0.62 percentage points
+(Table~\ref{tab:passive}). Sending an \emph{unperturbed} frozen copy
+($\gamma=0$) while still withholding responses is worse: it removed 488
+of 640 free riders and failed on FR3 and FR4 in five settings, because
+repeated identical models change the history those strategies average.
+Detection therefore comes from comparing peers, not from perturbing what
+they receive, and the ordinary global model is the best slot content.
+
+
+% BEGIN SOURCE: generated/v76/dispatch_table.tex
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Ordinary versus challenge dispatch at both prevalences. Every run removes all free riders and no honest client.}\label{tab:passive}
+\begin{tabular}{ll cccc @{\hspace{14pt}} cccc}\toprule
+& & \multicolumn{4}{c}{30\% free riders} & \multicolumn{4}{c}{40\% free riders} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+& & \multicolumn{2}{c}{Completion round} & \multicolumn{2}{c}{Honest withheld (\%)} & \multicolumn{2}{c}{Completion round} & \multicolumn{2}{c}{Honest withheld (\%)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Setting & Attack & Ord. & Chal. & Ord. & Chal. & Ord. & Chal. & Ord. & Chal. \\ \midrule
+MNIST IID & FR1 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.0 & 11.0 \\
+ & FR2 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.0 & 11.0 \\
+ & FR3 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.0 & 11.0 \\
+ & FR4 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.0 & 11.0 \\
+\midrule
+MNIST non-IID & FR1 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.0 & 11.0 \\
+ & FR2 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.0 & 11.0 \\
+ & FR3 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.0 & 12.3 \\
+ & FR4 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.7 & 11.0 \\
+\midrule
+CIFAR-10 IID & FR1 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.0 & 11.0 \\
+ & FR2 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.0 & 11.0 \\
+ & FR3 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.0 & 11.0 \\
+ & FR4 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.0 & 11.0 \\
+\midrule
+CIFAR-10 non-IID & FR1 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.0 & 11.0 \\
+ & FR2 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.0 & 11.0 \\
+ & FR3 & 30 & 80 & 1.2 & 16.6 & 50 & 60 & 0.0 & 18.5 \\
+ & FR4 & 30 & 30 & 0.0 & 11.0 & 30 & 30 & 0.3 & 11.0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{.97\textwidth}{\scriptsize Ord.: ordinary dispatch (global model in every audit slot; non-quarantined responses aggregated). Chal.: challenge dispatch, the matched run of the main grid. Both use the same slots, statistics and confirmation rule. Withheld: active honest client-rounds not aggregated. Final accuracy differs between modes by at most 0.62 percentage points.}
+\end{table*}
+
+% END SOURCE: generated/v76/dispatch_table.tex
+
+
+\textbf{Both statistics are needed.} Using only the norm removed all 640
+free riders but also 24 honest clients in five non-IID runs, because
+honest non-IID clients can have persistently small updates. Using only
+the profile removed no honest client but missed FR4 in three of four
+settings and CIFAR-10 non-IID FR3, removing 480, because FR4 inherits the
+layer distribution of the averaged global update. The full detector,
+which nominates on both statistics and lets either confirm, removed all
+640 with no honest removal. Sendback evidence alone removed exactly the
+160 FR1 clients.
+
+\textbf{Retained evidence matters in slow settings.} Counting
+certificates only from adjacent cycles removed 600 of 640 free riders,
+failing only on CIFAR-10 non-IID FR3, where certificates arrive in
+non-adjacent cycles and must be retained across ambiguous ones.
+
+
+% BEGIN SOURCE: generated/v76/ablation_table.tex
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Ablation summary (40\% free riders, 16 settings and 640 free riders per arm).}\label{tab:ablation}
+\begin{tabular}{lccc>{\raggedright\arraybackslash}p{1.95cm}}\toprule
+& Removed & Full & Honest & Incomplete \\
+Arm & (of 640) & (of 16) & removed & by attack \\ \midrule
+Full detector & 640 & 16 & 0 & -- \\
+\midrule
+Ordinary dispatch & 640 & 16 & 0 & -- \\
+Frozen copy ($\gamma{=}0$) & 488 & 11 & 0 & FR3 (2), FR4 (3) \\
+Adjacent cycles only & 600 & 15 & 0 & FR3 (1) \\
+Norm only & 640 & 16 & 24 (5 runs) & -- \\
+Profile only & 480 & 12 & 0 & FR3 (1), FR4 (3) \\
+Sendback only & 160 & 4 & 0 & FR2 (4), FR3 (4), FR4 (4) \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize Arms are defined in Sections~\ref{sec:dispatch} and~\ref{sec:ablation}. Incomplete: settings without full removal, by attack. Supplementary Table~S7 gives every setting.}
+\end{table}
+
+% END SOURCE: generated/v76/ablation_table.tex
+
+
+% BEGIN SOURCE: generated/v76/ablation_figure.tex
+\begin{figure}[!t]\centering\begin{tikzpicture}
+\begin{axis}[ybar stacked,width=\columnwidth,height=4.5cm,bar width=13pt,ymin=0,ymax=720,enlarge x limits=0.08,
+ ylabel={Free riders removed (of 640)},ylabel style={font=\footnotesize},ytick={0,160,320,480,640},
+ symbolic x coords={full,ordinary,frozen,no_memory,norm_only,profile_only,sendback_only},xtick=data,
+ xticklabels={{Full},{Ordinary},{Frozen},{Adjacent\\cycles},{Norm\\only},{Profile\\only},{Send-\\back}},
+ xticklabel style={align=center,font=\scriptsize},yticklabel style={font=\footnotesize},
+ ymajorgrids,grid style={black!8},axis line style={black!40},tick style={black!40},
+ legend style={at={(0.5,1.02)},anchor=south,font=\scriptsize,draw=none,/tikz/every even column/.append style={column sep=6pt}},
+ legend columns=4,legend cell align=left,clip=false]
+\addplot[draw=white,line width=.3pt,fill=fr1col] coordinates {(full,160) (ordinary,160) (frozen,160) (no_memory,160) (norm_only,160) (profile_only,160) (sendback_only,160)};
+\addlegendentry{FR1}
+\addplot[draw=white,line width=.3pt,fill=fr2col] coordinates {(full,160) (ordinary,160) (frozen,160) (no_memory,160) (norm_only,160) (profile_only,160) (sendback_only,0)};
+\addlegendentry{FR2}
+\addplot[draw=white,line width=.3pt,fill=fr3col] coordinates {(full,160) (ordinary,160) (frozen,112) (no_memory,120) (norm_only,160) (profile_only,120) (sendback_only,0)};
+\addlegendentry{FR3}
+\addplot[draw=white,line width=.3pt,fill=fr4col] coordinates {(full,160) (ordinary,160) (frozen,56) (no_memory,160) (norm_only,160) (profile_only,40) (sendback_only,0)};
+\addlegendentry{FR4}
+\node[font=\scriptsize,anchor=south,text=black!60] at (axis cs:full,640){0 hon.};
+\node[font=\scriptsize,anchor=south,text=black!60] at (axis cs:ordinary,640){0 hon.};
+\node[font=\scriptsize,anchor=south,text=black!60] at (axis cs:frozen,488){0 hon.};
+\node[font=\scriptsize,anchor=south,text=black!60] at (axis cs:no_memory,600){0 hon.};
+\node[font=\scriptsize,anchor=south,text=removal] at (axis cs:norm_only,640){24 hon.};
+\node[font=\scriptsize,anchor=south,text=black!60] at (axis cs:profile_only,480){0 hon.};
+\node[font=\scriptsize,anchor=south,text=black!60] at (axis cs:sendback_only,160){0 hon.};
+\end{axis}\end{tikzpicture}
+\caption{Where each ablation loses detection (40\% free riders, four dataset--partition settings per attack, 160 free riders per attack). Labels above the bars give honest clients removed. Arms are defined in Table~\ref{tab:ablation}.}
+\label{fig:ablation}
+\end{figure}
+
+% END SOURCE: generated/v76/ablation_figure.tex
+
+
+\subsection{Robustness and Limits}\label{sec:attacks}
+\textbf{Lower prevalence.} At 10\% and 20\% free riders, SPARC-FL removed
+every free rider under every strategy (Table~\ref{tab:low-share}). At 5\%
+it removed only FR1, through sendback: the support
+rule~\eqref{eq:cohort-support} needs ten nominated clients among 100, so
+a five-client cohort cannot be certified. One honest client was removed,
+in CIFAR-10 non-IID FR3 at 10\%.
+
+
+% BEGIN SOURCE: generated/saudi/low_share_table.tex
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Completed lower-prevalence checks.}\label{tab:low-share}
+\begin{tabular}{llrrrrr}\toprule
+Dataset & Split & FR (\%) & FR1 & FR2 & FR3 & FR4 \\ \midrule
+MNIST & Non-IID & 5 & 5/5 & 0/5 & 0/5 & 0/5 \\
+MNIST & Non-IID & 10 & 10/10 & 10/10 & 10/10 & 10/10 \\
+MNIST & Non-IID & 20 & 20/20 & 20/20 & 20/20 & 20/20 \\
+\midrule
+MNIST & IID & 5 & 5/5 & 0/5 & 0/5 & 0/5 \\
+MNIST & IID & 10 & 10/10 & 10/10 & 10/10 & 10/10 \\
+MNIST & IID & 20 & 20/20 & 20/20 & 20/20 & 20/20 \\
+\midrule
+CIFAR-10 & Non-IID & 5 & 5/5 & 0/5 & 0/5 & 0/5 \\
+CIFAR-10 & Non-IID & 10 & 10/10 & 10/10 & 10/10$^{\dagger}$ & 10/10 \\
+CIFAR-10 & Non-IID & 20 & 20/20 & 20/20 & 20/20 & 20/20 \\
+\midrule
+CIFAR-10 & IID & 5 & 5/5 & 0/5 & 0/5 & 0/5 \\
+CIFAR-10 & IID & 10 & 10/10 & 10/10 & 10/10 & 10/10 \\
+CIFAR-10 & IID & 20 & 20/20 & 20/20 & 20/20 & 20/20 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize Completed 100-round runs, one per setting, 100 clients. Entries: free riders removed / present. $\dagger$ One honest removal; all other runs have none.}
+\end{table}
+
+% END SOURCE: generated/saudi/low_share_table.tex
+
+
+\textbf{Honest-only federations.} Four federations without free riders
+(both datasets and partitions) removed no client.
+
+\textbf{Heterogeneity.} Table~\ref{tab:hetero} varies the label skew of
+the non-IID partition. At Dirichlet $\alpha=1.0$, milder than the main
+setting, SPARC-FL removed every FR3 and FR4 free rider on both datasets
+with no honest removal. At $\alpha=0.1$, where most clients hold only one
+or two classes, detection largely failed: only MNIST FR3 was removed (39
+of 40, with three honest clients), while MNIST FR4 and both strategies on
+CIFAR-10 were not removed at all. Honest updates under such skew differ so
+much from one another that the fabricated cohort no longer stands apart.
+Undetected FR3 lowered CIFAR-10 accuracy to 63.84\%, against 73.19\% for
+an honest-only federation. Honest-only federations removed no client at
+either $\alpha$.
+
+
+% BEGIN SOURCE: generated/v76/hetero_table.tex
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Heterogeneity: non-IID data with Dirichlet $\alpha=0.1$ (strong label skew), $0.5$ (main setting) and $1.0$, 40\% free riders, challenge dispatch.}\label{tab:hetero}
+\begin{tabular}{ll ccc ccc ccc}\toprule
+& & \multicolumn{3}{c}{Free riders removed} & \multicolumn{3}{c}{Honest clients removed} & \multicolumn{3}{c}{Final accuracy (\%)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Dataset & Population & $\alpha{=}0.1$ & $\alpha{=}0.5$ & $\alpha{=}1.0$ & $\alpha{=}0.1$ & $\alpha{=}0.5$ & $\alpha{=}1.0$ & $\alpha{=}0.1$ & $\alpha{=}0.5$ & $\alpha{=}1.0$ \\ \midrule
+MNIST & Honest only & -- & -- & -- & 0 & 0 & 0 & 98.60 & 99.04 & 99.08 \\
+ & FR3 & \textbf{39/40} & 40/40 & 40/40 & 3 & 0 & 0 & 98.24 & 98.93 & 98.84 \\
+ & FR4 & \textbf{0/40} & 40/40 & 40/40 & 0 & 0 & 0 & 98.58 & 98.98 & 98.80 \\
+\midrule
+CIFAR-10 & Honest only & -- & -- & -- & 0 & 0 & 0 & 73.19 & 77.64 & 78.59 \\
+ & FR3 & \textbf{0/40} & 40/40 & 40/40 & 0 & 0 & 0 & 63.84 & 74.89 & 76.30 \\
+ & FR4 & \textbf{0/40} & 40/40 & 40/40 & 0 & 0 & 0 & 68.94 & 75.14 & 76.23 \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{.97\textwidth}{\scriptsize The $\alpha=0.5$ columns are the matched honest-only and main-grid runs. Bold: incomplete removal. Honest-only federations have 100 honest clients, so their accuracy is not directly comparable with the 60 honest clients of the 40\% runs.}
+\end{table*}
+
+% END SOURCE: generated/v76/hetero_table.tex
+
+
+\textbf{Adaptive, mixed and published attacks.} Table~\ref{tab:attacks}
+and Figure~\ref{fig:attack-timeline} report attacks beyond FR1--FR4.
+Fraboni's disguised free rider was removed completely at round 30 at both
+prevalences. Zhu's scaled-delta attack at 30\% was removed for 27 of 30
+clients. An oracle norm-matched FR4 (NM-FR4), which copies the previous
+round's median honest norm, evaded removal in three of four settings:
+matching the norm silences the norm statistic, and FR4's profile is
+close to honest. A mixture of all four strategies was removed completely
+on CIFAR-10, but on MNIST only its ten FR1 clients were removed: a cohort
+built from different fabrications is too dispersed to pass the
+certificates, which compare the separation with the cohort's own spread.
+Finally, Zhu's attack at 40\% caused the global model to diverge before
+any cycle was certified: accuracy collapsed after round 60 and the run
+stopped at round 74 on a non-finite response. We count it as a failure
+to protect the model.
+
+
+% BEGIN SOURCE: generated/v76/attack_table.tex
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\caption{Adaptive, mixed and published attacks.}\label{tab:attacks}
+\begin{tabular}{llcccc}\toprule
+Attack & Setting & Removed & Hon. & Round & Acc. (\%) \\ \midrule
+NM-FR4 & MNIST IID & \textbf{0/40} & 0 & -- & 98.80 \\
+ & MNIST non-IID & \textbf{0/40} & 0 & -- & 98.92 \\
+ & CIFAR-10 IID & 40/40 & 0 & 70 & 75.35 \\
+ & CIFAR-10 non-IID & \textbf{0/40} & 0 & -- & 73.52 \\
+\midrule
+Mixed & MNIST IID & \textbf{10/40} & 0 & -- & 98.80 \\
+ & MNIST non-IID & \textbf{10/40} & 0 & -- & 98.82 \\
+ & CIFAR-10 IID & 40/40 & 0 & 50 & 77.21 \\
+ & CIFAR-10 non-IID & 40/40 & 0 & 100 & 74.99 \\
+\midrule
+Fraboni & MNIST non-IID, 30\% & 30/30 & 0 & 30 & 99.01 \\
+ & MNIST non-IID, 40\% & 40/40 & 0 & 30 & 98.95 \\
+Zhu & MNIST non-IID, 30\% & \textbf{27/30} & 0 & -- & 99.06 \\
+ & MNIST non-IID, 40\% & \textbf{0/40}$^{\ddagger}$ & 0 & -- & -- \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize 40\% free riders unless stated; 100 clients, 100 rounds. Removed: free riders removed / present (bold: incomplete). Hon.: honest removals. Round: completion round. NM-FR4: FR4 rescaled to the previous round\textquotesingle s median honest norm (oracle information). Mixed: 10 clients each of FR1--FR4. Matched standard FR4 runs of the main grid remove 40/40 in all four settings. $\ddagger$ Terminated: the run stopped at round 74 on a non-finite response, with no removal before then; accuracy was 9.80\% at round 73, its last completed round, so no round-100 accuracy exists.}
+\end{table}
+
+% END SOURCE: generated/v76/attack_table.tex
+
+
+% BEGIN SOURCE: generated/v76/attack_timeline_figure.tex
+\begin{figure}[!t]\centering\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=4.5cm,xmin=0,xmax=100,ymin=-4,ymax=104,xtick={0,20,...,100},ytick={0,25,50,75,100},
+ xlabel={Round},ylabel={Free riders removed (\%)},label style={font=\footnotesize},tick label style={font=\footnotesize},
+ grid=major,grid style={black!8},axis line style={black!40},tick style={black!40},
+ legend style={at={(0.5,1.02)},anchor=south,font=\scriptsize,draw=none,/tikz/every even column/.append style={column sep=5pt}},
+ legend columns=2,legend cell align=left]
+\addplot[const plot,solid,line width=1.1pt,color=fr4col,mark=square*,mark size=1.5pt,mark options={solid}] coordinates {(0,0.0) (10,0.0) (20,0.0) (30,0.0) (40,0.0) (50,0.0) (60,0.0) (70,100.0) (80,100.0) (90,100.0) (100,100.0)};
+\addlegendentry{NM-FR4, CIFAR-10 IID}
+\addplot[const plot,dashed,line width=1.1pt,color=fr4col,mark=square,mark size=1.5pt,mark options={solid}] coordinates {(0,0.0) (10,0.0) (20,0.0) (30,0.0) (40,0.0) (50,0.0) (60,0.0) (70,0.0) (80,0.0) (90,0.0) (100,0.0)};
+\addlegendentry{NM-FR4, other three}
+\addplot[const plot,solid,line width=1.1pt,color=fr2col,mark=*,mark size=1.5pt,mark options={solid}] coordinates {(0,0.0) (10,0.0) (20,0.0) (30,50.0) (40,60.0) (50,100.0) (60,100.0) (70,100.0) (80,100.0) (90,100.0) (100,100.0)};
+\addlegendentry{Mixed, CIFAR-10 IID}
+\addplot[const plot,dashed,line width=1.1pt,color=fr2col,mark=o,mark size=1.5pt,mark options={solid}] coordinates {(0,0.0) (10,0.0) (20,0.0) (30,25.0) (40,25.0) (50,25.0) (60,50.0) (70,50.0) (80,50.0) (90,50.0) (100,100.0)};
+\addlegendentry{Mixed, CIFAR-10 non-IID}
+\addplot[const plot,solid,line width=1.1pt,color=fr1col,mark=triangle*,mark size=1.5pt,mark options={solid}] coordinates {(0,0.0) (10,0.0) (20,0.0) (30,25.0) (40,25.0) (50,25.0) (60,25.0) (70,25.0) (80,25.0) (90,25.0) (100,25.0)};
+\addlegendentry{Mixed, MNIST (both)}
+\addplot[const plot,solid,line width=1.1pt,color=fr3col,mark=diamond*,mark size=1.5pt,mark options={solid}] coordinates {(0,0.0) (10,0.0) (20,0.0) (30,0.0) (40,0.0) (50,90.0) (60,90.0) (70,90.0) (80,90.0) (90,90.0) (100,90.0)};
+\addlegendentry{Zhu, MNIST non-IID 30\%}
+\addplot[only marks,mark=x,mark size=3.2pt,line width=1.1pt,color=removal] coordinates {(74,0.0)};
+\addlegendentry{Zhu 40\%, terminated}
+\end{axis}\end{tikzpicture}
+\caption{Cumulative removal under the adaptive, mixed and published attacks. Each matched standard FR1--FR4 run reaches 100\% by round 30 in the MNIST settings and by round 60 in CIFAR-10. Fraboni runs (not shown) reach 100\% at round 30. The cross marks the Zhu 40\% run, which removed no free rider before it stopped at round 74 (Table~\ref{tab:attacks}).}
+\label{fig:attack-timeline}
+\end{figure}
+
+% END SOURCE: generated/v76/attack_timeline_figure.tex
+
+
+\subsection{Comparison with Simpler and Learned Detectors}\label{sec:baselines}\label{sec:baseline}
+\textbf{One-round robust norm threshold.} A lower-tail median/MAD norm
+threshold ($\alpha=0.01$) on all round-20 responses at 40\% flagged no
+honest client but caught every free rider in only 5 of 16 settings and
+none in the other 11, because 40\% fabricated norms contaminate the
+median and MAD. Per-slot peer statistics with a cohort split and repeated
+confirmation avoid this failure. A cosine threshold is unlikely to do
+better: FR4 follows the recent global direction and FR1's zero update has
+no direction.
+
+\textbf{STD-DAGMM.} Our STD-DAGMM reproduction flagged none of the 4,000
+free-rider responses in each instrumented run (non-IID FR3, 40\%) while
+flagging about 2,200 honest responses. To check the reproduction, we
+approximated Lin \emph{et al.}'s MNIST setting~\cite{lin2019freeriders}
+with one free rider among 100 clients (Table~\ref{tab:lin}). There,
+STD-DAGMM ranked the free rider first in every round at global rate
+$\eta=0.3$, but at $\eta=1.0$ its mean AUROC fell to 0.54. STD-DAGMM thus
+works in the setting it was designed for, but its behavior depends on the
+setting and it did not transfer to ours, while costing about 126~s per
+round for its 52-million-parameter autoencoder.
+
+
+% BEGIN SOURCE: generated/v76/lin_table.tex
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{STD-DAGMM in an approximation of Lin \emph{et al.}\textquotesingle s MNIST setting (one free rider among 100 clients, 10 rounds).}\label{tab:lin}
+\begin{tabular}{ccccc}\toprule
+Global rate & Mean AUROC & Rounds free rider & Honest flags & Fitting \\
+$\eta$ & (min) & flagged & per round & (s/round) \\ \midrule
+0.3 & 1.00 (1.00) & 10/10 & 1.5 & 126 \\
+1.0 & 0.54 (0.02) & 4/10 & 10.9 & 128 \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize Two-layer fully connected model, one local epoch, delta-weight attack (DWA). Unstated details (hidden width, optimizer, autoencoder epochs) were declared before the runs. Labels are used only after scoring.}
+\end{table}
+
+% END SOURCE: generated/v76/lin_table.tex
+
+
+\section{Complexity}\label{sec:complexity}
+Let $N$ be the active population, $P$ the floating model coordinates, $L$
+the floating tensors, $B$ bootstrap replicates and $K=\lceil\sqrt N\rceil$
+bins. Feature extraction reads $O(NP)$ coordinates per round, the same
+order as aggregation. Leave-one-out profile comparisons cost $O(N^2L)$,
+with $O(N^2\log N)$ additional scalar-median work in the current
+implementation, and bootstrap splitting costs $O(B(N+K))$. For $T$ rounds,
+$M$ audit cycles and $A$ sparse audits, total detector work is
+\begin{equation}\label{eq:detector-work}
+\mathcal W_{\rm det}=O\bigl(TNP+(M+A)\bigl[N^2(L+\log N)+B(N+K)\bigr]\bigr).
+\end{equation}
+By~\eqref{eq:detector-work}, the detector is linear in model size and
+quadratic in client count, and no auxiliary model is trained. Working state is $O(NL+BN+BK)$ plus $O(N)$
+counters and fingerprints; challenge dispatch adds $O(P)$ for the two
+stored challenges, which ordinary dispatch does not need. Communication
+is the $O(NP)$ per round of FedAvg (Supplementary Tables S3--S4).
+
+\section{Discussion and Limitations}\label{sec:discussion}
+\textbf{When SPARC-FL works.} The method succeeds when free riders form a
+sufficiently large and internally consistent group whose updates differ
+from trained ones in size or in layer distribution, relative to the
+spread among honest clients. All observed failures violate one of these
+conditions: fewer than ten free riders among 100 clients, label skew so
+strong ($\alpha=0.1$) that honest updates are as dispersed as fabricated
+ones, an attacker that knows the honest norm scale, a mixture of
+strategies, or a divergent attack that destroys the model before
+confirmation.
+
+\textbf{Honest-client safety.} Repeated confirmation reduces reliance on
+isolated anomalies, but an honest client keeps its local data across
+cycles, so a persistently unusual honest client can collect repeated
+certificates. All honest removals we observe occur under non-IID data,
+and they become more frequent at $\alpha=0.1$. The decision boundaries
+come from the observed population rather than attack-fitted thresholds,
+but the cohort support, bootstrap confidence and confirmation lengths are
+fixed design choices that we did not sweep.
+
+\textbf{Adaptive attackers.} A detector that sees only returned models
+cannot distinguish two clients whose responses are statistically
+identical, even if only one trained. Norm matching and mixed strategies
+show that SPARC-FL's evidence can be suppressed, and both kept accuracy
+close to honest levels, so they remain profitable for the attacker.
+Defending against them would need evidence that is costly to imitate,
+such as per-client challenges that a fabricated response cannot follow,
+or information beyond the returned model.
+
+\textbf{Deployment and scope.} The server inspects individual updates, so
+SPARC-FL cannot run unchanged behind secure
+aggregation~\cite{bonawitz2017practical}, and it does not provide
+differential privacy~\cite{kairouz2021advances,zhu2019leakage,melis2019leakage}.
+The reference population assumes an honest majority, which Sybil
+identities could distort, and the experiments assume full participation.
+We used one architecture per dataset and 100 clients; larger and more
+heterogeneous federations~\cite{caldas2018leaf,lai2022fedscale} remain
+untested, and the robustness experiments were run once per setting and
+under challenge dispatch. The published attacks are our parameter-level
+adaptations evaluated on MNIST non-IID only, and methods that need
+canaries, client reports or peer evaluation were not re-implemented.
+
+\textbf{Code and evidence.} The simulator, detector, experiment plans and
+records are available at\par
+{\footnotesize\urlstyle{same}\url{https://github.com/Aashnan-Rahman/Mitigating-Free-Rider}}
+
+\section{Conclusion}
+SPARC-FL shows that free riders can be detected cheaply from the returned
+models alone. By comparing update norms and layer profiles with peers and
+removing a client only when the same statistic singles it out repeatedly,
+it removed every free rider at 30\% and 40\% prevalence on MNIST and
+CIFAR-10 with 99.91\% precision, kept final accuracy within
+0.35 percentage points of an oracle that never aggregates a
+free rider, and spent under one second of server time per round, about
+98\% less than an autoencoder-based detector, without extra
+communication or client work. Its limits are equally clear: it needs at
+least 10\% free riders, it loses most detections under extreme label
+skew, persistently unusual honest clients can be removed, and attackers
+that match honest norms or mix strategies can evade it. Making
+response-only detection robust to strong heterogeneity and adaptive
+attackers is the main open problem.
+
+
+
+% BEGIN SOURCE: build/paper_v7_6.bbl
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{#1}
+\csname url@samestyle\endcsname
+\providecommand{\newblock}{\relax}
+\providecommand{\bibinfo}[2]{#2}
+\providecommand{\BIBentrySTDinterwordspacing}{\spaceskip=0pt\relax}
+\providecommand{\BIBentryALTinterwordstretchfactor}{4}
+\providecommand{\BIBentryALTinterwordspacing}{\spaceskip=\fontdimen2\font plus
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
+\providecommand{\BIBforeignlanguage}[2]{{%
+\expandafter\ifx\csname l@#1\endcsname\relax
+\typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
+\typeout{** loaded for the language `#1'. Using the pattern for}%
+\typeout{** the default language instead.}%
+\else
+\language=\csname l@#1\endcsname
+\fi
+#2}}
+\providecommand{\BIBdecl}{\relax}
+\BIBdecl
+
+\bibitem{mcmahan2017communication}
+\BIBentryALTinterwordspacing
+H.~B. McMahan, E.~Moore, D.~Ramage, S.~Hampson, and B.~{Ag{\"u}era y Arcas},
+  ``Communication-efficient learning of deep networks from decentralized
+  data,'' in \emph{Proceedings of the 20th International Conference on
+  Artificial Intelligence and Statistics}, ser. Proceedings of Machine Learning
+  Research, vol.~54.\hskip 1em plus 0.5em minus 0.4em\relax PMLR, 2017, pp.
+  1273--1282. [Online]. Available:
+  \url{https://proceedings.mlr.press/v54/mcmahan17a.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{kairouz2021advances}
+\BIBentryALTinterwordspacing
+P.~Kairouz, H.~B. McMahan, B.~Avent \emph{et~al.}, ``Advances and open problems
+  in federated learning,'' \emph{Foundations and Trends in Machine Learning},
+  vol.~14, no. 1--2, pp. 1--210, 2021. [Online]. Available:
+  \url{https://arxiv.org/abs/1912.04977}
+\BIBentrySTDinterwordspacing
+
+\bibitem{bagdasaryan2020backdoor}
+\BIBentryALTinterwordspacing
+E.~Bagdasaryan, A.~Veit, Y.~Hua, D.~Estrin, and V.~Shmatikov, ``How to backdoor
+  federated learning,'' in \emph{Proceedings of the Twenty Third International
+  Conference on Artificial Intelligence and Statistics}, ser. Proceedings of
+  Machine Learning Research, vol. 108.\hskip 1em plus 0.5em minus 0.4em\relax
+  PMLR, 2020, pp. 2938--2948. [Online]. Available:
+  \url{https://proceedings.mlr.press/v108/bagdasaryan20a.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{lin2019freeriders}
+\BIBentryALTinterwordspacing
+J.~Lin, M.~Du, and J.~Liu, ``Free-riders in federated learning: Attacks and
+  defenses,'' arXiv preprint arXiv:1911.12560, 2019. [Online]. Available:
+  \url{https://arxiv.org/abs/1911.12560}
+\BIBentrySTDinterwordspacing
+
+\bibitem{fraboni2021freerider}
+\BIBentryALTinterwordspacing
+Y.~Fraboni, R.~Vidal, and M.~Lorenzi, ``Free-rider attacks on model aggregation
+  in federated learning,'' in \emph{Proceedings of the 24th International
+  Conference on Artificial Intelligence and Statistics}, ser. Proceedings of
+  Machine Learning Research, vol. 130.\hskip 1em plus 0.5em minus 0.4em\relax
+  PMLR, 2021, pp. 1846--1854. [Online]. Available:
+  \url{https://proceedings.mlr.press/v130/fraboni21a.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{recasens2026frida}
+\BIBentryALTinterwordspacing
+P.~G. Recasens, {\'A}.~Horv{\'a}th, A.~Gutierrez-Torre, J.~Torres, J.~L.
+  Berral, and B.~Pej{\'o}, ``{FRIDA}: Free-rider detection using privacy
+  attacks,'' \emph{Journal of Information Security and Applications}, vol.~97,
+  2026, art. no. 104357. [Online]. Available:
+  \url{https://doi.org/10.1016/j.jisa.2025.104357}
+\BIBentrySTDinterwordspacing
+
+\bibitem{chen2022wef}
+\BIBentryALTinterwordspacing
+J.~Chen, M.~Li, T.~Liu, H.~Zheng, Y.~Cheng, and C.~Lin, ``Rethinking the
+  defense against free-rider attack from the perspective of model weight
+  evolving frequency,'' arXiv preprint arXiv:2206.05406, 2022. [Online].
+  Available: \url{https://arxiv.org/abs/2206.05406}
+\BIBentrySTDinterwordspacing
+
+\bibitem{wang2024frad}
+\BIBentryALTinterwordspacing
+B.~Wang, H.~Li, X.~Liu, and Y.~Guo, ``{FRAD}: Free-rider attacks detection
+  mechanism for federated learning in {AIoT},'' \emph{IEEE Internet of Things
+  Journal}, vol.~11, no.~3, pp. 4377--4388, 2024. [Online]. Available:
+  \url{https://doi.org/10.1109/JIOT.2023.3298606}
+\BIBentrySTDinterwordspacing
+
+\bibitem{wang2024pass}
+\BIBentryALTinterwordspacing
+J.~Wang, X.~Chang, J.~Mi{\v{s}}i{\'c}, V.~B. Mi{\v{s}}i{\'c}, and Y.~Wang,
+  ``{PASS}: A parameter audit-based secure and fair federated learning scheme
+  against free-rider attack,'' \emph{IEEE Internet of Things Journal}, vol.~11,
+  no.~1, pp. 1374--1384, 2024. [Online]. Available:
+  \url{https://doi.org/10.1109/JIOT.2023.3288936}
+\BIBentrySTDinterwordspacing
+
+\bibitem{zong2018dagmm}
+\BIBentryALTinterwordspacing
+B.~Zong, Q.~Song, M.~R. Min, W.~Cheng, C.~Lumezanu, D.~Cho, and H.~Chen, ``Deep
+  autoencoding gaussian mixture model for unsupervised anomaly detection,'' in
+  \emph{International Conference on Learning Representations}, 2018. [Online].
+  Available: \url{https://openreview.net/forum?id=BJJLHbb0-}
+\BIBentrySTDinterwordspacing
+
+\bibitem{zhu2021advanced}
+\BIBentryALTinterwordspacing
+Z.~Zhu, J.~Shu, X.~Zou, and X.~Jia, ``Advanced free-rider attacks in federated
+  learning,'' in \emph{NeurIPS Workshop on New Frontiers in Federated
+  Learning}, 2021. [Online]. Available:
+  \url{https://neurips2021workshopfl.github.io/NFFL-2021/papers/2021/Zhu2021.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{nakamura2026s2wef}
+\BIBentryALTinterwordspacing
+M.~Nakamura, ``Dynamic free-rider detection in cross-silo federated learning
+  via simulated attack patterns,'' arXiv preprint arXiv:2604.04611v3, 2026.
+  [Online]. Available: \url{https://arxiv.org/abs/2604.04611v3}
+\BIBentrySTDinterwordspacing
+
+\bibitem{guo2026flet}
+\BIBentryALTinterwordspacing
+S.~Guo, Y.~Wang, Z.~Su, Y.~Pan, T.~H. Luan, and X.~Luo, ``{FLET}:
+  Game-theoretic free-riding mitigation via test tasks in federated learning,''
+  \emph{IEEE Transactions on Networking}, pp. 3995--4010, 2026. [Online].
+  Available: \url{https://doi.org/10.1109/TON.2026.3668944}
+\BIBentrySTDinterwordspacing
+
+\bibitem{liang2024floom}
+\BIBentryALTinterwordspacing
+G.~Liang, S.~Chang, M.~Dai, and H.~Zhu, ``{FLoomChecker}: Repelling free-riders
+  in federated learning via training integrity verification,'' in \emph{2024
+  IEEE 30th International Conference on Parallel and Distributed Systems
+  (ICPADS)}, 2024, pp. 194--201. [Online]. Available:
+  \url{https://doi.org/10.1109/ICPADS63350.2024.00034}
+\BIBentrySTDinterwordspacing
+
+\bibitem{jia2021prooflearning}
+\BIBentryALTinterwordspacing
+H.~Jia, M.~Yaghini, C.~A. Choquette-Choo, N.~Dullerud, A.~Thudi,
+  V.~Chandrasekaran, and N.~Papernot, ``Proof-of-learning: Definitions and
+  practice,'' in \emph{IEEE Symposium on Security and Privacy}, 2021, pp.
+  1039--1056. [Online]. Available: \url{https://arxiv.org/abs/2103.05633}
+\BIBentrySTDinterwordspacing
+
+\bibitem{zhao2021veriml}
+\BIBentryALTinterwordspacing
+L.~Zhao, Q.~Wang, C.~Wang, Q.~Li, C.~Shen, and B.~Feng, ``{VeriML}: Enabling
+  integrity assurances and fair payments for machine learning as a service,''
+  \emph{IEEE Transactions on Parallel and Distributed Systems}, vol.~32,
+  no.~10, pp. 2524--2540, Oct. 2021. [Online]. Available:
+  \url{https://doi.org/10.1109/TPDS.2021.3068195}
+\BIBentrySTDinterwordspacing
+
+\bibitem{blanchard2017krum}
+\BIBentryALTinterwordspacing
+P.~Blanchard, E.~M.~E. Mhamdi, R.~Guerraoui, and J.~Stainer, ``Machine learning
+  with adversaries: Byzantine tolerant gradient descent,'' in \emph{Advances in
+  Neural Information Processing Systems}, vol.~30, 2017. [Online]. Available:
+  \url{https://proceedings.neurips.cc/paper/6617-machine-learning-with-adversaries-byzantine-tolerant-gradient-descent.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{yin2018byzantine}
+\BIBentryALTinterwordspacing
+D.~Yin, Y.~Chen, K.~Ramchandran, and P.~Bartlett, ``Byzantine-robust
+  distributed learning: Towards optimal statistical rates,'' in
+  \emph{Proceedings of the 35th International Conference on Machine Learning},
+  ser. Proceedings of Machine Learning Research, vol.~80, 2018, pp. 5650--5659.
+  [Online]. Available: \url{https://proceedings.mlr.press/v80/yin18a.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{pillutla2022rfa}
+\BIBentryALTinterwordspacing
+K.~Pillutla, S.~M. Kakade, and Z.~Harchaoui, ``Robust aggregation for federated
+  learning,'' \emph{IEEE Transactions on Signal Processing}, vol.~70, pp.
+  1142--1154, 2022. [Online]. Available:
+  \url{https://doi.org/10.1109/TSP.2022.3153135}
+\BIBentrySTDinterwordspacing
+
+\bibitem{cao2021fltrust}
+\BIBentryALTinterwordspacing
+X.~Cao, M.~Fang, J.~Liu, and N.~Z. Gong, ``{FLTrust}: Byzantine-robust
+  federated learning via trust bootstrapping,'' in \emph{Network and
+  Distributed System Security Symposium}, 2021. [Online]. Available:
+  \url{https://www.ndss-symposium.org/wp-content/uploads/ndss2021_6C-2_24434_paper.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{li2020fedprox}
+\BIBentryALTinterwordspacing
+T.~Li, A.~K. Sahu, M.~Zaheer, M.~Sanjabi, A.~Talwalkar, and V.~Smith,
+  ``Federated optimization in heterogeneous networks,'' in \emph{Proceedings of
+  Machine Learning and Systems}, vol.~2, 2020. [Online]. Available:
+  \url{https://proceedings.mlsys.org/paper_files/paper/2020/hash/1f5fe83998a09396ebe6477d9475ba0c-Abstract.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{karimireddy2020scaffold}
+\BIBentryALTinterwordspacing
+S.~P. Karimireddy, S.~Kale, M.~Mohri, S.~Reddi, S.~Stich, and A.~T. Suresh,
+  ``{SCAFFOLD}: Stochastic controlled averaging for federated learning,'' in
+  \emph{Proceedings of the 37th International Conference on Machine Learning},
+  ser. Proceedings of Machine Learning Research, vol. 119, 2020, pp.
+  5132--5143. [Online]. Available:
+  \url{https://proceedings.mlr.press/v119/karimireddy20a.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{wang2020fednova}
+\BIBentryALTinterwordspacing
+J.~Wang, Q.~Liu, H.~Liang, G.~Joshi, and H.~V. Poor, ``Tackling the objective
+  inconsistency problem in heterogeneous federated optimization,'' in
+  \emph{Advances in Neural Information Processing Systems}, vol.~33, 2020.
+  [Online]. Available:
+  \url{https://papers.neurips.cc/paper_files/paper/2020/hash/564127c03caab942e503ee6f810f54fd-Abstract.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{ghorbani2019datashapley}
+\BIBentryALTinterwordspacing
+A.~Ghorbani and J.~Zou, ``Data shapley: Equitable valuation of data for machine
+  learning,'' in \emph{Proceedings of the 36th International Conference on
+  Machine Learning}, ser. Proceedings of Machine Learning Research, vol.~97,
+  2019, pp. 2242--2251. [Online]. Available:
+  \url{https://proceedings.mlr.press/v97/ghorbani19c.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{jia2019datavaluation}
+\BIBentryALTinterwordspacing
+R.~Jia, D.~Dao, B.~Wang, F.~A. Hubis, N.~Hynes, N.~M. Gurel, B.~Li, C.~Zhang,
+  D.~Song, and C.~Spanos, ``Towards efficient data valuation based on the
+  shapley value,'' in \emph{Proceedings of the 22nd International Conference on
+  Artificial Intelligence and Statistics}, ser. Proceedings of Machine Learning
+  Research, vol.~89, 2019, pp. 1167--1176. [Online]. Available:
+  \url{https://proceedings.mlr.press/v89/jia19a.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{liu2022gtgshapley}
+\BIBentryALTinterwordspacing
+Z.~Liu, Y.~Chen, H.~Yu, Y.~Liu, and L.~Cui, ``{GTG-Shapley}: Efficient and
+  accurate participant contribution evaluation in federated learning,''
+  \emph{ACM Transactions on Intelligent Systems and Technology}, vol.~13,
+  no.~4, 2022, art. no. 60. [Online]. Available:
+  \url{https://arxiv.org/abs/2109.02053}
+\BIBentrySTDinterwordspacing
+
+\bibitem{otsu1979threshold}
+\BIBentryALTinterwordspacing
+N.~Otsu, ``A threshold selection method from gray-level histograms,''
+  \emph{IEEE Transactions on Systems, Man, and Cybernetics}, vol.~9, no.~1, pp.
+  62--66, 1979. [Online]. Available:
+  \url{https://doi.org/10.1109/TSMC.1979.4310076}
+\BIBentrySTDinterwordspacing
+
+\bibitem{efron1979bootstrap}
+\BIBentryALTinterwordspacing
+B.~Efron, ``Bootstrap methods: Another look at the jackknife,'' \emph{The
+  Annals of Statistics}, vol.~7, no.~1, pp. 1--26, 1979. [Online]. Available:
+  \url{https://doi.org/10.1214/aos/1176344552}
+\BIBentrySTDinterwordspacing
+
+\bibitem{lecun1998gradient}
+\BIBentryALTinterwordspacing
+Y.~LeCun, L.~Bottou, Y.~Bengio, and P.~Haffner, ``Gradient-based learning
+  applied to document recognition,'' \emph{Proceedings of the IEEE}, vol.~86,
+  no.~11, pp. 2278--2324, 1998. [Online]. Available:
+  \url{https://doi.org/10.1109/5.726791}
+\BIBentrySTDinterwordspacing
+
+\bibitem{krizhevsky2009learning}
+\BIBentryALTinterwordspacing
+A.~Krizhevsky, ``Learning multiple layers of features from tiny images,''
+  University of Toronto, Tech. Rep., 2009. [Online]. Available:
+  \url{https://www.cs.toronto.edu/~kriz/cifar.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{bonawitz2017practical}
+\BIBentryALTinterwordspacing
+K.~Bonawitz, V.~Ivanov, B.~Kreuter, A.~Marcedone, H.~B. McMahan, S.~Patel,
+  D.~Ramage, A.~Segal, and K.~Seth, ``Practical secure aggregation for
+  privacy-preserving machine learning,'' in \emph{Proceedings of the 2017 ACM
+  SIGSAC Conference on Computer and Communications Security}, 2017, pp.
+  1175--1191. [Online]. Available:
+  \url{https://research.google/pubs/practical-secure-aggregation-for-privacy-preserving-machine-learning/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{zhu2019leakage}
+\BIBentryALTinterwordspacing
+L.~Zhu, Z.~Liu, and S.~Han, ``Deep leakage from gradients,'' in \emph{Advances
+  in Neural Information Processing Systems}, vol.~32, 2019. [Online].
+  Available:
+  \url{https://proceedings.neurips.cc/paper_files/paper/2019/hash/60a6c4002cc7b29142def8871531281a-Abstract.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{melis2019leakage}
+\BIBentryALTinterwordspacing
+L.~Melis, C.~Song, E.~D. Cristofaro, and V.~Shmatikov, ``Exploiting unintended
+  feature leakage in collaborative learning,'' in \emph{IEEE Symposium on
+  Security and Privacy}, 2019, pp. 691--706. [Online]. Available:
+  \url{https://doi.org/10.1109/SP.2019.00029}
+\BIBentrySTDinterwordspacing
+
+\bibitem{caldas2018leaf}
+\BIBentryALTinterwordspacing
+S.~Caldas, S.~M.~K. Duddu, P.~Wu, T.~Li, J.~Kone{\v{c}}n{\'y}, H.~B. McMahan,
+  V.~Smith, and A.~Talwalkar, ``{LEAF}: A benchmark for federated settings,''
+  arXiv preprint arXiv:1812.01097, 2018. [Online]. Available:
+  \url{https://arxiv.org/abs/1812.01097}
+\BIBentrySTDinterwordspacing
+
+\bibitem{lai2022fedscale}
+\BIBentryALTinterwordspacing
+F.~Lai, Y.~Dai, S.~Singapuram, J.~Liu, X.~Zhu, H.~Madhyastha, and M.~Chowdhury,
+  ``{FedScale}: Benchmarking model and system performance of federated learning
+  at scale,'' in \emph{Proceedings of the 39th International Conference on
+  Machine Learning}, ser. Proceedings of Machine Learning Research, vol. 162,
+  2022, pp. 11\,814--11\,827. [Online]. Available:
+  \url{https://proceedings.mlr.press/v162/lai22a.html}
+\BIBentrySTDinterwordspacing
+
+\end{thebibliography}
+
+% END SOURCE: build/paper_v7_6.bbl
+
+\end{document}

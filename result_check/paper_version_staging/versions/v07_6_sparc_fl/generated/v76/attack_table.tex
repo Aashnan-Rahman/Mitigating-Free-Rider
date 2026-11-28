@@ -1,0 +1,21 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\caption{Adaptive, mixed and published attacks.}\label{tab:attacks}
+\begin{tabular}{llcccc}\toprule
+Attack & Setting & Removed & Hon. & Round & Acc. (\%) \\ \midrule
+NM-FR4 & MNIST IID & \textbf{0/40} & 0 & -- & 98.80 \\
+ & MNIST non-IID & \textbf{0/40} & 0 & -- & 98.92 \\
+ & CIFAR-10 IID & 40/40 & 0 & 70 & 75.35 \\
+ & CIFAR-10 non-IID & \textbf{0/40} & 0 & -- & 73.52 \\
+\midrule
+Mixed & MNIST IID & \textbf{10/40} & 0 & -- & 98.80 \\
+ & MNIST non-IID & \textbf{10/40} & 0 & -- & 98.82 \\
+ & CIFAR-10 IID & 40/40 & 0 & 50 & 77.21 \\
+ & CIFAR-10 non-IID & 40/40 & 0 & 100 & 74.99 \\
+\midrule
+Fraboni & MNIST non-IID, 30\% & 30/30 & 0 & 30 & 99.01 \\
+ & MNIST non-IID, 40\% & 40/40 & 0 & 30 & 98.95 \\
+Zhu & MNIST non-IID, 30\% & \textbf{27/30} & 0 & -- & 99.06 \\
+ & MNIST non-IID, 40\% & \textbf{0/40}$^{\ddagger}$ & 0 & -- & -- \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize 40\% free riders unless stated; 100 clients, 100 rounds. Removed: free riders removed / present (bold: incomplete). Hon.: honest removals. Round: completion round. NM-FR4: FR4 rescaled to the previous round\textquotesingle s median honest norm (oracle information). Mixed: 10 clients each of FR1--FR4. Matched standard FR4 runs of the main grid remove 40/40 in all four settings. $\ddagger$ Terminated: the run stopped at round 74 on a non-finite response, with no removal before then; accuracy was 9.80\% at round 73, its last completed round, so no round-100 accuracy exists.}
+\end{table}

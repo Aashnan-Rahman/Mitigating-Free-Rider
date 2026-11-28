@@ -1,0 +1,10 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{STD-DAGMM in an approximation of Lin \emph{et al.}\textquotesingle s MNIST setting (one free rider among 100 clients, 10 rounds).}\label{tab:lin}
+\begin{tabular}{ccccc}\toprule
+Global rate & Mean AUROC & Rounds free rider & Honest flags & Fitting \\
+$\eta$ & (min) & flagged & per round & (s/round) \\ \midrule
+0.3 & 1.00 (1.00) & 10/10 & 1.5 & 126 \\
+1.0 & 0.54 (0.02) & 4/10 & 10.9 & 128 \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize Two-layer fully connected model, one local epoch, delta-weight attack (DWA). Unstated details (hidden width, optimizer, autoencoder epochs) were declared before the runs. Labels are used only after scoring.}
+\end{table}

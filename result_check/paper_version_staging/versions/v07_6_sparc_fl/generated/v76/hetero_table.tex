@@ -1,0 +1,16 @@
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Heterogeneity: non-IID data with Dirichlet $\alpha=0.1$ (strong label skew), $0.5$ (main setting) and $1.0$, 40\% free riders, challenge dispatch.}\label{tab:hetero}
+\begin{tabular}{ll ccc ccc ccc}\toprule
+& & \multicolumn{3}{c}{Free riders removed} & \multicolumn{3}{c}{Honest clients removed} & \multicolumn{3}{c}{Final accuracy (\%)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Dataset & Population & $\alpha{=}0.1$ & $\alpha{=}0.5$ & $\alpha{=}1.0$ & $\alpha{=}0.1$ & $\alpha{=}0.5$ & $\alpha{=}1.0$ & $\alpha{=}0.1$ & $\alpha{=}0.5$ & $\alpha{=}1.0$ \\ \midrule
+MNIST & Honest only & -- & -- & -- & 0 & 0 & 0 & 98.60 & 99.04 & 99.08 \\
+ & FR3 & \textbf{39/40} & 40/40 & 40/40 & 3 & 0 & 0 & 98.24 & 98.93 & 98.84 \\
+ & FR4 & \textbf{0/40} & 40/40 & 40/40 & 0 & 0 & 0 & 98.58 & 98.98 & 98.80 \\
+\midrule
+CIFAR-10 & Honest only & -- & -- & -- & 0 & 0 & 0 & 73.19 & 77.64 & 78.59 \\
+ & FR3 & \textbf{0/40} & 40/40 & 40/40 & 0 & 0 & 0 & 63.84 & 74.89 & 76.30 \\
+ & FR4 & \textbf{0/40} & 40/40 & 40/40 & 0 & 0 & 0 & 68.94 & 75.14 & 76.23 \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{.97\textwidth}{\scriptsize The $\alpha=0.5$ columns are the matched honest-only and main-grid runs. Bold: incomplete removal. Honest-only federations have 100 honest clients, so their accuracy is not directly comparable with the 60 honest clients of the 40\% runs.}
+\end{table*}

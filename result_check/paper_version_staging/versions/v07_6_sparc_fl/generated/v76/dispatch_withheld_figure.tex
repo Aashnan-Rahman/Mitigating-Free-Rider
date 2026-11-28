@@ -1,0 +1,23 @@
+\begin{figure}[!t]\centering\begin{tikzpicture}
+\begin{axis}[ybar,width=\columnwidth,height=4.6cm,bar width=6.2pt,enlarge x limits=0.15,ymin=0,ymax=19,
+ ylabel={Honest client-rounds withheld (\%)},ylabel style={font=\footnotesize},
+ symbolic x coords={MI,MN,CI,CN},xtick=data,
+ xticklabels={{MNIST\\IID},{MNIST\\non-IID},{CIFAR-10\\IID},{CIFAR-10\\non-IID}},
+ xticklabel style={align=center,font=\footnotesize},yticklabel style={font=\footnotesize},
+ ymajorgrids,grid style={black!8},axis line style={black!40},tick style={black!40},
+ nodes near coords,every node near coord/.append style={font=\tiny,rotate=90,anchor=west,text=black!75,
+  /pgf/number format/.cd,fixed,precision=1,zerofill},
+ legend style={at={(0.5,1.02)},anchor=south,font=\scriptsize,draw=none,/tikz/every even column/.append style={column sep=6pt}},
+ legend columns=2,legend cell align=left]
+\addplot[draw=ordinaryblue!45,fill=ordinaryblue!45,line width=0pt] coordinates {(MI,0.000) (MN,0.000) (CI,0.000) (CN,0.300)};
+\addlegendentry{Ordinary, 30\%}
+\addplot[draw=ordinaryblue,fill=ordinaryblue,line width=0pt] coordinates {(MI,0.000) (MN,0.175) (CI,0.000) (CN,0.087)};
+\addlegendentry{Ordinary, 40\%}
+\addplot[draw=challengeaqua!45,fill=challengeaqua!45,line width=0pt] coordinates {(MI,11.000) (MN,11.000) (CI,11.000) (CN,12.393)};
+\addlegendentry{Challenge, 30\%}
+\addplot[draw=challengeaqua,fill=challengeaqua,line width=0pt] coordinates {(MI,11.000) (MN,11.321) (CI,11.000) (CN,12.871)};
+\addlegendentry{Challenge, 40\%}
+\end{axis}\end{tikzpicture}
+\caption{Honest responses withheld from aggregation under each dispatch mode (mean over FR1--FR4). Table~\ref{tab:passive} gives each attack. Both modes remove all 1120 free riders in these settings and no honest client.}
+\label{fig:dispatch-withheld}
+\end{figure}

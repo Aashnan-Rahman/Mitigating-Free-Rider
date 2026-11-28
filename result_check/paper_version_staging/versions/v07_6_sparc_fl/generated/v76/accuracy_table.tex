@@ -1,0 +1,19 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}
+\caption{Final test accuracy (\%) with free riders present. SPARC-FL uses ordinary dispatch. The oracle excludes every free rider before training and is the best any detector can do.}\label{tab:accuracy}
+\begin{tabular}{llc cc cc c}\toprule
+& & & \multicolumn{2}{c}{No defense} & \multicolumn{2}{c}{SPARC-FL} & \\ \cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Dataset & Partition & FR (\%) & Mean & Worst & Mean & Worst & Oracle \\ \midrule
+MNIST & IID & 30 & 98.92 & 98.83 & 98.98 & 98.83 & 99.02 \\
+ &  & 40 & 98.77 & 98.61 & 98.90 & 98.82 & 98.98 \\
+\cmidrule(lr){2-8}
+MNIST & non-IID & 30 & 98.89 & 98.73 & 99.02 & 99.01 & 99.08 \\
+ &  & 40 & 98.78 & 98.44 & 98.97 & 98.95 & 99.02 \\
+\midrule
+CIFAR-10 & IID & 30 & 77.67 & 76.84 & 78.16 & 77.99 & -- \\
+ &  & 40 & 76.61 & 75.31 & 77.34 & 77.27 & -- \\
+\cmidrule(lr){2-8}
+CIFAR-10 & non-IID & 30 & 75.29 & 74.05 & 76.06 & 75.98 & 76.33 \\
+ &  & 40 & 74.17 & 72.55 & 75.26 & 74.95 & 75.28 \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize Mean and worst over FR1--FR4; matched runs share the data partition, free-rider identities and initialization. No defense: FedAvg aggregating every response. Oracle: one run per row, valid for all four strategies because no free-rider response is ever aggregated; --: not available.}
+\end{table}

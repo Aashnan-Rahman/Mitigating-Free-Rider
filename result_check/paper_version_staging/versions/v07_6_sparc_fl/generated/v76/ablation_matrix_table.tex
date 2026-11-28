@@ -1,0 +1,32 @@
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Ablation of dispatch, perturbation and detector components in every setting (40\% free riders, 40 per run). Cells give free riders removed, with the completion round as a subscript when all 40 are removed.}\label{tab:ablation-matrix}
+\begin{tabular}{ll ccc c ccc}\toprule
+& & \multicolumn{3}{c}{Dispatch (both statistics, retained evidence)} & \multicolumn{1}{c}{Evidence} & \multicolumn{3}{c}{Single evidence channel} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-6}\cmidrule(lr){7-9}
+Setting & Attack & Full & Ordinary & Frozen & Adjacent & Norm only & Profile only & Sendback only \\ \midrule
+MNIST IID & FR1 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} \\
+ & FR2 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & \textbf{0} \\
+ & FR3 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{50} & 40\,\textsubscript{30} & 40\,\textsubscript{80} & 40\,\textsubscript{30} & \textbf{0} \\
+ & FR4 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & \textbf{0} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & \textbf{0} & \textbf{0} \\
+\midrule
+MNIST non-IID & FR1 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} \\
+ & FR2 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30}\,$^{\dagger4}$ & 40\,\textsubscript{30} & \textbf{0} \\
+ & FR3 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & \textbf{27} & 40\,\textsubscript{30} & 40\,\textsubscript{90} & 40\,\textsubscript{30} & \textbf{0} \\
+ & FR4 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & \textbf{6} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & \textbf{0} & \textbf{0} \\
+\midrule
+CIFAR-10 IID & FR1 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} \\
+ & FR2 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & \textbf{0} \\
+ & FR3 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{60} & \textbf{0} \\
+ & FR4 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{40} & \textbf{0} \\
+\midrule
+CIFAR-10 non-IID & FR1 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30}\,$^{\dagger6}$ & 40\,\textsubscript{30} & 40\,\textsubscript{30} \\
+ & FR2 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30} & 40\,\textsubscript{30}\,$^{\dagger7}$ & 40\,\textsubscript{30} & \textbf{0} \\
+ & FR3 & 40\,\textsubscript{60} & 40\,\textsubscript{50} & \textbf{5} & \textbf{0} & 40\,\textsubscript{30}\,$^{\dagger5}$ & \textbf{0} & \textbf{0} \\
+ & FR4 & 40\,\textsubscript{30} & 40\,\textsubscript{30} & \textbf{10} & 40\,\textsubscript{30} & 40\,\textsubscript{40}\,$^{\dagger2}$ & \textbf{0} & \textbf{0} \\
+\midrule
+\multicolumn{2}{l}{Free riders removed (of 640)} & 640 & 640 & 488 & 600 & 640 & 480 & 160 \\
+\multicolumn{2}{l}{Settings with full removal (of 16)} & 16 & 16 & 11 & 15 & 16 & 12 & 4 \\
+\multicolumn{2}{l}{Honest clients removed} & 0 & 0 & 0 & 0 & 24 & 0 & 0 \\ \bottomrule
+\end{tabular}
+\par\smallskip\parbox{.97\textwidth}{\scriptsize Full: the matched run of the main grid (challenge dispatch, $\gamma=0.01$, norm, profile and sendback evidence, evidence retained across ambiguous cycles). Ordinary: global model in the audit slots. Frozen: challenge slots carry an unperturbed frozen copy ($\gamma=0$) and responses are still withheld. Adjacent: adjacent cycles only, so removal still needs two same-component certificates but they must come from adjacent cycles. Single-channel arms keep challenge dispatch; the norm and profile arms nominate on one statistic and disable exact sendback. Bold: incomplete removal. $\dagger n$: $n$ honest clients removed.}
+\end{table*}

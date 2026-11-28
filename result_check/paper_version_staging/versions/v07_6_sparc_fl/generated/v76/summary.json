@@ -1,0 +1,457 @@
+{
+ "numbers": {
+  "ordinary_runs": 32,
+  "ordinary_fr_removed": 1120,
+  "ordinary_fr_total": 1120,
+  "ordinary_honest_removed": 0,
+  "ord_wh_max_30": 1.2,
+  "chal_wh_min_30": 11.0,
+  "chal_wh_max_30": 16.571428571428573,
+  "same_round_30": 15,
+  "acc_diff_max_30": 0.6200000000000045,
+  "ord_wh_max_40": 0.7,
+  "chal_wh_min_40": 11.0,
+  "chal_wh_max_40": 18.483333333333334,
+  "same_round_40": 15,
+  "acc_diff_max_40": 0.28000000000000114,
+  "frozen_runs": 16,
+  "frozen_removed": 488,
+  "frozen_complete": 11,
+  "norm_only_runs": 16,
+  "norm_only_removed": 640,
+  "norm_only_complete": 16,
+  "norm_only_honest": 24,
+  "norm_only_honest_runs": 5,
+  "profile_only_runs": 16,
+  "profile_only_removed": 480,
+  "profile_only_complete": 12,
+  "profile_only_honest": 0,
+  "profile_only_honest_runs": 0,
+  "sendback_only_runs": 16,
+  "sendback_only_removed": 160,
+  "sendback_only_complete": 4,
+  "sendback_only_honest": 0,
+  "sendback_only_honest_runs": 0,
+  "no_memory_runs": 16,
+  "no_memory_removed": 600,
+  "no_memory_complete": 15,
+  "no_memory_honest": 0,
+  "no_memory_honest_runs": 0,
+  "arm_runs_total": 64,
+  "attack_runs": 8,
+  "published_completed": 3,
+  "published_total": 16,
+  "hetero_completed": 12,
+  "oracle_settings": 3,
+  "acc_max_shortfall": 0.3499999999999943,
+  "acc_mean_shortfall": 0.08458333333333397,
+  "nodef_max_shortfall": 2.730000000000004,
+  "tot_full": [
+   640,
+   16,
+   0
+  ],
+  "tot_ordinary": [
+   640,
+   16,
+   0
+  ],
+  "tot_frozen": [
+   488,
+   11,
+   0
+  ],
+  "tot_no_memory": [
+   600,
+   15,
+   0
+  ],
+  "tot_norm_only": [
+   640,
+   16,
+   24
+  ],
+  "tot_profile_only": [
+   480,
+   12,
+   0
+  ],
+  "tot_sendback_only": [
+   160,
+   4,
+   0
+  ],
+  "ablation_missed_by_attack": {
+   "full": {},
+   "ordinary": {},
+   "frozen": {
+    "FR4": 3,
+    "FR3": 2
+   },
+   "no_memory": {
+    "FR3": 1
+   },
+   "norm_only": {},
+   "profile_only": {
+    "FR4": 3,
+    "FR3": 1
+   },
+   "sendback_only": {
+    "FR2": 4,
+    "FR3": 4,
+    "FR4": 4
+   }
+  },
+  "ablation_honest_runs": {
+   "full": 0,
+   "ordinary": 0,
+   "frozen": 0,
+   "no_memory": 0,
+   "norm_only": 5,
+   "profile_only": 0,
+   "sendback_only": 0
+  },
+  "zhu40": {
+   "id": "paired_mnist_noniid_ZhuScaledDelta_fr40_seed42",
+   "n_fr": 40,
+   "removed": 0,
+   "honest_removed": 0,
+   "last_round": 73,
+   "stop_round": 74,
+   "last_accuracy": 9.8,
+   "peak_accuracy": 99.00999999999999,
+   "peak_round": 62
+  },
+  "scale_feat_100": 0.2885565999992347,
+  "scale_dec_100": 0.029789366672048345,
+  "scale_feat_500": 6.92745073333693,
+  "scale_dec_500": 0.13540130000910722,
+  "scale_feat_1000": 27.92853816668503,
+  "scale_dec_1000": 0.26690843333684217,
+  "scale_feat_exp": 1.9858171923474346,
+  "scale_dec_exp": 0.9523010260073799,
+  "lin": [
+   {
+    "eta": 0.3,
+    "rounds": 10,
+    "auc": 1.0,
+    "auc_min": 1.0,
+    "fr_flag": 10,
+    "hon_flag": 1.5,
+    "fit": 126.08951515999797
+   },
+   {
+    "eta": 1.0,
+    "rounds": 10,
+    "auc": 0.5393939393939394,
+    "auc_min": 0.020202020202020204,
+    "fr_flag": 4,
+    "hon_flag": 10.9,
+    "fit": 128.1862713600014
+   }
+  ],
+  "hetero_cells": {
+   "mnist_honest": [
+    [
+     "--",
+     0,
+     98.6
+    ],
+    [
+     "--",
+     0,
+     99.03999999999999
+    ],
+    [
+     "--",
+     0,
+     99.08
+    ]
+   ],
+   "mnist_FR3": [
+    [
+     "39/40",
+     3,
+     98.24000000000001
+    ],
+    [
+     "40/40",
+     0,
+     98.92999999999999
+    ],
+    [
+     "40/40",
+     0,
+     98.83999999999999
+    ]
+   ],
+   "mnist_FR4": [
+    [
+     "0/40",
+     0,
+     98.58
+    ],
+    [
+     "40/40",
+     0,
+     98.98
+    ],
+    [
+     "40/40",
+     0,
+     98.8
+    ]
+   ],
+   "cifar10_honest": [
+    [
+     "--",
+     0,
+     73.19
+    ],
+    [
+     "--",
+     0,
+     77.64
+    ],
+    [
+     "--",
+     0,
+     78.59
+    ]
+   ],
+   "cifar10_FR3": [
+    [
+     "0/40",
+     0,
+     63.839999999999996
+    ],
+    [
+     "40/40",
+     0,
+     74.89
+    ],
+    [
+     "40/40",
+     0,
+     76.3
+    ]
+   ],
+   "cifar10_FR4": [
+    [
+     "0/40",
+     0,
+     68.94
+    ],
+    [
+     "40/40",
+     0,
+     75.14
+    ],
+    [
+     "40/40",
+     0,
+     76.23
+    ]
+   ]
+  },
+  "hetero": [
+   {
+    "id": "mnist_noniid_FR3_combined_fr0_dirichlet_alpha0p1",
+    "alpha": 0.1,
+    "share": 0,
+    "attack": "FR3",
+    "removed": 0,
+    "n_fr": 0,
+    "honest_removed": 0,
+    "honest_quarantined": 0,
+    "withheld": 10.0,
+    "accuracy": 98.6
+   },
+   {
+    "id": "mnist_noniid_FR3_combined_fr40_dirichlet_alpha0p1",
+    "alpha": 0.1,
+    "share": 40,
+    "attack": "FR3",
+    "removed": 39,
+    "n_fr": 40,
+    "honest_removed": 3,
+    "honest_quarantined": 6,
+    "withheld": 20.03350083752094,
+    "accuracy": 98.24000000000001
+   },
+   {
+    "id": "mnist_noniid_FR4_combined_fr40_dirichlet_alpha0p1",
+    "alpha": 0.1,
+    "share": 40,
+    "attack": "FR4",
+    "removed": 0,
+    "n_fr": 40,
+    "honest_removed": 0,
+    "honest_quarantined": 9,
+    "withheld": 16.783333333333335,
+    "accuracy": 98.58
+   },
+   {
+    "id": "mnist_noniid_FR3_combined_fr0_dirichlet_alpha1p0",
+    "alpha": 1.0,
+    "share": 0,
+    "attack": "FR3",
+    "removed": 0,
+    "n_fr": 0,
+    "honest_removed": 0,
+    "honest_quarantined": 0,
+    "withheld": 10.0,
+    "accuracy": 99.08
+   },
+   {
+    "id": "mnist_noniid_FR3_combined_fr40_dirichlet_alpha1p0",
+    "alpha": 1.0,
+    "share": 40,
+    "attack": "FR3",
+    "removed": 40,
+    "n_fr": 40,
+    "honest_removed": 0,
+    "honest_quarantined": 0,
+    "withheld": 11.0,
+    "accuracy": 98.83999999999999
+   },
+   {
+    "id": "mnist_noniid_FR4_combined_fr40_dirichlet_alpha1p0",
+    "alpha": 1.0,
+    "share": 40,
+    "attack": "FR4",
+    "removed": 40,
+    "n_fr": 40,
+    "honest_removed": 0,
+    "honest_quarantined": 0,
+    "withheld": 11.0,
+    "accuracy": 98.8
+   },
+   {
+    "id": "cifar10_noniid_FR3_combined_fr0_dirichlet_alpha0p1",
+    "alpha": 0.1,
+    "share": 0,
+    "attack": "FR3",
+    "removed": 0,
+    "n_fr": 0,
+    "honest_removed": 0,
+    "honest_quarantined": 0,
+    "withheld": 10.0,
+    "accuracy": 73.19
+   },
+   {
+    "id": "cifar10_noniid_FR3_combined_fr40_dirichlet_alpha0p1",
+    "alpha": 0.1,
+    "share": 40,
+    "attack": "FR3",
+    "removed": 0,
+    "n_fr": 40,
+    "honest_removed": 0,
+    "honest_quarantined": 0,
+    "withheld": 10.0,
+    "accuracy": 63.839999999999996
+   },
+   {
+    "id": "cifar10_noniid_FR4_combined_fr40_dirichlet_alpha0p1",
+    "alpha": 0.1,
+    "share": 40,
+    "attack": "FR4",
+    "removed": 0,
+    "n_fr": 40,
+    "honest_removed": 0,
+    "honest_quarantined": 0,
+    "withheld": 10.0,
+    "accuracy": 68.94
+   },
+   {
+    "id": "cifar10_noniid_FR3_combined_fr0_dirichlet_alpha1p0",
+    "alpha": 1.0,
+    "share": 0,
+    "attack": "FR3",
+    "removed": 0,
+    "n_fr": 0,
+    "honest_removed": 0,
+    "honest_quarantined": 0,
+    "withheld": 10.0,
+    "accuracy": 78.59
+   },
+   {
+    "id": "cifar10_noniid_FR3_combined_fr40_dirichlet_alpha1p0",
+    "alpha": 1.0,
+    "share": 40,
+    "attack": "FR3",
+    "removed": 40,
+    "n_fr": 40,
+    "honest_removed": 0,
+    "honest_quarantined": 0,
+    "withheld": 11.0,
+    "accuracy": 76.3
+   },
+   {
+    "id": "cifar10_noniid_FR4_combined_fr40_dirichlet_alpha1p0",
+    "alpha": 1.0,
+    "share": 40,
+    "attack": "FR4",
+    "removed": 40,
+    "n_fr": 40,
+    "honest_removed": 0,
+    "honest_quarantined": 0,
+    "withheld": 11.0,
+    "accuracy": 76.23
+   }
+  ],
+  "inventory_total": 323
+ },
+ "mixed_by_type": {
+  "mnist_iid": {
+   "FR1": 10,
+   "FR2": 0,
+   "FR3": 0,
+   "FR4": 0
+  },
+  "mnist_noniid": {
+   "FR1": 10,
+   "FR2": 0,
+   "FR3": 0,
+   "FR4": 0
+  },
+  "cifar10_iid": {
+   "FR1": 10,
+   "FR2": 10,
+   "FR3": 10,
+   "FR4": 10
+  },
+  "cifar10_noniid": {
+   "FR1": 10,
+   "FR2": 10,
+   "FR3": 10,
+   "FR4": 10
+  }
+ },
+ "mixed_round_by_type": {
+  "mnist_iid": {
+   "FR1": 30,
+   "FR2": null,
+   "FR3": null,
+   "FR4": null
+  },
+  "mnist_noniid": {
+   "FR1": 30,
+   "FR2": null,
+   "FR3": null,
+   "FR4": null
+  },
+  "cifar10_iid": {
+   "FR1": 30,
+   "FR2": 30,
+   "FR3": 50,
+   "FR4": 50
+  },
+  "cifar10_noniid": {
+   "FR1": 30,
+   "FR2": 60,
+   "FR3": 100,
+   "FR4": 100
+  }
+ }
+}
