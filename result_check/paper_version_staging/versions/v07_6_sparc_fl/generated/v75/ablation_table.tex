@@ -1,0 +1,16 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Ablation summary (seed 42, 40\% free riders, 16 settings and 640 free riders per arm).}\label{tab:ablation}
+\begin{tabular}{lccc>{\raggedright\arraybackslash}p{1.95cm}}\toprule
+& Removed & Full & Honest & Incomplete \\
+Arm & (of 640) & (of 16) & removed & by attack \\ \midrule
+Full detector & 640 & 16 & 0 & -- \\
+\midrule
+Ordinary dispatch & 640 & 16 & 0 & -- \\
+Frozen copy ($\gamma{=}0$) & 488 & 11 & 0 & FR3 (2), FR4 (3) \\
+Adjacent cycles only & 600 & 15 & 0 & FR3 (1) \\
+Norm only & 640 & 16 & 24 (5 runs) & -- \\
+Profile only & 480 & 12 & 0 & FR3 (1), FR4 (3) \\
+Sendback only & 160 & 4 & 0 & FR2 (4), FR3 (4), FR4 (4) \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize Arms are defined in Sections~\ref{sec:dispatch} and~\ref{sec:ablation}. Incomplete: settings without full removal, by attack. Supplementary Table~S7 gives every setting.}
+\end{table}
