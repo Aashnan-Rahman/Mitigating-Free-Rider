@@ -61,6 +61,7 @@ for label in re.findall(r'\\label\{(eq:[^}]+)\}', source):
 abstract = re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}', source, re.S)[1]
 words = len(re.findall(r'\b[A-Za-z0-9]+(?:[-][A-Za-z0-9]+)*\b', re.sub(r'\\[A-Za-z]+', '', abstract)))
 assert 150 <= words <= 250, words
+assert ';' not in abstract, 'semicolon in the abstract'
 
 # Evidence: the v7.6 inputs are unchanged since the tables were generated.
 prov = json.loads(text(HERE / 'generated/v76/provenance.json'))
