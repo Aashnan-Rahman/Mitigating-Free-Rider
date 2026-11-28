@@ -48,7 +48,7 @@
 
 
 \title{SPARC-FL: Statistical Peer Auditing with Repeated Confirmation for Free-Rider Detection in Federated Learning}
-\author{Aashnan~Rahman\\{\normalsize Department of Computer Science and Engineering, Islamic University of Technology}}
+\author{Aashnan~Rahman\\{\normalsize Department of Computer Science and Engineering, \newline Islamic University of Technology}}
 \begin{document}
 \maketitle
 \raggedbottom
@@ -691,10 +691,10 @@ per client, not a history of full returned models.
 \subfloat[Audit slots and peer comparison. A slot carries the ordinary
 model or, under challenge dispatch, a perturbed copy. Statistics compare
 clients answering the same slot.\label{fig:challenge-path}]{%
-\parbox[c][5.5cm][c]{.57\textwidth}{\centering
+\parbox[b]{.63\textwidth}{\centering
 
 % BEGIN SOURCE: figures/challenge_path.tex (embedded vector drawing)
-\adjustbox{max width=\linewidth,max totalheight=5.4cm}{\begingroup
+\adjustbox{max width=\linewidth,max totalheight=4.25cm}{\begingroup
 % BEGIN SOURCE: figures/diagram_style.tex
 
 \pgfplotsset{compat=1.18}
@@ -717,21 +717,23 @@ clients answering the same slot.\label{fig:challenge-path}]{%
 
 
 \begin{tikzpicture}[
- small/.style={font=\normalfont\fontsize{10}{12}\selectfont,align=center},
- slot/.style={process,rounded corners=3pt,text width=2.1cm,minimum height=1.45cm,inner sep=4pt}]
+ small/.style={font=\normalfont\fontsize{10}{12}\selectfont,align=left},
+ slot/.style={process,rounded corners=3pt,text width=2.1cm,minimum height=1.45cm,inner sep=4pt},
+ tall/.style={process,minimum height=3.55cm}]
 \node[process,text width=1.3cm,minimum height=1.45cm] (global) at (0,0) {Global\\model $w_t$};
-\node[slot] (a) at (2.85,1.05) {Slot A\\[1pt]{\small selected clients}\\[1pt]{\small $w_t$ \textcolor{challenge}{or $\tau_A$}}};
-\node[slot] (b) at (2.85,-1.05) {Slot B\\[1pt]{\small selected clients}\\[1pt]{\small $w_t$ \textcolor{challenge}{or $\tau_B$}}};
-\node[process,text width=1.9cm,minimum height=3.55cm] (peer) at (5.85,0)
+\node[slot] (a) at (2.8,1.05) {Slot A\\[1pt]{\small selected clients}\\[1pt]{\small $w_t$ \textcolor{challenge}{or $\tau_A$}}};
+\node[slot] (b) at (2.8,-1.05) {Slot B\\[1pt]{\small selected clients}\\[1pt]{\small $w_t$ \textcolor{challenge}{or $\tau_B$}}};
+\node[tall,text width=1.9cm] (peer) at (5.75,0)
  {Peer scores\\per slot\\[6pt]$r_i^a,\ p_i^a$\\[4pt]$z_i^{n,a},\ z_i^{p,a}$};
-\node[process,draw=removal,text=removal,text width=2.2cm,minimum height=3.55cm] (cert) at (8.55,0)
- {Remove only\\if the same\\component\\recurs on\\A and B and\\in a later\\cycle};
+\node[tall,draw=removal,text=removal,anchor=west,inner xsep=7pt] (cert) at ([xshift=.55cm]peer.east)
+ {Remove only if\\the same component\\recurs on A and B\\and in a later cycle};
 \draw[flow] (global.east)--(a.west);
 \draw[flow] (global.east)--(b.west);
 \draw[flow] (a.east)--(a.east-|peer.west);
 \draw[flow] (b.east)--(b.east-|peer.west);
 \draw[flow] (peer.east)--(cert.west);
-\node[small,text=challenge] at (3.6,-2.25) {$\tau_a$: perturbed copy, used only under challenge dispatch};
+\node[small,text=challenge,anchor=north west] at ([yshift=-4pt]global.west|-b.south)
+ {$\tau_a$: perturbed copy, used only under challenge dispatch};
 \end{tikzpicture}
 
 
@@ -742,10 +744,10 @@ clients answering the same slot.\label{fig:challenge-path}]{%
 \subfloat[Recorded response geometry under challenge dispatch. CIFAR-10,
 non-IID data, FR3, 40\% free riders, round 20. Axes show transformed paired mean scores.
 \label{fig:challenge-scores}]{%
-\parbox[c][5.5cm][c]{.39\textwidth}{\centering
+\parbox[b]{.345\textwidth}{\centering
 
 % BEGIN SOURCE: figures/challenge_scores.tex (embedded vector drawing)
-\adjustbox{max width=\linewidth,max totalheight=5.4cm}{\begingroup
+\adjustbox{max width=\linewidth,max totalheight=4.25cm}{\begingroup
 % BEGIN SOURCE: figures/diagram_style.tex
 
 \pgfplotsset{compat=1.18}
@@ -768,16 +770,20 @@ non-IID data, FR3, 40\% free riders, round 20. Axes show transformed paired mean
 
 
 \begin{tikzpicture}
-\begin{axis}[width=7.4cm,height=5.5cm,
- xmin=-1.2,xmax=2.6,ymin=-1.8,ymax=3.2,
+\begin{axis}[width=7.1cm,height=4.7cm,
+ xmin=-1.2,xmax=2.25,ymin=-1.75,ymax=2.95,
+ xtick={-1,0,1,2},ytick={-1,0,1,2},
  xlabel={$\operatorname{asinh}(\bar z_{\rm norm})$},
  ylabel={$\operatorname{asinh}(\bar z_{\rm profile})$},
+ xlabel style={yshift=3pt},ylabel style={yshift=-4pt},
  label style={font=\fontsize{10.5}{12}\selectfont},
- tick label style={font=\fontsize{10.5}{12}\selectfont},
+ tick label style={font=\fontsize{10}{12}\selectfont},
  axis line style={black!60},tick style={black!60},
- legend style={draw=none,font=\fontsize{10.5}{12}\selectfont,
- at={(.5,-.30)},anchor=north,legend columns=2,/tikz/column sep=6pt},
- legend cell align=left,scaled ticks=false]
+ legend style={draw=none,fill=none,inner sep=1pt,
+  font=\fontsize{10}{12}\selectfont,
+  at={(0.5,1.02)},anchor=south,legend columns=2,
+  /tikz/every even column/.append style={column sep=8pt}},
+ legend cell align=left,scaled ticks=false,clip=false]
 \addplot[only marks,mark=o,mark size=2pt,draw=honestblue]
  table[x=x,y=y,row sep=\\] {% PLOT DATA: generated/visuals/scatter_cifar10_40_noniid_FR3_0.dat (60 data rows)
 x y \\
@@ -842,7 +848,7 @@ x y \\
 0.6706701429267402 -0.6396089872230084 \\
 1.3588323536455238 1.909026473350222 \\
 };
-\addlegendentry{Honest}
+\addlegendentry{Honest (60)}
 \addplot[only marks,mark=triangle*,mark size=2.4pt,draw=riderorange,fill=riderorange]
  table[x=x,y=y,row sep=\\] {% PLOT DATA: generated/visuals/scatter_cifar10_40_noniid_FR3_1.dat (40 data rows)
 x y \\
@@ -887,7 +893,7 @@ x y \\
 -0.8819898192740541 0.16282071406316093 \\
 -0.860343767913979 0.018614384514417125 \\
 };
-\addlegendentry{Free rider}
+\addlegendentry{Free rider (40)}
 \end{axis}
 \end{tikzpicture}
 
@@ -897,8 +903,8 @@ x y \\
 }}
 \caption{Audit slots and representative client responses.
 Point shapes identify evaluation labels unavailable to the detector.
-Panel (b) contains 40 free riders, but coincident score pairs leave only
-about four distinct triangle locations visible. Its averaged transformed
+In panel (b) the 40 free riders share five score pairs, so most triangles
+overlap. Its averaged transformed
 coordinates are descriptive, rather than the individual per-slot raw-norm
 and profile certificate tests.}
 \label{fig:challenge-mechanism}

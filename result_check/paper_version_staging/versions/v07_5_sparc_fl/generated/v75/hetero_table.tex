@@ -1,0 +1,12 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
+\caption{Stronger heterogeneity: MNIST non-IID with Dirichlet $\alpha=0.1$ against the $\alpha=0.5$ reference (seed 42, challenge dispatch).}\label{tab:hetero}
+\begin{tabular}{llccccc}\toprule
+& & Free riders & \multicolumn{2}{c}{Honest clients} & Withheld & Acc. \\ \cmidrule(lr){4-5}
+MNIST non-IID & $\alpha$ & removed & removed & quarantined & (\%) & (\%) \\ \midrule
+Honest only & 0.5 & -- & 0 & 0 & 10.0 & 99.04 \\
+ & 0.1 & -- & 0 & 0 & 10.0 & 98.60 \\
+FR3, 40\% & 0.5 & 40/40 & 0 & -- & 12.3 & 98.93 \\
+ & 0.1 & 39/40 & 3 & 6 & 20.0 & 98.24 \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize The $\alpha=0.5$ rows are the matched seed-42 runs of the honest-only and main studies. Dashes: not applicable or not recorded in that study\textquotesingle s summary.}
+\end{table}

@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,array,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{topsep=2pt,itemsep=1pt,parsep=0pt,leftmargin=1.4em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\definecolor{revgray}{gray}{0.35}
+\newcommand{\reviewer}[1]{\par\smallskip{\color{revgray}\itshape Reviewer: #1}\par\smallskip}
+\newcommand{\where}[1]{\par\textbf{Where:} #1\par}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Response to the Reviewer}\\[4pt]
+SPARC-FL: Statistical Peer Auditing with Repeated Confirmation for\\
+Free-Rider Detection in Federated Learning (revised manuscript, v7.5)
+\end{center}
+
+Thank you for a careful and constructive review. It identified the right
+weaknesses: the experiments did not test the central idea, the attackers
+were weak and homogeneous, no baseline worked, the cost was reported
+against a misleading denominator, and honest-client harm was
+under-tested. We have addressed each point with new experiments wherever
+that was possible and with explicit limitations where it was not. Several
+results go against our original claims, and the manuscript now reports
+them as findings rather than hiding them.
+
+\textbf{Summary of the main changes.}
+\begin{itemize}
+\item \textbf{The central idea was tested and revised.} A matched
+ablation in 32 settings shows that the perturbed ``traps'' add no detection
+benefit: sending the ordinary model in the same audit slots removes the
+same 1,120 free riders with no honest removal, while withholding at most
+1.2\% of honest responses instead of 11--18.5\%. The method was renamed
+from BaitFL to SPARC-FL, the trap-based claim was removed, and ordinary
+dispatch is now the recommended configuration.
+\item \textbf{Every requested component ablation was run} (norm only,
+profile only, sendback only, without retained certificates), plus a
+frozen-but-unperturbed control. Norm and profile evidence turn out to be
+complementary, and memory is needed for slow attacks.
+\item \textbf{The threat model was strengthened}: 5/10/20\% prevalence,
+mixed strategies, a full-model norm-matched FR4, Fraboni's disguised free
+rider and Zhu's scaled-delta attack. SPARC-FL fails against norm matching
+in three of four settings and against the MNIST mixture; the abstract,
+results and conclusion say so.
+\item \textbf{Baselines, cost and honest-client harm} now include a
+validated STD-DAGMM check in Lin \emph{et al.}'s setting, a robust norm
+threshold, absolute server-only timings, a 100/500/1,000-client scaling
+test, honest-only runs and stronger heterogeneity.
+\end{itemize}
+Section, table and figure numbers below refer to the revised manuscript.
+All reported results come from completed runs with fixed detector
+settings; no threshold was changed after observing an outcome.
+
+\section*{M1. The traps are never shown to matter (critical)}
+\reviewer{Run a matched ablation: (a) no traps, same statistics on
+ordinary rounds; (b) norm only; (c) profile only; (d) send-back only;
+(e) without retained certificates. Report recall, false removals and
+completion round for each FR type.}
+
+\textbf{(a) No traps.} The \emph{ordinary-dispatch} variant keeps the
+schedule, the selected response slots, the norm and profile statistics,
+the sendback check and the confirmation rule, but sends the current
+global model in every slot and aggregates every non-quarantined response.
+It was run in all 32 seed-42 settings at 30\% and 40\% (both datasets,
+both partitions, FR1--FR4) and compared with the matched
+challenge-dispatch runs. Both modes remove all 1,120 free riders with no
+honest removal. Completion rounds are identical in 30 settings; in the
+other two (CIFAR-10 non-IID FR3) ordinary dispatch is faster (round 30
+versus 80 at 30\%, 50 versus 60 at 40\%). Final accuracy differs by at
+most 0.62 percentage points. Ordinary dispatch withholds at most 1.2\% of
+honest client-rounds, against 11.0--18.5\% under challenges. Your
+analysis of FR4 is right about the direct term: subtracting the
+dispatched model cancels its addition. A challenge can still enter FR4's
+history-derived delta and noise scale, so the algebra alone does not
+settle the question, but the experiment shows no detection benefit. This
+comparison uses seed 42 only, and the stress tests under M2 and M5 were
+run under challenge dispatch, so we state in the paper that ordinary
+dispatch is untested against those populations.
+
+\textbf{Perturbation versus freezing.} To separate the two properties of
+a challenge, we also sent an \emph{unperturbed frozen copy} ($\gamma=0$)
+with responses withheld. This control removes 488 of 640 free riders and
+completes in only 11 of 16 settings, failing only on FR3 and FR4.
+Freezing without perturbation therefore weakens detection of the
+history-based attacks; perturbation compensates for it, and ordinary
+dispatch needs neither.
+
+\textbf{(b)--(e) Component arms} (64 runs, 40\%, all FR types, both
+datasets and partitions):
+\begin{itemize}
+\item \emph{Norm only}: removes all 640 free riders but also 24 honest
+clients in five non-IID runs, and is slower for FR3 (rounds 80--90 on
+MNIST).
+\item \emph{Profile only}: no honest removal, but removes 480 of 640; it
+misses FR4 in three of four settings and CIFAR-10 non-IID FR3.
+\item \emph{Sendback only}: removes exactly the 160 FR1 clients and
+nothing else.
+\item \emph{Adjacent cycles only} (without retained certificates): still
+needs two same-component certificates, but only from adjacent cycles.
+It removes 600 of 640 and fails only on CIFAR-10 non-IID FR3, where
+certificates arrive in non-adjacent cycles. The benefit of retained
+evidence therefore rests on this one setting.
+\end{itemize}
+The full detector, which nominates on both statistics and lets either
+one confirm removal, removes all 640 with no honest removal in the same
+settings. Your hypothesis that FR2 and FR4 are caught by norm statistics
+alone is therefore correct for recall, but the norm-only variant also
+removes honest clients. Because the single-channel arms change
+nomination as well as confirmation and disable sendback, they compare
+complete detector variants. They show which configuration had the better
+tradeoff in this grid, not which decision step prevented the honest
+removals. The arms also run on the corrected audit-clock engine, and no
+same-engine full control was run, which the paper states.
+
+\where{Section V-E (Table V, Fig.~6) and Section V-F (summary Table VI,
+Fig.~7). Supplementary Table S7 gives recall, honest removals and
+completion round for every arm, FR type and setting. The title,
+abstract, contributions and conclusion no longer claim that traps drive
+detection, and Section IV recommends ordinary dispatch.}
+
+\section*{M2. The threat model is too weak (critical)}
+\reviewer{Add 5\%, 10\% and 20\% free riders; mixed strategies in one run;
+a norm-matched FR4; Fraboni et al.'s disguised free rider; and the
+adaptive attack in S2-WEF. If the cohort rule cannot be relaxed, state
+in the abstract that statistical removal needs at least $\lceil\sqrt n\rceil$
+suspects.}
+
+\textbf{Lower prevalence} (48 runs). At 5\% only the FR1 clients are
+removed, through exact sendback; FR2--FR4 are never removed. At 10\% and
+20\% every free rider is removed (160/160 and 320/320), with one honest
+removal at 10\%. The cohort rule was fixed in advance and was not relaxed.
+The abstract now states that statistical removal needs at least ten
+suspects among 100 clients and that every strategy except sendback was
+missed at 5\% (Section V-G, Table VII).
+
+\textbf{Norm-matched FR4} (full model, 100 rounds). Each FR4 response is
+rescaled to the previous round's median honest norm, which gives the
+attacker oracle information. Standard FR4 is removed in all four settings
+by round 30; NM-FR4 is removed only on CIFAR-10 IID (at round 70) and
+evades removal entirely in the other three. Your prediction (iii) was
+correct, and the abstract reports it as an oracle-assisted result. An
+estimate of the honest norm that a client could form itself was not
+tested.
+
+\textbf{Mixed strategies} (10 each of FR1--FR4 in one run). CIFAR-10
+removes all 40 free riders (slower types at round 50 or 100). On MNIST,
+only the 10 FR1 clients are removed; the 30 FR2--FR4 clients are
+nominated in every cycle but never certified, because the certificates
+compare the cohort--peer gap with the cohort's own spread, which a
+mixture inflates. We describe this failure in Sections IV-B and V-H.
+
+\textbf{Published attacks.} Fraboni's disguised free rider is removed
+completely at round 30 at both 30\% and 40\% (MNIST non-IID). Zhu's
+scaled-delta attack at 30\% is partly removed (27 of 30 at round 50, no
+honest removal). At 40\% the attack was never detected and the model
+diverged (accuracy fell from 98.98\% at round 60 to 9.8\% by round 72);
+the simulator stopped at round 74 on a non-finite response. We report
+this run as a failure to protect the model. It appears as a row marked
+terminated in Table IX and as a marker in Fig.~8 (Section V-H). The
+remaining published-attack settings are listed below.
+
+\textbf{S2-WEF adaptive attack.} We did not implement it: it is defined
+against the weight-evolution features that WEF-Defense obtains from
+clients, which SPARC-FL does not collect. The oracle norm-matched FR4
+plays the corresponding role for our detector, since it adapts directly
+to the statistic SPARC-FL relies on.
+
+\textbf{Collusion} (point iv). Under ordinary dispatch there is no
+challenge to recognize. Copying a colluder's update is discussed but not
+tested (Section VII-C).
+
+\section*{M3. There is no working detection baseline (major)}
+\reviewer{Fix or replace the STD-DAGMM setup (match Lin et al.'s
+configuration) and compare detection, not only time. Add WEF-defense, a
+simple norm or cosine threshold, and ideally FLET or FRIDA where feasible.
+Use the same decision endpoint for all.}
+
+\textbf{STD-DAGMM in Lin \emph{et al.}'s setting.} We approximated their
+MNIST experiment: 100 clients, one delta-weight free rider and a two-layer
+fully connected model, with the unstated details declared before running.
+At global learning rate 0.3 STD-DAGMM ranks the free rider first in every
+round (AUROC 1.00) and flags it in all ten rounds. At 1.0 the mean AUROC
+drops to 0.54 and the free rider is flagged in four rounds while about 11
+honest clients are flagged per round. Fitting takes about 126--128~s per
+round. Our reproduction is therefore functional in the setting it was
+designed for, and its failure in our configuration (no free-rider flags
+in 4,000 responses) reflects sensitivity to the setting rather than a
+broken implementation. We report it as a validated check, not as a
+ranking (Section V-I, Table XI).
+
+\textbf{Simple norm threshold.} A one-round median/MAD norm threshold on
+all ordinary responses flags every free rider in only 5 of 16 settings at
+40\%, because 40\% fabricated norms contaminate the median and MAD; it
+flags no honest client. \textbf{Cosine threshold}: not measured; we give
+the reason we expect it to fail on FR1 and FR4 (Section V-I).
+
+\textbf{WEF-Defense, FLET, FRIDA.} We did not re-implement them. Each
+requires information SPARC-FL does not use (client-uploaded
+weight-evolution matrices, test tasks, or canary training and property
+inference). A comparison would mix differences in information with
+differences in method, so the manuscript positions SPARC-FL by these
+requirements (Section II, Supplementary Table S1) and makes no claim of
+superiority. A matched detection benchmark with a common removal endpoint
+remains open, and we say so in Section VII-E.
+
+\textbf{Timing comparison.} The STD-DAGMM timing is now explicitly
+limited to our five-epoch reproduction. Table XII labels the differences
+between the two measured workflows as observed differences, not savings,
+since STD-DAGMM flagged no free rider in those runs.
+
+\section*{M4. The ``lightweight'' claim uses a misleading denominator (major)}
+\reviewer{Report checking time in absolute milliseconds and as a share of
+server-only work. Report wasted client computation as its own cost.
+Explain the CIFAR-10 training gap and the client diagnostic evaluation.
+Add a scaling test (100, 500, 1,000 clients).}
+
+\begin{itemize}
+\item \textbf{Absolute and server-only cost.} Under challenge dispatch,
+checking takes 215~ms per round on MNIST and 791~ms on CIFAR-10, which is
+87.8\% and 89.2\% of checking plus aggregation, about 7 and 8 times
+aggregation. The abstract gives the absolute times and the dispatch mode
+they were measured in, and the text states that checking dominates the
+server-core cost (Section V-J, Table XII). Ordinary dispatch skips
+challenge construction (1.8 and 18~ms of these totals) but was not
+instrumented separately.
+\item \textbf{Withheld client work as a separate cost.} It is reported
+for every experiment (Tables IV, V and VIII, Fig.~6). The ablation in M1
+removes almost all of it: ordinary dispatch withholds at most 1.2\%.
+\item \textbf{Scaling.} One synthetic audit cycle at 100, 500 and 1,000
+clients: leave-one-out feature construction takes 0.29, 6.93 and 27.93~s
+(empirical exponent 1.99), and the split and certificates 0.03, 0.14 and
+0.27~s. The text states that the quadratic step would dominate at 1,000
+clients (Table XIII).
+\item \textbf{Client diagnostic evaluation} is a simulator-only stage that
+evaluates fabricated responses for reporting. It is not a detector input
+and is not needed in deployment (Section V-J).
+\item \textbf{CIFAR-10 training gap.} The 8.95~s difference remains
+unexplained by our timing records. We state this and no longer attribute
+elapsed-time differences to the detector.
+\item ``Lightweight'' is defined once as measured server computation at
+100 clients with the evaluated architectures.
+\end{itemize}
+
+\section*{M5. Honest-client harm is under-tested (major)}
+\reviewer{Add honest-only runs and $\alpha\in\{0.1,0.5,1.0\}$. Report
+false removals per honest client with a confidence interval across runs.
+Either drop the ``unresolved'' label from outcome reporting or show it has
+a use.}
+
+\textbf{Honest-only runs.} Four 100-round runs (both datasets and
+partitions) remove no client. The exact 95\% interval for the
+probability of any honest removal per federation is $[0, 0.602]$; we
+state that four runs cannot give a narrow bound and that clients within a
+federation are not independent trials (Section V-G).
+
+\textbf{Stronger heterogeneity.} Two of the twelve registered runs are
+complete, both on MNIST at $\alpha=0.1$. The honest-only federation
+removes no client. With FR3 at 40\%,
+39 of 40 free riders and three honest clients are removed, six honest
+clients are quarantined and 20.0\% of honest client-rounds are withheld,
+against 40/40, no honest removal and 12.3\% at $\alpha=0.5$
+(Table VIII). Your expectation that $\alpha=0.1$ raises the false-removal
+rate is confirmed. The remaining runs (MNIST FR4 and CIFAR-10 at
+$\alpha=0.1$, and all $\alpha=1.0$ runs) had not completed by the
+evidence cutoff and are not reported.
+
+\textbf{Unresolved label.} It is no longer used as an outcome measure.
+It remains an internal evidence state, defined once with the other
+statuses in Table XIV; the text explains that it does not exclude a
+client or trigger review on its own.
+
+\section*{M6. References and positioning (major)}
+The bibliography was rebuilt from the \texttt{.bib} file and every link
+was checked in the compiled PDF. FLET, WEF-Defense, S2-WEF and
+FLoomChecker are cited and discussed in Section II, together with the
+information each method requires.
+
+\section*{Minor comments}
+\begin{enumerate}
+\item The abstract states the cohort minimum, the withheld honest
+training under challenges (11--18.5\%, and that ordinary dispatch avoids
+it) and the non-adaptive attackers of the main grid, together with the
+adaptive and mixed attacks that defeat the method.
+\item Client diagnostic evaluation is explained in Section V-J; it is
+not needed in deployment.
+\item ``Lightweight'' is qualified as server computation at
+$N=100$ where it is defined.
+\item Equations (6)--(13) and Table I were checked in the compiled PDF.
+\item The captions of Figs.~3 and~5 state that the plotted averages
+differ from the per-slot certificate tests.
+\item Table XIV defines each status once, and the text uses only those
+terms.
+\end{enumerate}
+
+\section*{Runs not reported}
+The evidence was fixed on 26 November 2026 at 13:29 UTC. One reported
+run is \emph{terminated}: Zhu's attack at 40\%, shown as such in Table IX.
+Twelve published-attack runs on further datasets and partitions are
+\emph{deferred} in the experiment queue. The following registered runs
+were \emph{pending} at the cutoff and are not reported: the remaining
+heterogeneity runs (MNIST FR4 and CIFAR-10 at $\alpha=0.1$, and
+$\alpha=1.0$), a sweep of the challenge strength, an oracle utility
+reference that excludes free riders before training, further no-defense
+seeds and five held-out seeds of the main grid. Their plans were fixed
+before the runs started.
+
+\section*{Summary}
+\small
+\begin{tabular}{@{}L{.17\textwidth} L{.50\textwidth} L{.27\textwidth}@{}}
+\toprule
+Concern & Done in this revision & Open \\
+\midrule
+M1 Traps & Ordinary-dispatch ablation (32 seed-42 settings); frozen-copy
+control (16); norm-only, profile-only, sendback-only and
+adjacent-cycles-only arms (64). Traps add no detection benefit in these
+settings; claim removed. & Ordinary dispatch under the stress tests;
+same-engine full control. \\
+\addlinespace
+M2 Threat model & 5/10/20\% (48 runs); NM-FR4 and mixed (8); Fraboni
+and Zhu (3 completed, 1 terminated and reported). Cohort minimum in
+abstract. Failures reported. & S2-WEF attack; collusion; 12
+published-attack settings. \\
+\addlinespace
+M3 Baselines & STD-DAGMM validated in Lin setting; robust norm threshold
+measured; requirements comparison. & Matched benchmark with common
+endpoint; cosine threshold. \\
+\addlinespace
+M4 Cost & Absolute and server-only timings; withheld work reported; 100/500/1,000
+scaling; diagnostic stage explained. & Cause of the 8.95~s CIFAR-10
+gap. \\
+\addlinespace
+M5 Honest harm & Four honest-only runs with interval; $\alpha=0.1$ on
+MNIST; unresolved label defined, not reported as an outcome. & Remaining
+$\alpha=0.1$ and all $\alpha=1.0$ runs; held-out seeds. \\
+\addlinespace
+M6 References & Rebuilt and checked; four works added. & -- \\
+\bottomrule
+\end{tabular}
+\normalsize
+
+\medskip
+We are grateful for the review, which changed the paper's conclusions
+for the better. We would welcome any further comments.
+
+\end{document}
