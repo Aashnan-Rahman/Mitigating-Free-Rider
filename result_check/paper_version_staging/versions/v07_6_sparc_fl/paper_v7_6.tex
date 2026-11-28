@@ -82,7 +82,7 @@ later cycle; unconfirmed suspicion leads only to temporary quarantine.
 The audit slots carry the ordinary global model, so detection needs no
 extra communication, client computation or auxiliary model. On MNIST and
 CIFAR-10 with IID and non-IID data and four free-rider strategies at 30\%
-and 40\% prevalence, SPARC-FL removed all \MultiTP{} free riders in
+and 40\% prevalence, SPARC-FL removed all 3,360 free riders in
 \ReviewRunCount{} runs with \MultiPrecision\% precision. With ordinary
 audit slots it removed all \OrdRemoved{} free riders and no honest client,
 and final accuracy stayed within \AccMaxShortfall{} percentage points of an
@@ -598,7 +598,7 @@ stage in instrumented runs; network transmission is not simulated.
 
 \subsection{Detection}
 Table~\ref{tab:performance} summarizes the main grid. Across the
-\ReviewRunCount{} runs SPARC-FL removed all \MultiTP{} free riders (recall
+\ReviewRunCount{} runs SPARC-FL removed all 3,360 free riders (recall
 \MultiRecall\%) and \MultiFP{} of \ReviewHonestCases{} honest client-cases, for
 a precision of \MultiPrecision\% and $F_1$ of \MultiFone\%. All three
 honest removals occurred in two MNIST non-IID runs at 40\%. Most runs
