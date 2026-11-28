@@ -42,6 +42,24 @@ whether perturbed audit models matter.
   trajectory figure and the dispatch withholding figure (their content is in
   Tables `tab:accuracy` and `tab:passive`).
 
+### Second pass (29 Nov 2026)
+
+- The abstract and contributions lead with the ordinary-dispatch result
+  (every free rider removed, no honest client). The three-repetition main
+  grid is reported separately as a challenge-dispatch result. The abstract
+  gives no raw counts, seeds or failure list, and contains no semicolons.
+- Contributions are now three: the detector, removal with accuracy kept, and
+  measured cost. The ablations are evaluation, not a contribution.
+- The method section defines slots A and B as labels on rounds of a cycle,
+  not single rounds. Under ordinary dispatch a slot's peers answer up to
+  five successive global models (`server/v15_protocol.py`,
+  `build_schedule` and `measurements`). The challenge-dispatch equation
+  moved to the experimental setup.
+- Claims narrowed: the oracle is an honest-only reference, not a bound.
+  Accuracy is stated "where one was available". The norm/profile ablation
+  is described as a trade-off. The one-round median/MAD comparison is
+  stated as a snapshot comparison only.
+
 ## Build
 
 On the experiment machine, from this directory:

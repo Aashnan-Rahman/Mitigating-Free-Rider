@@ -70,30 +70,24 @@
 
 \begin{abstract}
 \bfseries
-A free rider in federated learning returns a model it never trained, yet
-receives every new global model. Existing detectors fit auxiliary models,
-collect extra client reports or plant canaries in client training, which
-makes detection expensive or changes the protocol. We present SPARC-FL, a
-lightweight server-side detector that uses only the models clients
-return. In each audit cycle the server compares every client's update
-norm and layer profile with those of its peers, and removes a client only
-when the same statistic singles it out in two audit slots and again in a
-later cycle. A client under unconfirmed suspicion is only quarantined
-temporarily.
-The audit slots carry the ordinary global model, so detection needs no
-extra communication, client computation or auxiliary model. On MNIST and
-CIFAR-10 with IID and non-IID data and four free-rider strategies at 30\%
-and 40\% prevalence, SPARC-FL removed all 3,360 free riders in
-\ReviewRunCount{} runs with \MultiPrecision\% precision. With ordinary
-audit slots it removed all \OrdRemoved{} free riders and no honest client,
-and final accuracy stayed within \AccMaxShortfall{} percentage points of an
-oracle that excludes free riders before training, whereas undefended
-aggregation lost up to \NoDefMaxShortfall{} points. Server-side checking
-took 0.22~s per round on MNIST and 0.79~s on CIFAR-10 with 100 clients,
-under 1\% of per-round computation and about 98\% less than the
-autoencoder-based STD-DAGMM detector. Detection requires at least 10\%
-free riders, fails under extreme label skew, and can be evaded by
-attackers with oracle knowledge of honest update norms.
+A free rider in federated learning returns a model it never trained but
+still receives every new global model. Existing detectors fit auxiliary
+models to client updates, require extra client reports or computation, or
+change what the server sends, which makes detection costly. We present
+SPARC-FL, a lightweight server-side detector that uses only the models
+clients already return during training. In each audit cycle the server
+compares the size of every client's update, and how that size is spread
+across layers, with those of its peers. A client is removed only when the
+same statistic singles it out in both audits of a cycle and again in a
+later cycle. Until then, a suspected client is only quarantined
+temporarily. On MNIST and CIFAR-10 with IID and non-IID data, four
+free-rider strategies and 30\% or 40\% free riders, SPARC-FL removed every
+free rider and no honest client. Final accuracy was within
+\AccMaxShortfall{} percentage points of an honest-only reference where one
+was available, whereas undefended training lost up to
+\NoDefMaxShortfall{} points. Server-side checking took 0.22~s per round on
+MNIST and 0.79~s on CIFAR-10 with 100 clients, less than 1\% of per-round
+computation, and needed no extra communication or client work.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -132,14 +126,14 @@ rider returns a fabricated model without local training.}
 Detecting free riders is hard because unusual updates are not unique to
 them: honest clients differ in data volume, class mix and trajectory,
 especially under non-IID data~\cite{kairouz2021advances}. Existing
-detectors cope by adding machinery. STD-DAGMM fits an autoencoder and a
+detectors cope by adding components. STD-DAGMM fits an autoencoder and a
 Gaussian mixture to full update vectors every
 round~\cite{lin2019freeriders}; FRIDA has honest clients train on
 server-supplied canaries or infers properties of client
 data~\cite{recasens2026frida}; WEF-Defense and FRAD rely on
 client-computed or client-reported
 information~\cite{chen2022wef,wang2024frad}; PASS has clients evaluate one
-another's models~\cite{wang2024pass}. This machinery costs server time and
+another's models~\cite{wang2024pass}. These components cost server time and
 memory, adds client work, or changes what clients reveal. A detector that
 runs every round on a server already coordinating many clients should
 instead be \emph{lightweight}: cheap to compute, small in state, and
@@ -166,24 +160,24 @@ method's limits.
 \noindent Our contributions are:
 \begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]
 \item \textbf{A response-only detector.} SPARC-FL scores update norms and
-layer profiles against per-slot peer references, certifies only
-supported, geometrically separated cohorts, and removes a client only on
-repeated same-statistic evidence. It needs no auxiliary model, client
-report, training loss or canary data.
-\item \textbf{Detection without loss of accuracy.} SPARC-FL removed every
-free rider at 30\% and 40\% prevalence with \MultiPrecision\% precision,
-and its final accuracy was within \AccMaxShortfall{} percentage points of
-an oracle that never aggregates a free rider.
+layer profiles against peer references in two audit slots, accepts only
+nominated cohorts that are large enough and clearly separated from their
+peers, and removes a client only when the same statistic flags it again
+in a later cycle. Audit slots are ordinary training rounds, so it needs no
+auxiliary model, client report, training loss, canary data or extra
+communication.
+\item \textbf{Complete removal with accuracy preserved.} With 30\% and
+40\% free riders under four strategies, SPARC-FL removed every free rider
+and no honest client. Its final accuracy was within \AccMaxShortfall{}
+percentage points of an honest-only reference wherever one was
+available, while undefended training
+lost up to \NoDefMaxShortfall{} points. A grid repeated three times with
+perturbed audit models also removed every free rider, at
+\MultiPrecision\% precision.
 \item \textbf{Measured lightweight cost.} Checking took 0.22 and 0.79~s per
 round at 100 clients, under 1\% of per-round computation and about 98\%
-less than STD-DAGMM, with detector state of about 9 and 20~KiB. Audit
-slots carry the ordinary global model, so clients do no extra work and
-almost no honest update is withheld.
-\item \textbf{An account of what drives detection and where it fails.}
-Ablations show that both statistics and repeated confirmation are needed
-and that perturbed audit models are unnecessary. Stress tests identify
-the limits: small cohorts, extreme label skew, oracle-assisted norm
-matching and mixtures of strategies.
+less than STD-DAGMM, with detector state of about 9 and 20~KiB. Clients
+do no extra work and almost no honest update is withheld.
 \end{itemize}
 
 Section~\ref{sec:related} reviews related work and Section~\ref{sec:threat}
@@ -342,35 +336,41 @@ is possible from round 30.}
 
 \input{generated/notation_settings.tex}
 
-\subsection{Audit Slots}
+\subsection{Audit Cycles and Slots}\label{sec:slots}
 During the first $T_{\rm warm}=10$ rounds all clients are aggregated and
-no client is removed. Each subsequent audit cycle lasts
-$\ell_{\rm cyc}=10$ rounds. A random partition into at most ten groups,
-fixed before any response is observed, assigns every client one
-\emph{selected} response in each of two audit slots, $A$ and $B$. A
-client is compared only with peers selected for the same slot, so all
-compared responses start from the same model and the comparison does not
-drift with training. Two slots and a later cycle then test whether a
-difference recurs.
+no client is removed. Training then proceeds in audit cycles of
+$\ell_{\rm cyc}=10$ rounds. The two \emph{audit slots}, $A$ and $B$, are
+labels rather than rounds: five rounds of each cycle carry label $A$ and
+five carry label $B$. Before any response of the cycle is observed, the
+server partitions the clients at random into at most ten groups and
+assigns each group one round labelled $A$ and one labelled $B$. The
+response a client returns in that round is its \emph{selected} response
+for the slot. Clients already under review are scheduled in every round,
+and one of their rounds per label is drawn at random.
 
-In the recommended \emph{ordinary dispatch}, a slot is simply a round in
-which the client receives the current global model, and its response is
-aggregated as usual. Auditing therefore adds no communication, no client
-computation and no model to store, and clients cannot tell when they are
-audited. We also evaluate \emph{challenge dispatch}, our original design,
-in which each slot sends a frozen copy $w^{(c)}$ of the global model with
-small per-tensor noise,
-\begin{equation}\label{eq:trap}
- \tau_{a,k}=w^{(c)}_k+
- \gamma\max\{\operatorname{sd}(w^{(c)}_k),\epsilon_\tau\}\xi_{a,k},
- \quad a\in\{A,B\},
-\end{equation}
-with independent $\xi_{a,k}\sim\mathcal N(0,I)$, $\gamma=0.01$ and
-$\epsilon_\tau=10^{-4}$, and challenge responses are withheld from
-aggregation. Section~\ref{sec:dispatch} shows that both modes remove the
-same free riders, so the perturbation is not needed.
+Every round of a cycle is an ordinary FedAvg round (\emph{ordinary
+dispatch}): every client receives the current global model, every
+non-quarantined response is aggregated, and the server only records
+summaries of the selected responses. Auditing therefore adds no
+communication, no client computation and no stored model, and clients
+cannot tell which of their responses are audited.
 
-\subsection{Peer Statistics}
+One cycle proceeds as follows. As selected responses arrive, the server
+stores each one's norm and layer profile and checks it for exact
+sendback. At the end of the cycle it compares each client's $A$ response
+with the $A$ responses of all other active clients, and its $B$ response
+with the other $B$ responses (Section~\ref{sec:peer}). Because groups
+answer in different rounds, a client's peers in one slot answered up to
+five successive global models, so the reference includes some training
+progress. A client's two slots come from different rounds and different
+peers, so a statistic that singles it out in both is unlikely to reflect
+one unusual round. The scores yield one outcome per client
+(Section~\ref{sec:certification}). A client that the same statistic
+singles out in both slots is quarantined, and it is removed only if that
+statistic singles it out again in a later cycle
+(Section~\ref{sec:confirmation}).
+
+\subsection{Peer Statistics}\label{sec:peer}
 For client $i$'s selected response in slot $a$, let $\Delta^a_{i,k}$ be
 the returned tensor $k$ minus the tensor sent. Its norm $r_i^a$ measures
 total update size, and the scale-free \emph{profile}
@@ -399,8 +399,10 @@ reference,
                   {\delta_i^a/\Phi^{-1}(0.75)}.
 \end{equation}
 A missing comparison or zero MAD leaves a score undefined. Robust medians
-keep a large free-rider minority from shifting the reference, which is
-where a simple norm threshold fails (Section~\ref{sec:baselines}).
+limit how far a free-rider minority shifts the reference but do not
+prevent it: at 40\% free riders a one-round median/MAD threshold still
+fails (Section~\ref{sec:baselines}). This motivates the population split
+and repeated evidence described next, rather than a fixed score threshold.
 
 Exact sendback is checked separately: a zero update, or a returned model
 whose fingerprint matches the model most recently sent to that client.
@@ -425,7 +427,7 @@ the per-slot certificates, not these averages.}
 \label{fig:challenge-mechanism}
 \end{figure*}
 
-\subsection{Screening and Certification}
+\subsection{Screening and Certification}\label{sec:certification}
 \textbf{Screening.} For each client, form $D_i^A=z_i^{p,A}-z_i^{n,A}$,
 $D_i^B=z_i^{p,B}-z_i^{n,B}$ and their average, which grow when a response
 is small and unusually distributed. Each view uses
@@ -439,7 +441,7 @@ the rest are unresolved. If no stable split exists, negative norm scores
 on both slots nominate suspicion. The intervals describe split stability,
 not an error rate.
 
-\textbf{Certification.} A nomination authorizes nothing by itself. Let
+\textbf{Certification.} A nomination alone has no effect. Let
 $\mathcal U$ be the nominated cohort and $\mathcal V$ the other active
 clients. With $n$ active clients, certification first requires
 \begin{equation}\label{eq:cohort-support}
@@ -466,12 +468,14 @@ $g>I_U$ and
 with the individual distance above the peer median. Both
 tests,~\eqref{eq:norm-certificate} and~\eqref{eq:profile-certificate},
 ask that the cohort be separated from its peers by more than its own spread, a
-geometric criterion rather than a calibrated test. The same statistic
+geometric criterion rather than a calibrated test. A certificate is
+recurring statistical evidence that a response differs from its peers,
+not proof that the client did not train. The same statistic
 must certify a client in both slots. Each client receives one cycle
 outcome, $\mathsf{strong}$, $\mathsf{unresolved}$ or $\mathsf{clear}$
 (Table~\ref{tab:status-meaning}).
 
-\subsection{Repeated Confirmation and Bounded Quarantine}
+\subsection{Repeated Confirmation and Bounded Quarantine}\label{sec:confirmation}
 SPARC-FL keeps separate counts $M_{i,n}$ and $M_{i,p}$ of norm and profile
 certificates. A fresh certificate in a complete cycle increments its own
 count; ambiguous cycles leave the counts unchanged, and two consecutive
@@ -547,7 +551,7 @@ reported below; we do not claim they are optimal.
 \begin{tabular}{p{.22\columnwidth}p{.68\columnwidth}}\toprule
 Term & Meaning \\ \midrule
 Strong & A current paired observation satisfies a certificate. Repetition, not this label alone, permits removal. \\
-Unresolved & Evidence neither certifies misconduct nor clears the client. The label alone does not exclude contributions. \\
+Unresolved & Neither a certificate nor the clearance rule applies. The label alone does not exclude contributions. \\
 Clear & A complete paired observation meets the clearance rule. Repeated clear cycles reset the counts. \\
 Quarantined & Responses are temporarily not aggregated while review is active. \\
 Removed & Participation ends after fresh confirmation; permanent. \\ \bottomrule
@@ -566,14 +570,28 @@ the CIFAR-10 network has 32, 64 and 128 channels with BatchNorm and a
 256-unit classifier. FR3 uses history length $H=5$. Runs use the CPU with
 six PyTorch threads.
 
+\textbf{Challenge dispatch.} Our original design sent each audit slot a
+frozen copy $w^{(c)}$ of the global model with small per-tensor noise,
+\begin{equation}\label{eq:trap}
+ \tau_{a,k}=w^{(c)}_k+
+ \gamma\max\{\operatorname{sd}(w^{(c)}_k),\epsilon_\tau\}\xi_{a,k},
+ \quad a\in\{A,B\},
+\end{equation}
+with independent $\xi_{a,k}\sim\mathcal N(0,I)$, $\gamma=0.01$ and
+$\epsilon_\tau=10^{-4}$, and withheld the responses to these challenges
+from aggregation. All peers in a slot then start from the same model. The
+detector is otherwise identical. Several experiment sets below were run
+with this variant, and Section~\ref{sec:dispatch} compares the two
+modes directly.
+
 \textbf{Experiments.} Table~\ref{tab:inventory} lists the completed
-experiment sets. The main grid covers both datasets, both partitions,
-FR1--FR4 and 30\% and 40\% free riders, each repeated three times with
-independent data partitions, free-rider identities, initializations and
-training randomness (96 runs). It was run with challenge dispatch. The
-same grid was then run once with ordinary dispatch, and the remaining
-sets run once per setting, each matched to the first repetition and
-changing one factor. All runs complete 100 rounds, except the ten-round
+experiment sets. The ordinary-dispatch grid covers both datasets, both
+partitions, FR1--FR4 and 30\% and 40\% free riders (32 runs). The
+\emph{main grid} covers the same settings with challenge dispatch, each
+repeated three times with independent data partitions, free-rider
+identities, initializations and training randomness (96 runs). The
+remaining sets run once per setting, with challenge dispatch unless
+stated, each matched to the first repetition and changing one factor. All runs complete 100 rounds, except the ten-round
 STD-DAGMM check, the synthetic scaling test and one Zhu run that
 diverged (Section~\ref{sec:attacks}). The main grid used an earlier
 engine whose sparse-audit clock differs from the corrected one in a
@@ -581,10 +599,11 @@ corner case; the two agree on all \ReviewAuditCount{} recorded main-grid
 audits (Supplementary Section~S5).
 
 \textbf{References.} \emph{No defense} is FedAvg aggregating every
-response. The \emph{oracle} excludes every free rider before training,
-which is the accuracy a perfect detector could reach; because no
-free-rider response is ever aggregated, one oracle run covers all four
-strategies. We also compare with a one-round robust norm threshold and
+response. The \emph{oracle} excludes every free rider before training. It
+is an honest-only reference for the accuracy that removing free riders
+can recover, not a bound, since removing an unusual honest client could
+also change accuracy. Because no free-rider response is ever aggregated,
+one oracle run covers all four strategies. We also compare with a one-round robust norm threshold and
 with STD-DAGMM~\cite{lin2019freeriders}.
 
 \textbf{Metrics.} Precision is the fraction of removed clients that are
@@ -597,21 +616,21 @@ stage in instrumented runs; network transmission is not simulated.
 
 \input{generated/v76/inventory_table.tex}
 
-\subsection{Detection}
-Table~\ref{tab:performance} summarizes the main grid. Across the
-\ReviewRunCount{} runs SPARC-FL removed all 3,360 free riders (recall
-\MultiRecall\%) and \MultiFP{} of \ReviewHonestCases{} honest client-cases, for
-a precision of \MultiPrecision\% and $F_1$ of \MultiFone\%. All three
-honest removals occurred in two MNIST non-IID runs at 40\%. Most runs
-completed at round 30, the first opportunity; the slowest completed at
-round \MultiCompletionMax{}, all under the history-based FR3 and FR4. FR1
-is removed through exact sendback, and FR2--FR4 through the norm and
-profile certificates.
+\subsection{Detection}\label{sec:detection}
+With ordinary dispatch, SPARC-FL removed every free rider and no honest
+client in all 32 settings (Table~\ref{tab:passive}). Completion rounds
+matched those of the first main-grid repetition in \OrdSameRound{}
+settings and came earlier in the other two. FR1 is removed through exact
+sendback, and FR2--FR4 through the norm and profile certificates.
 
-Run with ordinary dispatch, the same 32 settings gave the same result: all
-\OrdRemoved{} free riders removed and \OrdHonestRemoved{} honest clients
-removed, with identical completion rounds in \OrdSameRound{} of 32
-settings and earlier completion in the other two (Table~\ref{tab:passive}).
+The main grid repeats every setting three times with challenge dispatch
+(Table~\ref{tab:performance}). It also removed every free rider in every
+run (recall \MultiRecall\%), and it removed \MultiFP{} of
+\ReviewHonestCases{} honest client-cases, for a precision of
+\MultiPrecision\% and $F_1$ of \MultiFone\%. All three honest removals
+occurred in two MNIST non-IID runs at 40\%. Most runs completed at round
+30, the first opportunity. The slowest completed at round
+\MultiCompletionMax{}, all under the history-based FR3 and FR4.
 
 The statistics separate free riders from the first audit cycle. In the
 first cycle of the 40\% runs, the per-slot norm score ranks every free
@@ -635,7 +654,8 @@ largest on CIFAR-10 with non-IID data. FR1 and FR2 cost less accuracy,
 and FR4, which replays the recent global trajectory, stays close to the
 oracle. For these strategies the harm of free riding is
 unfairness rather than accuracy: free riders receive the full model
-without contributing, which SPARC-FL prevents at no accuracy cost.
+without contributing. SPARC-FL prevents this, and its mean accuracy was
+higher than without defense in every setting.
 
 \input{generated/v76/accuracy_table.tex}
 
@@ -645,9 +665,10 @@ Table~\ref{tab:std-segments} breaks down round time in instrumented runs
 scheduling, feature preparation and decisions, averaged
 \TimingMnistAuditingMs{}~ms per round on MNIST and
 \TimingCifarAuditingMs{}~ms on CIFAR-10, or 0.58\% and 0.89\% of all
-per-round computation. These runs used challenge dispatch; ordinary
-dispatch skips constructing the challenges in~\eqref{eq:trap} (1.8 and
-18~ms), so its checking is slightly cheaper. STD-DAGMM's checking, dominated by fitting its
+per-round computation. These runs used challenge dispatch. Ordinary
+dispatch does the same checking without constructing the challenges
+in~\eqref{eq:trap} (1.8 and 18~ms), so these times are upper bounds for
+it. STD-DAGMM's checking, dominated by fitting its
 autoencoder, took \TimingMnistDetector{} and \TimingCifarDetector{}~s per
 round, 75 and 54 times longer: SPARC-FL needs about 98\% less checking
 time. STD-DAGMM flagged no free rider in these runs
@@ -677,8 +698,9 @@ incrementally would be needed.
 \input{generated/v76/scaling_table.tex}
 
 \subsection{Honest-Client Impact}
-Table~\ref{tab:safety} reports the honest-client cost of the main grid.
-The three honest removals occurred under MNIST non-IID data at 40\%: two
+Under ordinary dispatch no honest client was removed.
+Table~\ref{tab:safety} reports the honest-client cost of the main grid,
+run with challenge dispatch. Its three honest removals occurred under MNIST non-IID data at 40\%: two
 honest clients in one FR3 run received profile certificates in successive
 cycles, and one in an FR4 run received norm certificates in separated
 cycles. Figure~\ref{fig:honest-error} shows the FR3 case: the two removed
@@ -699,8 +721,9 @@ We remove or alter one component at a time at 40\% prevalence
 Table~S7 gives every setting).
 
 \textbf{Perturbed audit models are unnecessary.} Ordinary dispatch keeps
-the slots, statistics and confirmation rule but sends the current global
-model and aggregates every non-quarantined response. Across all 32
+the slots, statistics and confirmation rule of challenge
+dispatch~\eqref{eq:trap} but sends the current global model and
+aggregates every non-quarantined response. Across all 32
 settings at 30\% and 40\% it removed exactly the same free riders as
 challenge dispatch, never removed an honest client, and changed final
 accuracy by at most \OrdAccDiffMax{} percentage points
@@ -713,15 +736,16 @@ they receive, and the ordinary global model is the best slot content.
 
 \input{generated/v76/dispatch_table.tex}
 
-\textbf{Both statistics are needed.} Using only the norm removed all 640
-free riders but also 24 honest clients in five non-IID runs, because
-honest non-IID clients can have persistently small updates. Using only
-the profile removed no honest client but missed FR4 in three of four
-settings and CIFAR-10 non-IID FR3, removing 480, because FR4 inherits the
-layer distribution of the averaged global update. The full detector,
-which nominates on both statistics and lets either confirm, removed all
-640 with no honest removal. Sendback evidence alone removed exactly the
-160 FR1 clients.
+\textbf{Norm and profile trade recall against honest removals.} Using
+only the norm removed all 640 free riders but also 24 honest clients in
+five non-IID runs, because honest non-IID clients can have persistently
+small updates. Using only the profile removed no honest client but missed
+160 free riders: FR4 in three of four settings and CIFAR-10 non-IID FR3,
+because FR4 inherits the layer distribution of the averaged global
+update. The full detector, which nominates on both statistics and lets
+either confirm, combined the recall of the norm with the honest-client
+safety of the profile in these settings: it removed all 640 and no honest
+client. Sendback evidence alone removed exactly the 160 FR1 clients.
 
 \textbf{Retained evidence matters in slow settings.} Counting
 certificates only from adjacent cycles removed 600 of 640 free riders,
@@ -732,6 +756,9 @@ non-adjacent cycles and must be retained across ambiguous ones.
 \input{generated/v76/ablation_figure.tex}
 
 \subsection{Robustness and Limits}\label{sec:attacks}
+The experiments in this section use challenge dispatch and run once per
+setting.
+
 \textbf{Lower prevalence.} At 10\% and 20\% free riders, SPARC-FL removed
 every free rider under every strategy (Table~\ref{tab:low-share}). At 5\%
 it removed only FR1, through sendback: the support
@@ -779,13 +806,13 @@ to protect the model.
 
 \subsection{Comparison with Simpler and Learned Detectors}\label{sec:baselines}\label{sec:baseline}
 \textbf{One-round robust norm threshold.} A lower-tail median/MAD norm
-threshold ($\alpha=0.01$) on all round-20 responses at 40\% flagged no
-honest client but caught every free rider in only 5 of 16 settings and
-none in the other 11, because 40\% fabricated norms contaminate the
-median and MAD. Per-slot peer statistics with a cohort split and repeated
-confirmation avoid this failure. A cosine threshold is unlikely to do
-better: FR4 follows the recent global direction and FR1's zero update has
-no direction.
+threshold ($\alpha=0.01$), applied once to all round-20 responses at
+40\%, flagged no honest client but caught every free rider in only 5 of
+16 settings and none in the other 11, because 40\% fabricated norms
+contaminate the median and MAD. This compares a single snapshot with
+SPARC-FL's sequence of audits. It shows that this rule fails, not that
+SPARC-FL outperforms a simple threshold given the same audit rounds and
+removal rule, which we did not test.
 
 \textbf{STD-DAGMM.} Our STD-DAGMM reproduction flagged none of the 4,000
 free-rider responses in each instrumented run (non-IID FR3, 40\%) while
@@ -867,17 +894,14 @@ records are available at\par
 SPARC-FL shows that free riders can be detected cheaply from the returned
 models alone. By comparing update norms and layer profiles with peers and
 removing a client only when the same statistic singles it out repeatedly,
-it removed every free rider at 30\% and 40\% prevalence on MNIST and
-CIFAR-10 with \MultiPrecision\% precision, kept final accuracy within
-\AccMaxShortfall{} percentage points of an oracle that never aggregates a
-free rider, and spent under one second of server time per round, about
-98\% less than an autoencoder-based detector, without extra
-communication or client work. Its limits are equally clear: it needs at
-least 10\% free riders, it loses most detections under extreme label
-skew, persistently unusual honest clients can be removed, and attackers
-that match honest norms or mix strategies can evade it. Making
-response-only detection robust to strong heterogeneity and adaptive
-attackers is the main open problem.
+it removed every free rider and no honest client at 30\% and 40\%
+prevalence on MNIST and CIFAR-10, kept final accuracy within
+\AccMaxShortfall{} percentage points of an honest-only reference where
+one was available, and spent under one second of server time per round, about 98\% less than an
+autoencoder-based detector, without extra communication or client work.
+Extending response-only detection to very few free riders, extreme label
+skew and attackers that imitate honest update statistics is the main
+open problem.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

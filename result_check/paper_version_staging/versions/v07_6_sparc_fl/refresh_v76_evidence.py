@@ -209,7 +209,7 @@ WORDS = {0: 'no', 1: 'one', 2: 'two', 3: 'three', 4: 'all four'}
 def f2(v): return '--' if v is None else f'{v:.2f}'
 Acc = [r'\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{2.4pt}',
        r'\caption{Final test accuracy (\%) with free riders present. SPARC-FL uses ordinary dispatch. The oracle excludes every free rider '
-       r'before training and is the best any detector can do.}\label{tab:accuracy}',
+       r'before training and serves as an honest-only reference.}\label{tab:accuracy}',
        r'\begin{tabular}{llc cc cc c}\toprule',
        r'& & & \multicolumn{2}{c}{No defense} & \multicolumn{2}{c}{SPARC-FL} & \\ \cmidrule(lr){4-5}\cmidrule(lr){6-7}',
        r'Dataset & Partition & FR (\%) & Mean & Worst & Mean & Worst & Oracle \\ \midrule']

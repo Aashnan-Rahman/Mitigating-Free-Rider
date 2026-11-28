@@ -77,7 +77,8 @@ with (HERE / 'generated/v76/runs.csv').open(newline='', encoding='utf-8') as h: 
 with (HERE / 'generated/saudi/completed_runs.csv').open(newline='', encoding='utf-8') as h: earlier = list(csv.DictReader(h))
 
 # Wording: no queue or progress language, and runs are described by repetition, not by seed value.
-for word in ['BaitFL', 'queued', 'in progress', 'pending', 'snapshot', 'trap-based', 'still running', 'single-seed']:
+for word in ['BaitFL', 'queued', 'in progress', 'pending', 'snapshot', 'trap-based', 'still running', 'single-seed',
+             '3,360', 'best any detector', 'perfect detector', 'authorizes nothing', 'misconduct', 'machinery']:
     assert word not in source, word
 assert not re.search(r'\bseeds?\b', source, re.I), 'seed wording in the main paper'
 
