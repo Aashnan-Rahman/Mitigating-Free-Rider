@@ -1,6 +1,7 @@
 # SPARC-FL revision tracker
 
-Last updated: 17 November 2026, 18:40 (Asia/Dhaka machine time).
+Last updated: 26 November 2026, 19:40 (Asia/Dhaka machine time). Paper is now
+v7.5 (`result_check/paper_version_staging/versions/v07_5_sparc_fl/`).
 This file is the single place to track the response to the v7.1 review: what is
 done, what is running, what is deliberately not done, and roughly when the queue
 finishes. Keep the same file on both branches.
@@ -18,29 +19,36 @@ neither.
 
 | Concern | Request | Status | Where / phase |
 |---|---|---|---|
-| M1 | Traps vs same statistics without traps | **Done** at 40%, **Queued** at 30% | v7.4 §V-H, Table VI, Fig. 6; phase `review2_07` |
-| M1 | Norm-only, profile-only, send-back-only, no-memory | **Queued** | `review3_02` (64 runs) |
-| M1 | Frozen model with zero perturbation (is it the noise or the freezing?) | **Queued** | `review3_01` (16 runs) |
-| M2 | 5/10/20% prevalence | **Done** | v7.4 §V-G, Table V |
-| M2 | Cohort minimum in abstract | **Done** | v7.4 abstract |
-| M2 | Norm-matched FR4 (full model), mixed strategies | **Queued** | `review3_03` (8 runs) |
-| M2 | Fraboni disguised free rider, Zhu scaled delta | **Queued** | `review2_05` (16 runs) |
+| M1 | Traps vs same statistics without traps | **Done** at 30% and 40% | v7.5 §V-E, Table V, Fig. 6 |
+| M1 | Norm-only, profile-only, send-back-only, no-memory | **Done** (64) | v7.5 §V-F, Table VI, Fig. 7 |
+| M1 | Frozen model with zero perturbation (is it the noise or the freezing?) | **Done** (16) | v7.5 §V-E, Table VI |
+| M2 | 5/10/20% prevalence | **Done** | v7.5 §V-G, Table VII |
+| M2 | Cohort minimum in abstract | **Done** | v7.5 abstract |
+| M2 | Norm-matched FR4 (full model), mixed strategies | **Done** (8); both defeat SPARC-FL in most settings | v7.5 §V-H, Table IX, Fig. 8 |
+| M2 | Fraboni disguised free rider, Zhu scaled delta | **Partly done** (3/16); Zhu 40% MNIST diverged; 12 deferred | v7.5 §V-H; `review2_05` |
 | M2 | S2-WEF adaptive attack | **Open** | Needs WEF client protocol (see §3) |
-| M3 | Working detection baseline | **Argued** + STD-DAGMM validation **Queued** | §3 below; `review3_00b` |
-| M3 | Simple norm threshold | **Done** | v7.4 §V-H, MAD column |
+| M3 | Working detection baseline | STD-DAGMM **validated** in Lin setting | v7.5 §V-I, Table XI |
+| M3 | Simple norm threshold | **Done** | v7.5 §V-I |
 | M3 | Cosine threshold | **Argued** | §3 below |
-| M4 | Absolute ms, server-only share, withheld training as cost | **Done** | v7.4 abstract, §V-D, §V-K |
-| M4 | Scaling to N = 100/500/1,000 | **Queued** | `review3_00` analysis job (synthetic) |
+| M4 | Absolute ms, server-only share, withheld training as cost | **Done** | v7.5 abstract, §V-J |
+| M4 | Scaling to N = 100/500/1,000 | **Done** (synthetic) | v7.5 §V-J, Table XIII |
 | M4 | Explain 8.95 s CIFAR-10 training gap | **Open** (disclosed) | Records cannot identify cause |
-| M5 | Honest-only runs | **Done** (4) | v7.4 §V-G |
-| M5 | Dirichlet α = 0.1 and 1.0 | **Queued** | `review3_04` (12 runs) |
+| M5 | Honest-only runs | **Done** (4) | v7.5 §V-G |
+| M5 | Dirichlet α = 0.1 and 1.0 | **Running** (2/12 in v7.5) | v7.5 Table VIII; `review3_04` |
 | M5 | Run-level uncertainty | Partly done, **Queued** | Held-out seeds `review2_06` |
-| M6 | References and positioning | **Done** | v7.4 §II |
-| Minor 1–6 | Presentation | **Done** | v7.4 |
+| M6 | References and positioning | **Done** | v7.5 §II |
+| Minor 1–6 | Presentation | **Done** | v7.5 |
 
 ## 2. Experiment queue
 
-Executable queue: `configs/review3_priority_queue_amended_20261117.json`, selected by
+**Since 25 Nov 2026 the executable queue is
+`configs/review3_priority_queue_amended_20261125.json`**: the 17 Nov queue with
+`review2_05` (published attacks) deferred, because its Zhu 40% MNIST non-IID run
+stops deterministically at round 74 on a non-finite response (see §4). Status on
+26 Nov: phases 1–8 and 10 done, `review3_04` running (2/12), `review2_05` 3/16 and
+deferred. The table below is the 17 Nov plan, kept for reference.
+
+Previous executable queue: `configs/review3_priority_queue_amended_20261117.json`, selected by
 `configs/active_experiment_schedule.json`. It is the registered review3 order
 (`configs/review3_priority_queue.json`, unchanged and hash-registered) with the
 passive 30% amendment inserted after the 40% passive phase. Supervisor:
@@ -100,6 +108,52 @@ returned models, at measured server cost below 1 s per round at N = 100.
 
 ## 4. Change log
 
+- **27 Nov 2026**
+  - Second (internal) review of v7.5 addressed in place, with the evidence cutoff
+    unchanged (26 Nov 13:29 UTC, now fixed in `refresh_v75_evidence.py`; same 125
+    runs and hashes). Changes:
+    - headline numbers now carry their dispatch mode and seed scope;
+    - the claims that removal requires both channels and that challenges add no FR4
+      signature are corrected;
+    - the ablation claims are narrowed (complete variants, one setting for retained
+      evidence, no same-engine control);
+    - "No memory" is renamed "Adjacent cycles only";
+    - Table VI is now a compact summary, and the full matrix is Supplementary
+      Table S7;
+    - the Zhu 40% run is a "terminated" row in Table IX and a marker in Fig. 8;
+    - the 5% misses and "oracle-assisted" are in the abstract;
+    - Table XII shows "observed differences", not "time saved";
+    - the Fig. 9 caption notes unequal coverage;
+    - the "evidence cutoff" paragraph replaces "experiments in progress";
+    - the availability text no longer overclaims, because the attack and
+      heterogeneity records are not on GitHub yet.
+  - The paper is still 14 pages and the validator passes.
+  - Open (needs a decision):
+    - ordinary-dispatch reruns of norm-matched FR4, the MNIST mixture and
+      α = 0.1;
+    - a same-engine full control;
+    - publishing a tagged evidence commit.
+  - Heterogeneity: 8/12 complete. The post-cutoff results are not in the paper:
+    - MNIST FR4 α=0.1: 0/40 removed;
+    - CIFAR-10 FR3 α=0.1: 0/40 removed;
+    - MNIST α=1.0 FR3 and FR4: 40/40, with no honest removals.
+- **26 Nov 2026**
+  - Paper v7.5 written in `v07_5_sparc_fl/` with a new point-by-point reviewer
+    response. Evidence cutoff 26 Nov 13:29 UTC; only completed runs used
+    (`generated/v75/provenance.json`, validated by `validate_revision.py`).
+  - Key results: ordinary dispatch matches challenge dispatch in all 32 settings
+    (≤1.2% honest withheld); norm-only removes 24 honest clients, profile-only
+    misses FR4 in 3/4 settings; frozen γ=0 control removes 488/640; NM-FR4 evades
+    removal in 3/4 settings; mixed MNIST removes only the 10 FR1; Fraboni 30/30 and
+    40/40; Zhu 30% 27/30; α=0.1 MNIST FR3 40% removes 3 honest clients.
+- **25 Nov 2026**
+  - `review2_05` run `paired_mnist_noniid_ZhuScaledDelta_fr40_seed42` diverged
+    (accuracy 98.98% at round 60 → 9.8% at round 72, no removals) and the
+    registered code stops at round 74 ("Nonfinite client response"). It retried
+    from the round-73 checkpoint 152 times (17:03–23:16) and blocked the queue.
+  - Added `configs/review3_priority_queue_amended_20261125.json` (deferring
+    `review2_05`) and pointed `configs/active_experiment_schedule.json` at it. No
+    registered code or plan changed. `review3_03` started at 23:20.
 - **17 Nov 2026**
   - Passive 40% ablation finished. No detection gain from traps. Paper reframed
     as SPARC-FL (v7.4) on `v15.4-paper-version`.

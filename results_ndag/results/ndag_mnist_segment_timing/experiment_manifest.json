@@ -1,0 +1,17 @@
+{
+  "experiments": [
+    {
+      "id": "ours"
+    },
+    {
+      "id": "std"
+    }
+  ],
+  "job": {
+    "dataset": "mnist",
+    "machine": "ndag",
+    "output": "results/ndag_mnist_segment_timing",
+    "rounds": 100,
+    "seed": 42
+  }
+}

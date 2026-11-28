@@ -1,0 +1,81 @@
+{
+  "batch_id": "std_dagmm_100_seed42_fr40",
+  "completed_experiments": 2,
+  "completed_rounds": 200,
+  "current_experiment": null,
+  "elapsed_basis": "sum of recorded round wall timers, excluding downtime and checkpoint publication",
+  "elapsed_seconds": 12381.834363336005,
+  "estimated_remaining_seconds": 0,
+  "experiments": [
+    {
+      "completed_rounds": 100,
+      "config": {
+        "attack_type": "FR3",
+        "dataset": "mnist",
+        "distribution": "noniid",
+        "free_rider_pct": 0.4,
+        "methodology_version": "std_dagmm_native_observational",
+        "num_clients": 100,
+        "num_rounds": 100,
+        "seed": 42
+      },
+      "id": "std_dagmm_mnist_noniid_FR3_seed42",
+      "progress": {
+        "active_clients": 100,
+        "completed_clients": 0,
+        "detector_time_seconds": "8.297336090999579",
+        "device": "cpu",
+        "fit_seconds": "8.118477306999921",
+        "flagged_clients": 23,
+        "global_accuracy": "0.9846",
+        "inference_seconds": "0.15649081599985948",
+        "methodology_version": "std_dagmm_native_observational",
+        "phase": "completed",
+        "process_rss_mb": "1009.68359375",
+        "round": 100,
+        "round_time_seconds": "32.88061443600054",
+        "total_rounds": 100,
+        "working_round": 100
+      },
+      "state": "completed"
+    },
+    {
+      "completed_rounds": 100,
+      "config": {
+        "attack_type": "FR3",
+        "dataset": "cifar10",
+        "distribution": "noniid",
+        "free_rider_pct": 0.4,
+        "methodology_version": "std_dagmm_native_observational",
+        "num_clients": 100,
+        "num_rounds": 100,
+        "seed": 42
+      },
+      "id": "std_dagmm_cifar10_noniid_FR3_seed42",
+      "progress": {
+        "active_clients": 100,
+        "completed_clients": 0,
+        "detector_time_seconds": "22.53150641100001",
+        "device": "cpu",
+        "fit_seconds": "21.964640370999405",
+        "flagged_clients": 21,
+        "global_accuracy": "0.7248",
+        "inference_seconds": "0.4946274949998042",
+        "methodology_version": "std_dagmm_native_observational",
+        "phase": "completed",
+        "process_rss_mb": "2363.8125",
+        "round": 100,
+        "round_time_seconds": "89.25523369499206",
+        "total_rounds": 100,
+        "working_round": 100
+      },
+      "state": "completed"
+    }
+  ],
+  "failed_experiments": 0,
+  "started_at": "2026-11-27T03:17:11.914401+00:00",
+  "state": "completed",
+  "total_experiments": 2,
+  "total_rounds": 200,
+  "updated_at": "2026-11-27T06:46:04.734124+00:00"
+}

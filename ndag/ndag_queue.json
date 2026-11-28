@@ -1,0 +1,47 @@
+{
+  "description": "Full v15.4 study re-run on the ndag PC (Ubuntu, i9-12900K). Same registered sources and plans, byte-identical to the Windows checkout. CPU only, 6 threads per run, 3 concurrent lanes. Order: exclusive timing first (machine otherwise idle); then seed-42 detection, baselines and review phases; then multi-seed replications; held-out seeds last. An exclusive job runs alone and nothing after it starts until it finishes; other jobs fill free lanes in list order. Results from this machine are a separate set and must not be pooled with the Windows results.",
+  "workers": 3,
+  "cpu_threads": 6,
+  "python": "~/miniconda3/envs/sparcfl/bin/python",
+  "gate": {
+    "description": "Start only after the AntiFlipper run on this PC has finished.",
+    "process_cmdline_contains": ["cli.py", "run", "--profile"],
+    "process_cwd_endswith": "Code_Journal_Experiments"
+  },
+  "jobs": [
+    {"id": "ndag_mnist_segment_timing", "kind": "timing", "dataset": "mnist", "output": "results/ndag_mnist_segment_timing", "tier": 0, "exclusive": true},
+    {"id": "ndag_cifar10_segment_timing", "kind": "timing", "dataset": "cifar10", "output": "results/ndag_cifar10_segment_timing", "tier": 0, "exclusive": true},
+
+    {"id": "review2_01_honest_seed42", "kind": "review", "plan": "configs/review2_01_honest_seed42.json", "tier": 1},
+    {"id": "v15_4_mnist_seed42_fr40", "kind": "v15", "plan": "configs/v15_4_mnist_seed42_fr40_plan.json", "tier": 1},
+    {"id": "v15_4_cifar10_seed42_fr40", "kind": "v15", "plan": "configs/v15_4_cifar10_seed42_fr40_plan.json", "tier": 1},
+    {"id": "review2_03_passive_seed42", "kind": "review", "plan": "configs/review2_03_passive_seed42.json", "tier": 1},
+    {"id": "std_dagmm_100_seed42_fr40", "kind": "native", "plan": "configs/std_dagmm_100_queue.json", "tier": 1},
+    {"id": "review3_00_analysis_seed42", "kind": "review", "plan": "configs/review3_00_analysis_seed42.json", "tier": 1, "after": ["review2_03_passive_seed42"]},
+    {"id": "review3_00b_lin_validation_seed42", "kind": "review", "plan": "configs/review3_00b_lin_validation_seed42.json", "tier": 1},
+    {"id": "v15_4_mnist_seed42_fr30", "kind": "v15", "plan": "configs/v15_4_mnist_seed42_fr30_plan.json", "tier": 1},
+    {"id": "v15_4_cifar10_seed42_fr30", "kind": "v15", "plan": "configs/v15_4_cifar10_seed42_fr30_plan.json", "tier": 1},
+    {"id": "review2_07_passive_fr30_seed42", "kind": "review", "plan": "configs/review2_07_passive_fr30_seed42.json", "tier": 1},
+    {"id": "review2_02_low_share_seed42", "kind": "review", "plan": "configs/review2_02_low_share_seed42.json", "tier": 1},
+    {"id": "fedavg_mnist_baseline_seed42_fr30_fr40", "kind": "native", "plan": "configs/fedavg_mnist_baseline_seed42_fr30_fr40.json", "tier": 1},
+    {"id": "fedavg_cifar10_baseline_seed42_fr30_fr40", "kind": "native", "plan": "configs/fedavg_cifar10_baseline_seed42_fr30_fr40.json", "tier": 1},
+    {"id": "review3_01_perturbation_control_seed42", "kind": "review", "plan": "configs/review3_01_perturbation_control_seed42.json", "tier": 1},
+    {"id": "review3_02_components_seed42", "kind": "review", "plan": "configs/review3_02_components_seed42.json", "tier": 1},
+    {"id": "review2_05_published_attacks_seed42", "kind": "review", "plan": "configs/review2_05_published_attacks_seed42.json", "tier": 1},
+    {"id": "review3_03_attacks_seed42", "kind": "review", "plan": "configs/review3_03_attacks_seed42.json", "tier": 1},
+    {"id": "review3_04_heterogeneity_seed42", "kind": "review", "plan": "configs/review3_04_heterogeneity_seed42.json", "tier": 1},
+    {"id": "review3_05_gamma_sweep_seed42", "kind": "review", "plan": "configs/review3_05_gamma_sweep_seed42.json", "tier": 1},
+    {"id": "review2_04_oracle_seed42", "kind": "review", "plan": "configs/review2_04_oracle_seed42.json", "tier": 1},
+
+    {"id": "v15_4_mnist_seed43_fr30_fr40", "kind": "v15", "plan": "configs/v15_4_mnist_seed43_fr30_fr40_plan.json", "tier": 3},
+    {"id": "v15_4_mnist_seed73_fr30_fr40", "kind": "v15", "plan": "configs/v15_4_mnist_seed73_fr30_fr40_plan.json", "tier": 3},
+    {"id": "v15_4_cifar10_seed43_fr30_fr40", "kind": "v15", "plan": "configs/v15_4_cifar10_seed43_fr30_fr40_plan.json", "tier": 3},
+    {"id": "v15_4_cifar10_seed73_fr30_fr40", "kind": "v15", "plan": "configs/v15_4_cifar10_seed73_fr30_fr40_plan.json", "tier": 3},
+    {"id": "fedavg_mnist_baseline_seed43_fr30_fr40", "kind": "native", "plan": "configs/fedavg_mnist_baseline_seed43_fr30_fr40.json", "tier": 3},
+    {"id": "fedavg_mnist_baseline_seed73_fr30_fr40", "kind": "native", "plan": "configs/fedavg_mnist_baseline_seed73_fr30_fr40.json", "tier": 3},
+    {"id": "fedavg_cifar10_baseline_seed43_fr30_fr40", "kind": "native", "plan": "configs/fedavg_cifar10_baseline_seed43_fr30_fr40.json", "tier": 3},
+    {"id": "fedavg_cifar10_baseline_seed73_fr30_fr40", "kind": "native", "plan": "configs/fedavg_cifar10_baseline_seed73_fr30_fr40.json", "tier": 3},
+
+    {"id": "review2_06_heldout_multiseed_last", "kind": "review", "plan": "configs/review2_06_heldout_multiseed_last.json", "tier": 4}
+  ]
+}

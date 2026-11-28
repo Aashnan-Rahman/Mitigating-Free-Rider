@@ -1,0 +1,15 @@
+round,population,evaluated,suspected,candidate,safe,newly_removed
+20,free_rider,40,10,14,16,0
+20,honest,60,0,0,60,0
+30,free_rider,40,10,17,13,10
+30,honest,60,0,0,60,0
+50,free_rider,30,10,20,0,0
+50,honest,60,0,2,58,0
+60,free_rider,30,10,18,2,10
+60,honest,60,0,0,60,0
+80,free_rider,20,0,20,0,0
+80,honest,60,0,4,56,0
+90,free_rider,20,20,0,0,0
+90,honest,60,0,4,56,0
+100,free_rider,20,20,0,0,20
+100,honest,60,0,4,56,0

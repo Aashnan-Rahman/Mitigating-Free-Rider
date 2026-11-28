@@ -1,0 +1,10 @@
+round,cycle,policy
+20,0,"{""ablation_arm"": ""sendback_only"", ""no_strong_evidence"": true}"
+30,1,"{""mode"": ""single_audit"", ""reason"": ""exact_only_audit"", ""escalations"": 0}"
+40,1,"{""mode"": ""single_audit"", ""reason"": ""exact_only_audit"", ""escalations"": 0}"
+50,1,"{""mode"": ""single_audit"", ""reason"": ""exact_only_audit"", ""escalations"": 0}"
+60,1,"{""mode"": ""single_audit"", ""reason"": ""exact_only_audit"", ""escalations"": 0}"
+70,1,"{""mode"": ""single_audit"", ""reason"": ""exact_only_audit"", ""escalations"": 0}"
+80,1,"{""mode"": ""single_audit"", ""reason"": ""exact_only_audit"", ""escalations"": 0}"
+90,1,"{""mode"": ""single_audit"", ""reason"": ""exact_only_audit"", ""escalations"": 0}"
+100,1,"{""mode"": ""single_audit"", ""reason"": ""exact_only_audit"", ""escalations"": 0}"

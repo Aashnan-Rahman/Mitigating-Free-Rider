@@ -1,0 +1,17 @@
+{
+  "experiments": [
+    {
+      "id": "ours"
+    },
+    {
+      "id": "std"
+    }
+  ],
+  "job": {
+    "dataset": "cifar10",
+    "machine": "ndag",
+    "output": "results/ndag_cifar10_segment_timing",
+    "rounds": 100,
+    "seed": 42
+  }
+}

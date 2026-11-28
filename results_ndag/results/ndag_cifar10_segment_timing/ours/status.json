@@ -1,0 +1,27 @@
+{
+  "completed_rounds": 100,
+  "latest_round": {
+    "active_clients": 60,
+    "candidate_clients": 24,
+    "cpu_percent": 0.0,
+    "cuda_allocated_mb": "",
+    "cuda_peak_allocated_mb": "",
+    "cuda_reserved_mb": "",
+    "device": "cpu",
+    "global_accuracy": 0.7338,
+    "global_loss": 0.8031194694519043,
+    "methodology_version": "swtcp_v15_4",
+    "new_flags": 40,
+    "new_rehabilitations": 1,
+    "new_removals": 40,
+    "phase": "confirmation",
+    "process_rss_mb": 3571.09765625,
+    "quarantined_clients": 0,
+    "round": 100,
+    "round_time_seconds": 30.944599855007255,
+    "suspected_clients": 0,
+    "system_memory_percent": 8.0,
+    "total_rounds": 100
+  },
+  "state": "running"
+}

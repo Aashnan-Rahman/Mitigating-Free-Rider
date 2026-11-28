@@ -1,0 +1,18 @@
+{
+  "clients_per_round": 100,
+  "ever_flagged_free_riders": 0,
+  "ever_flagged_honest": 60,
+  "first3_fit_mean": 22.358433922666638,
+  "historical_ours_context": {
+    "mean_logged_round_s": 109.93422172105944,
+    "measured_rounds": 100,
+    "summed_logged_round_s": 10993.422172105944
+  },
+  "last3_fit_mean": 22.53512679166609,
+  "last_round_flagged_free_riders": 0,
+  "last_round_flagged_honest": 21,
+  "max_detector_worker_rss_mib": 3659.91796875,
+  "max_simulator_parent_rss_mib": 2394.6015625,
+  "minimum_system_available_mib": 106348.72265625,
+  "validated_rounds": 100
+}
