@@ -91,8 +91,8 @@ aggregation lost up to \NoDefMaxShortfall{} points. Server-side checking
 took 0.22~s per round on MNIST and 0.79~s on CIFAR-10 with 100 clients,
 under 1\% of per-round computation and about 98\% less than the
 autoencoder-based STD-DAGMM detector. Detection requires at least 10\%
-free riders, and attackers with oracle knowledge of honest update norms
-can evade it.
+free riders, fails under extreme label skew, and can be evaded by
+attackers with oracle knowledge of honest update norms.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -181,8 +181,8 @@ almost no honest update is withheld.
 \item \textbf{An account of what drives detection and where it fails.}
 Ablations show that both statistics and repeated confirmation are needed
 and that perturbed audit models are unnecessary. Stress tests identify
-the limits: small cohorts, oracle-assisted norm matching and mixtures of
-strategies.
+the limits: small cohorts, extreme label skew, oracle-assisted norm
+matching and mixtures of strategies.
 \end{itemize}
 
 Section~\ref{sec:related} reviews related work and Section~\ref{sec:threat}
@@ -741,11 +741,17 @@ in CIFAR-10 non-IID FR3 at 10\%.
 \textbf{Honest-only federations.} Four federations without free riders
 (both datasets and partitions) removed no client.
 
-\textbf{Stronger heterogeneity.} At Dirichlet $\alpha=0.1$
-(Table~\ref{tab:hetero}), the honest-only MNIST federation again removed
-no client. With FR3 at 40\%, 39 of 40 free riders and three honest
-clients were removed, against 40 and none at $\alpha=0.5$. Stronger
-heterogeneity thus raises the honest-client risk identified above.
+\textbf{Heterogeneity.} Table~\ref{tab:hetero} varies the label skew of
+the non-IID partition. At Dirichlet $\alpha=1.0$, milder than the main
+setting, SPARC-FL removed every FR3 and FR4 free rider on both datasets
+with no honest removal. At $\alpha=0.1$, where most clients hold only one
+or two classes, detection largely failed: only MNIST FR3 was removed (39
+of 40, with three honest clients), while MNIST FR4 and both strategies on
+CIFAR-10 were not removed at all. Honest updates under such skew differ so
+much from one another that the fabricated cohort no longer stands apart.
+Undetected FR3 lowered CIFAR-10 accuracy to 63.84\%, against 73.19\% for
+an honest-only federation. Honest-only federations removed no client at
+either $\alpha$.
 
 \input{generated/v76/hetero_table.tex}
 
@@ -811,9 +817,11 @@ is the $O(NP)$ per round of FedAvg (Supplementary Tables S3--S4).
 \section{Discussion and Limitations}\label{sec:discussion}
 \textbf{When SPARC-FL works.} The method succeeds when free riders form a
 sufficiently large and internally consistent group whose updates differ
-from trained ones in size or in layer distribution. All observed failures
-violate one of these conditions: fewer than ten free riders among 100
-clients, an attacker that knows the honest norm scale, a mixture of
+from trained ones in size or in layer distribution, relative to the
+spread among honest clients. All observed failures violate one of these
+conditions: fewer than ten free riders among 100 clients, label skew so
+strong ($\alpha=0.1$) that honest updates are as dispersed as fabricated
+ones, an attacker that knows the honest norm scale, a mixture of
 strategies, or a divergent attack that destroys the model before
 confirmation.
 
@@ -862,10 +870,11 @@ CIFAR-10 with \MultiPrecision\% precision, kept final accuracy within
 free rider, and spent under one second of server time per round, about
 98\% less than an autoencoder-based detector, without extra
 communication or client work. Its limits are equally clear: it needs at
-least 10\% free riders, persistently unusual honest clients under strong
-heterogeneity can be removed, and attackers that match honest norms or
-mix strategies can evade it. Making response-only detection robust to
-such adaptive attackers is the main open problem.
+least 10\% free riders, it loses most detections under extreme label
+skew, persistently unusual honest clients can be removed, and attackers
+that match honest norms or mix strategies can evade it. Making
+response-only detection robust to strong heterogeneity and adaptive
+attackers is the main open problem.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

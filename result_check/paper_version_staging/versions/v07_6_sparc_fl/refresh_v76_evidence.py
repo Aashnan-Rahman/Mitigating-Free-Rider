@@ -509,24 +509,40 @@ write('lin_table.tex', Lt)
 N['lin'] = Lrows
 
 # ---------------------------------------------------------------- Table: heterogeneity (completed runs only)
-Ht = [r'\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{2.6pt}',
-      r'\caption{Stronger heterogeneity: MNIST non-IID with Dirichlet $\alpha=0.1$ against the $\alpha=0.5$ reference (challenge dispatch).}\label{tab:hetero}',
-      r'\begin{tabular}{llccccc}\toprule',
-      r'& & Free riders & \multicolumn{2}{c}{Honest clients} & Withheld & Acc. \\ \cmidrule(lr){4-5}', r'MNIST non-IID & $\alpha$ & removed & removed & quarantined & (\%) & (\%) \\ \midrule']
-ref_honest = honest_only.get(('mnist', 'noniid'))
-for o in sorted(hetero, key=lambda o: (o['dataset'], o['attack'], o['share'], o['alpha'])):
-    name = ('Honest only' if o['share'] == 0 else f"{o['attack']}, {o['share']}\\%")
-    if o['share'] == 0 and ref_honest:
-        Ht.append(f"{name} & 0.5 & -- & {ref_honest['honest_removed']} & {ref_honest['honest_quarantined']} & {ref_honest['withheld']:.1f} & {ref_honest['accuracy']:.2f}" + r' \\')
-    elif o['share']:
-        m = main[(o['dataset'], 'noniid', o['share'], o['attack'])]
-        Ht.append(f"{name} & 0.5 & {m['removed']}/{o['n_fr']} & {m['honest_removed']} & -- & {m['withheld']:.1f} & {m['accuracy']:.2f}" + r' \\')
-    rem = '--' if o['share'] == 0 else f"{o['removed']}/{o['n_fr']}"
-    Ht.append(f" & {o['alpha']:.1f} & {rem} & {o['honest_removed']} & {o['honest_quarantined']} & {o['withheld']:.1f} & {o['accuracy']:.2f}" + r' \\')
+ALPHAS = (0.1, 0.5, 1.0)
+het = {(o['dataset'], o['attack'] if o['share'] else 'honest', o['alpha']): o for o in hetero}
+def het_cell(d, pop, alpha):
+    """(removed text, honest removed, accuracy) at one alpha; alpha 0.5 comes from the matched reference runs."""
+    if alpha == 0.5:
+        if pop == 'honest':
+            o = honest_only.get((d, 'noniid')); return ('--', o['honest_removed'], o['accuracy']) if o else None
+        m = main[(d, 'noniid', 40, pop)]; return (f"{m['removed']}/40", m['honest_removed'], m['accuracy'])
+    o = het.get((d, pop, alpha))
+    if not o: return None
+    return ('--' if pop == 'honest' else f"{o['removed']}/{o['n_fr']}", o['honest_removed'], o['accuracy'])
+def bold_if_missed(txt): return txt if txt in ('--', '40/40') else r'\textbf{' + txt + '}'
+Ht = [r'\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{5pt}',
+      r'\caption{Heterogeneity: non-IID data with Dirichlet $\alpha=0.1$ (strong label skew), $0.5$ (main setting) and $1.0$, 40\% free riders, challenge dispatch.}\label{tab:hetero}',
+      r'\begin{tabular}{ll ccc ccc ccc}\toprule',
+      r'& & \multicolumn{3}{c}{Free riders removed} & \multicolumn{3}{c}{Honest clients removed} & \multicolumn{3}{c}{Final accuracy (\%)} \\',
+      r'\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}',
+      r'Dataset & Population & ' + ' & '.join([f'$\\alpha{{=}}{a}$' for a in ALPHAS] * 3) + r' \\ \midrule']
+pops = [('honest', 'Honest only'), ('FR3', 'FR3'), ('FR4', 'FR4')]
+het_rows = []
+for d in ['mnist', 'cifar10']:
+    for i, (pop, name) in enumerate(pops):
+        cells = [het_cell(d, pop, a) for a in ALPHAS]
+        if any(c is None for c in cells): continue
+        het_rows.append((d, pop, cells))
+        Ht.append(f"{DS[d] if i == 0 else ''} & {name} & " + ' & '.join(bold_if_missed(c[0]) for c in cells) + ' & '
+                  + ' & '.join(str(c[1]) for c in cells) + ' & ' + ' & '.join(f'{c[2]:.2f}' for c in cells) + r' \\')
+    if d == 'mnist': Ht.append(r'\midrule')
 Ht += [r'\bottomrule\end{tabular}',
-       r'\par\smallskip\parbox{\columnwidth}{\scriptsize The $\alpha=0.5$ rows are the matched honest-only and main-grid runs. '
-       r'Dashes: not applicable or not recorded in that study\textquotesingle s summary.}', r'\end{table}']
+       r'\par\smallskip\parbox{.97\textwidth}{\scriptsize The $\alpha=0.5$ columns are the matched honest-only and main-grid runs. '
+       r'Bold: incomplete removal. Honest-only federations have 100 honest clients, so their accuracy is not directly comparable with the 60 honest clients of the 40\% runs.}',
+       r'\end{table*}']
 write('hetero_table.tex', Ht)
+N['hetero_cells'] = {f'{d}_{p}': [list(c) for c in cells] for d, p, cells in het_rows}
 N['hetero'] = [{k: o[k] for k in ['id', 'alpha', 'share', 'attack', 'removed', 'n_fr', 'honest_removed', 'honest_quarantined', 'withheld', 'accuracy']} for o in hetero]
 
 # ---------------------------------------------------------------- Table: experiment inventory
@@ -542,7 +558,7 @@ inv = [('Main grid', '30, 40', '3', 96, 'Detection, utility'),
        ('Component arms', '40', '1', len(arms), 'Channels, memory'),
        ('NM-FR4 and mixed', '40', '1', len(attacks), 'Adaptive attacks'),
        ('Published attacks', '30, 40', '1', N['published_completed'], 'Fraboni, Zhu'),
-       ('Heterogeneity', '0, 40', '1', len(hetero), r'Dirichlet $\alpha=0.1$'),
+       ('Heterogeneity', '0, 40', '1', len(hetero), r'Dirichlet $\alpha=0.1, 1.0$'),
        ('STD-DAGMM (Lin)', '1', '1', len(Lrows), 'Baseline validity')]
 I = [r'\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}',
      r'\caption{Completed experiment sets (100 clients; 100 rounds except the 10-round Lin-setting check). Rep.: independent repetitions per setting. '
