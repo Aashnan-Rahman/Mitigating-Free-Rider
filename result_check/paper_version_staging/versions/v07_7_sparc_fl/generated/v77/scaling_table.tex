@@ -1,0 +1,11 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Scaling of one audit decision with the number of clients.}\label{tab:scaling}
+\begin{tabular}{rcccc}\toprule
+& \multicolumn{2}{c}{Leave-one-out features} & \multicolumn{2}{c}{Split and certificates} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$N$ & Mean (s) & Ratio to $N{=}100$ & Mean (s) & Ratio to $N{=}100$ \\ \midrule
+100 & 0.29 & 1.0 & 0.030 & 1.0 \\
+500 & 6.93 & 24.0 & 0.135 & 4.5 \\
+1,000 & 27.93 & 96.8 & 0.267 & 9.0 \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize Synthetic continuous profiles over 8 tensors without full models, one PyTorch thread, and three repeats of one paired decision. Quadratic growth would give ratios of 25 and 100.}
+\end{table}

@@ -1,0 +1,158 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,array,multirow,algorithm,algpseudocode,graphicx,pgfplots,cite,xurl,placeins}
+\usepackage[hidelinks]{hyperref}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{honestblue}{HTML}{2878A5}
+\definecolor{riderorange}{HTML}{D66B27}
+\definecolor{baitteal}{HTML}{187F8C}
+\definecolor{comparisongray}{HTML}{6C7078}
+% Float placement: pack tables and figures closely and start float-only pages at the top.
+\renewcommand{\topfraction}{0.95}\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{4}\setcounter{dbltopnumber}{4}\setcounter{totalnumber}{8}
+\makeatletter
+\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}
+\setlength{\@dblfptop}{0pt}\setlength{\@dblfpbot}{0pt plus 1fil}
+\makeatother
+\renewcommand{\thesection}{A\arabic{section}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thealgorithm}{A\arabic{algorithm}}
+\title{Appendix to ``SPARC-FL: Statistical Peer Auditing with Repeated Confirmation for Free-Rider Detection in Federated Learning''}
+\author{Aashnan~Rahman}
+\begin{document}\maketitle
+This appendix gives additional tables, figures and procedures for the
+main paper. SPARC-FL audits ordinary training rounds, and SPARC-FL-C is
+its earlier variant that audits with perturbed copies of the global model
+(main paper, Section~IV-E). The three-repetition grid contains 96
+SPARC-FL-C runs, three independent repetitions per setting. All other
+experiments run once per setting.
+
+\section{Requirements Comparison and Honest-Client Costs}
+Table~\ref{tab:method-comparison} compares the information and
+computation that published free-rider auditing approaches require. It is
+qualitative and not an empirical ranking. Table~\ref{tab:safety} gives
+attack-level honest-client summaries for the three-repetition grid. Fractional counts
+are means across completed runs and ranges describe individual runs. An
+unresolved label alone does not withhold an ordinary response or renew
+review.
+\input{generated/method_comparison.tex}
+\input{generated/safety.tex}
+
+\section{Operation-Level Complexity and Payloads}
+The main paper defines $N,P,L,B,K$. Table~\ref{tab:complexity} separates
+incremental detector work from ordinary training and aggregation. Its
+temporary-state bounds are implementation bounds rather than measured
+peaks. Table~\ref{tab:payload} counts packed numerical payloads, to which
+Python objects, clients, attack histories and logging add overhead.
+\input{generated/complexity_detail.tex}
+\input{generated/model_payload.tex}
+
+\section{Expanded Procedures}
+Algorithms~\ref{alg:warmup}--\ref{alg:sparse} expand the four phases of
+the detector as implemented for SPARC-FL-C in the three-repetition grid.
+For SPARC-FL they are unchanged, except that every slot sends the current
+global model and non-quarantined slot responses are aggregated.
+Algorithm~\ref{alg:sparse} retains the raw-finding clock rule of that
+grid, and Section~\ref{app:audit-clock} describes the corrected guard used by every other
+experiment.
+\input{generated/supp_algorithms.tex}
+
+\section{Audit-Clock Trace Check}\label{app:audit-clock}
+The engine of the three-repetition grid restarts the quiet clock when the raw finding set
+$\mathcal F$ is empty. Audit enrollment instead uses
+$\mathcal F_{\rm elig}=\mathcal F\setminus\mathcal D$, where $\mathcal D$
+is the pre-decrement cooldown set. If all findings were in cooldown, the
+raw guard could unset the clock without opening review and so prevent
+later audits. The corrected engine restarts the clock whenever no review
+or probation requires paired coverage.
+
+The two guards agree on all 622 recorded audits in the 96-run grid:
+609 audits have no findings, and in each of the other 13 the raw finding
+count exceeds the number of clients in cooldown, so at least one finding
+remains eligible. This is a trace agreement, not equivalence for
+unobserved states. The results of that grid were not recomputed. Every
+other experiment uses the corrected guard and an independent source
+manifest. When both engines take the same decisions, their trajectories
+coincide exactly: CIFAR-10 IID FR1 ends at 77.46\% accuracy in four
+ablation arms and in the matched run of the three-repetition grid.
+
+\section{Feature-Level Norm-Matching Replay}
+The replay takes the 72 initial round-20 FR2--FR4 decisions of the
+three-repetition grid. The unchanged decision backend first reproduces every stored
+statistical certificate. It then replaces only attacker norms by the
+same-slot median honest norm, preserving the normalized tensor profile,
+and recomputes the scores and certificates (Table~\ref{tab:norm-matching}).
+Evaluation labels construct the oracle input, and the detector receives none.
+This tests feature sensitivity at one cycle. The full-model NM-FR4 runs
+in the main paper test the complete attack over 100 rounds.
+\input{generated/revision/norm_matching_table.tex}
+\input{generated/completion_rounds_figure.tex}
+
+\section{Process Cost, Time to Accuracy and Completion Rounds}
+Table~\ref{tab:cost} reports process measurements of the three-repetition
+grid, averaged over the attacks, with minimum and maximum in brackets.
+Runs at 30\% free riders have more honest training jobs than those at
+40\%, which explains their longer rounds. Process RSS includes training
+tensors, simulated attacker histories and server state, so it is not
+detector-only memory.
+
+Figure~\ref{fig:time-target} compares logged time to 98\% accuracy on
+MNIST and 70\% on CIFAR-10 in matched SPARC-FL-C and no-defense runs. The
+comparison mixes the removal of fabricated responses with withheld
+challenge responses and differing execution load, so it is descriptive.
+Figure~\ref{fig:timing-phases} shows mean computation and elapsed time
+per round in the instrumented SPARC-FL-C and STD-DAGMM executions.
+Figure~\ref{fig:completion-rounds} shows the spread of completion rounds
+across the three repetitions of that grid. The wider ranges belong to the
+history-based FR3 and FR4.
+\input{generated/cost.tex}
+\input{generated/time_target_figure.tex}
+\input{generated/timing_phases_figure.tex}
+
+\section{Ablations in Every Setting}\label{app:ablation-matrix}
+Table~\ref{tab:ablation-matrix} expands the ablation summary of the main
+paper to every dataset, partition and attack. All arms run once per
+setting with 40\% free riders. The single-channel arms change nomination as well as
+confirmation and disable exact sendback, so each column is a complete
+detector variant rather than one decision step removed in isolation.
+\input{generated/v77/ablation_matrix_table.tex}
+
+\section{Challenge Strength of SPARC-FL-C}\label{app:gamma}
+Table~\ref{tab:gamma-sweep} varies the perturbation scale $\gamma$ of
+SPARC-FL-C over $\{0,0.005,0.01,0.02\}$ for FR3 and FR4 at 40\% free
+riders. Each run stops at round 30, the first removal opportunity, so the
+table compares how quickly each strength allows removal, not final
+recall. Strengths of 0.005, 0.01 and 0.02 removed the same number of free riders in
+seven of the eight settings, and 0.01 and 0.02 agreed in all eight. The
+unperturbed frozen copy ($\gamma=0$) removed fewer free riders in five
+settings. CIFAR-10 non-IID FR3 is not completed by round 30 at any
+strength, consistent with its later completion in the 100-round runs.
+SPARC-FL does not use challenges, so this sweep concerns only the
+variant.
+\input{generated/v77/gamma_sweep_table.tex}
+
+\section{Representative Score Geometry}\label{app:geometry}
+Figures~\ref{fig:geometry-mnist} and~\ref{fig:geometry-cifar10} show the
+round-20 score geometry of the first repetition of the SPARC-FL-C grid. Each panel contains
+100 clients, including coincident points. Blue circles are honest clients
+and orange triangles free riders. Coordinates average the two selected
+slots, so the plots illustrate observed geometry rather than the per-slot
+certificate tests, and they do not demonstrate robustness to norm
+matching.
+\input{generated/geometry_mnist.tex}
+\input{generated/geometry_cifar10.tex}
+\input{generated/revision/honest_error_figure.tex}
+
+\section{Recorded Honest-Client Error}\label{app:honest-error}
+Figure~\ref{fig:honest-error} shows the honest-client error case
+discussed in Section~V-E of the main paper. Two honest clients at the
+high-profile edge of the honest population received profile certificates
+in successive cycles and were removed at round 30.
+\FloatBarrier
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,28 @@
+\begin{figure}[!t]\centering\begin{tikzpicture}
+\begin{axis}[ybar stacked,width=\columnwidth,height=4.5cm,bar width=13pt,ymin=0,ymax=720,enlarge x limits=0.08,
+ ylabel={Free riders removed (of 640)},ylabel style={font=\footnotesize},ytick={0,160,320,480,640},
+ symbolic x coords={ordinary,full,frozen,no_memory,norm_only,profile_only,sendback_only},xtick=data,
+ xticklabels={{SPARC-\\FL},{SPARC-\\FL-C},{Frozen},{Adjacent\\cycles},{Norm\\only},{Profile\\only},{Send-\\back}},
+ xticklabel style={align=center,font=\scriptsize},yticklabel style={font=\footnotesize},
+ ymajorgrids,grid style={black!8},axis line style={black!40},tick style={black!40},
+ legend style={at={(0.5,1.02)},anchor=south,font=\scriptsize,draw=none,/tikz/every even column/.append style={column sep=6pt}},
+ legend columns=4,legend cell align=left,clip=false]
+\addplot[draw=white,line width=.3pt,fill=fr1col] coordinates {(ordinary,160) (full,160) (frozen,160) (no_memory,160) (norm_only,160) (profile_only,160) (sendback_only,160)};
+\addlegendentry{FR1}
+\addplot[draw=white,line width=.3pt,fill=fr2col] coordinates {(ordinary,160) (full,160) (frozen,160) (no_memory,160) (norm_only,160) (profile_only,160) (sendback_only,0)};
+\addlegendentry{FR2}
+\addplot[draw=white,line width=.3pt,fill=fr3col] coordinates {(ordinary,160) (full,160) (frozen,112) (no_memory,120) (norm_only,160) (profile_only,120) (sendback_only,0)};
+\addlegendentry{FR3}
+\addplot[draw=white,line width=.3pt,fill=fr4col] coordinates {(ordinary,160) (full,160) (frozen,56) (no_memory,160) (norm_only,160) (profile_only,40) (sendback_only,0)};
+\addlegendentry{FR4}
+\node[font=\scriptsize,anchor=south,text=black!60] at (axis cs:ordinary,640){0 hon.};
+\node[font=\scriptsize,anchor=south,text=black!60] at (axis cs:full,640){0 hon.};
+\node[font=\scriptsize,anchor=south,text=black!60] at (axis cs:frozen,488){0 hon.};
+\node[font=\scriptsize,anchor=south,text=black!60] at (axis cs:no_memory,600){0 hon.};
+\node[font=\scriptsize,anchor=south,text=removal] at (axis cs:norm_only,640){24 hon.};
+\node[font=\scriptsize,anchor=south,text=black!60] at (axis cs:profile_only,480){0 hon.};
+\node[font=\scriptsize,anchor=south,text=black!60] at (axis cs:sendback_only,160){0 hon.};
+\end{axis}\end{tikzpicture}
+\caption{Free riders removed by each configuration and ablation (40\% free riders, four dataset--partition settings and 160 free riders per attack). Labels above the bars give honest clients removed. Arms are defined in Table~\ref{tab:ablation}.}
+\label{fig:ablation}
+\end{figure}

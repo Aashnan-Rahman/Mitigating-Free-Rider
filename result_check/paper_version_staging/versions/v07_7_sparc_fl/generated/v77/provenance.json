@@ -1,0 +1,3012 @@
+{
+ "cutoff_utc": "2026-12-01T12:00:00+00:00",
+ "generated_utc": "2026-12-02T10:21:24.185868+00:00",
+ "experiment_root": "E:\\New Projects\\Mitigating-Free-Rider",
+ "completed_runs_used": 134,
+ "queue": {
+  "review2_01_honest_seed42": {
+   "completed": 4,
+   "total": 4,
+   "state": "completed"
+  },
+  "review2_02_low_share_seed42": {
+   "completed": 48,
+   "total": 48,
+   "state": "completed"
+  },
+  "review2_03_passive_seed42": {
+   "completed": 16,
+   "total": 16,
+   "state": "completed"
+  },
+  "review2_07_passive_fr30_seed42": {
+   "completed": 16,
+   "total": 16,
+   "state": "completed"
+  },
+  "review3_00_analysis_seed42": {
+   "completed": 1,
+   "total": 1,
+   "state": "completed"
+  },
+  "review3_00b_lin_validation_seed42": {
+   "completed": 2,
+   "total": 2,
+   "state": "completed"
+  },
+  "review3_01_perturbation_control_seed42": {
+   "completed": 16,
+   "total": 16,
+   "state": "completed"
+  },
+  "review3_02_components_seed42": {
+   "completed": 64,
+   "total": 64,
+   "state": "completed"
+  },
+  "review2_05_published_attacks_seed42": {
+   "completed": 3,
+   "total": 16,
+   "state": "recovering"
+  },
+  "review3_03_attacks_seed42": {
+   "completed": 8,
+   "total": 8,
+   "state": "completed"
+  },
+  "review3_04_heterogeneity_seed42": {
+   "completed": 12,
+   "total": 12,
+   "state": "completed"
+  },
+  "review3_05_gamma_sweep_seed42": {
+   "completed": 32,
+   "total": 32,
+   "state": "completed"
+  },
+  "review2_04_oracle_seed42": {
+   "completed": 12,
+   "total": 12,
+   "state": "completed"
+  },
+  "review2_06_heldout_multiseed_last": {
+   "completed": 25,
+   "total": 70,
+   "state": "running"
+  }
+ },
+ "inputs": [
+  {
+   "path": "E:\\New Projects\\MFR-paper\\result_check\\paper_version_staging\\versions\\v07_7_sparc_fl\\generated\\multiseed\\per_run.csv",
+   "sha256": "91275622a950884bcad284b71975711e5417ef797a4daf575b6d77acee3ec4f8"
+  },
+  {
+   "path": "generated/revision/honest_cost.tex (v7.4 main-study table)",
+   "sha256": "204bd74bbab2962c84bcff92d86213c13d73b5f53621b297f08da18b138a2696"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_iid_FR1_fr30_seed42\\summary.json",
+   "sha256": "a9a62f3b7c721596220a1806d1c94b4c9d8d323a454d5dd34db0192e24262bc5"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_iid_FR1_fr40_seed42\\summary.json",
+   "sha256": "c32bc14ae2e8da5813fffe423c8f9086d20a7c385f3ca806ad8a03a5b8f803f1"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_iid_FR2_fr30_seed42\\summary.json",
+   "sha256": "e11cc7b650d210e929a7b50e10f57deda9da0c930b08947db4a6365997c59e9f"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_iid_FR2_fr40_seed42\\summary.json",
+   "sha256": "aaf49938c19c0de09e9bea238cc90b681d66c1a7744be060429cdff485a32bd7"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_iid_FR3_fr30_seed42\\summary.json",
+   "sha256": "7f0c2abb4eb02293fd86fbb35cce5f10ab83c34f93a1be7434a99e7cc5a0062d"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_iid_FR3_fr40_seed42\\summary.json",
+   "sha256": "a0b0527b7bd665a67f16dd5cd046f54fdb6d3b23890ee63cbce981e3078cf7d2"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_iid_FR4_fr30_seed42\\summary.json",
+   "sha256": "f16220dbf4a98ac3c7774eb22b0f5b3af0040197efe4c583935dec4b4435e998"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_iid_FR4_fr40_seed42\\summary.json",
+   "sha256": "e4d678c69d6f87a683ea95ae675e237084f187c538f03ce200a8d4c76e4b98b4"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_noniid_FR1_fr30_seed42\\summary.json",
+   "sha256": "5b20d6a99f9f5e5c7d6855dca8d2bb07700c3dbfbe4669e960cecb664dde5378"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_noniid_FR1_fr40_seed42\\summary.json",
+   "sha256": "edbb44a0da2b7a663fc909fbe0f6a69d4a8d76f02466784406e1499f8103a845"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_noniid_FR2_fr30_seed42\\summary.json",
+   "sha256": "8373f4ccae7bc1e6fc686da808aa0609adc09e0d79a8395559d761e7034b11c8"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_noniid_FR2_fr40_seed42\\summary.json",
+   "sha256": "0b75928cc6169a71ad1d2c0aa0a9fb84753f954bc78d458749d628e6c55829d2"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_noniid_FR3_fr30_seed42\\summary.json",
+   "sha256": "4b3887b772f0b77d88df6e096f5c915ec4996e34520f8bf01682a015d90c351b"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_noniid_FR3_fr40_seed42\\summary.json",
+   "sha256": "559385715dbe9fa694d62a628f0b88f60bb232ea080f20be371be4982af39bc5"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_noniid_FR4_fr30_seed42\\summary.json",
+   "sha256": "6564a1e8c2a59925ef12c4bafaf274506807b09a4b0728682e23544c1d2d8507"
+  },
+  {
+   "path": "results\\fedavg_cifar10_baseline_seed42_fr30_fr40\\fedavg_cifar10_noniid_FR4_fr40_seed42\\summary.json",
+   "sha256": "0217e05a981ae1412ef019e0e9651726e183867c58a5f92eda15b94b4d3f1f68"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_iid_FR1_fr30_seed42\\summary.json",
+   "sha256": "1d7a3076ee2d683582537cc53437d72b4532244df33f0eb6569a8a67895d3a1e"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_iid_FR1_fr40_seed42\\summary.json",
+   "sha256": "26494d11b6a644723e83663fae7220e603e53e44e083fb9662354dc890bee7cf"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_iid_FR2_fr30_seed42\\summary.json",
+   "sha256": "47d3b38905eda1d83b859b45857f8cd249a4004a5486e3e830a166f37781a20c"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_iid_FR2_fr40_seed42\\summary.json",
+   "sha256": "bd94bd02f92219e1e8eb1d525133ecc8201a62dea896107a1dffa46e95a96a19"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_iid_FR3_fr30_seed42\\summary.json",
+   "sha256": "e97503ed93502cdad4d2425b4f451fe1fa55282e80daee4cc138e7bc8ff6a2b2"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_iid_FR3_fr40_seed42\\summary.json",
+   "sha256": "4f4e7c58b8c8d1eadd04cb19aff5c0df71a68133a76a2563bd6f49c5391c9d9e"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_iid_FR4_fr30_seed42\\summary.json",
+   "sha256": "89bb4659bf4ca4ad819899bafe1ca31a76d5588860ac35767caa8ac4f422506f"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_iid_FR4_fr40_seed42\\summary.json",
+   "sha256": "68197826f26d538b28710168da3b95bc7c017e2594729c2a650e006931dad242"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_noniid_FR1_fr30_seed42\\summary.json",
+   "sha256": "2834906bd46a209f4a8d9bdb26cb3d94b8097f380116d8903f64dbd0e041a50d"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_noniid_FR1_fr40_seed42\\summary.json",
+   "sha256": "191355803704c182a342dffad0690dc4e809d8ad77eaad6e56526e8eb446e2c2"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_noniid_FR2_fr30_seed42\\summary.json",
+   "sha256": "78f61b6788e696170f4061b715cce08323d1692146c7649a50b3958870c463db"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_noniid_FR2_fr40_seed42\\summary.json",
+   "sha256": "d497be8a6e527824d5ea1a9856c3c3a97ecad0efe3b2f29ee4d11c436093a988"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_noniid_FR3_fr30_seed42\\summary.json",
+   "sha256": "dfe65d11f842b2e565f95ab50e74548ee15c6e1fb73ed4e877d73a8ecd9a6f06"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_noniid_FR3_fr40_seed42\\summary.json",
+   "sha256": "18d0cab288eadc54eccb21bb2090f3abdc4f741efd20835a1b087ea04785d739"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_noniid_FR4_fr30_seed42\\summary.json",
+   "sha256": "23a5235245988f8bc64181089cb1a27982e0167c591d35dcde81cca9654746f8"
+  },
+  {
+   "path": "results\\fedavg_mnist_baseline_seed42_fr30_fr40\\fedavg_mnist_noniid_FR4_fr40_seed42\\summary.json",
+   "sha256": "f12ff9e374d515156a1a74f9b99f44479c7e80f67f82f10956e50dbbe5be7437"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_cifar10_iid_FR3_fr0_seed42\\client_metrics.csv",
+   "sha256": "e32580188728068dd4f8b7c7e8bfeb7646bb3345d2d8b291f1d3f02ad11fdc40"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_cifar10_iid_FR3_fr0_seed42\\global_metrics.csv",
+   "sha256": "9cddf8fde6d295bb27ff42b9ecf520933e587420a1cf761ce387d445f733c67c"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_cifar10_iid_FR3_fr0_seed42\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_cifar10_iid_FR3_fr0_seed42\\run_config.json",
+   "sha256": "3df7cc3e6146b01746eb43ac8e148a03a76170277f40ac1d5cd7530d60f9b71e"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_cifar10_noniid_FR3_fr0_seed42\\client_metrics.csv",
+   "sha256": "9869ed6404e38e6f4c4a6492d230af63116d1dc3ffb737b6e0f5f211a4e7155b"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_cifar10_noniid_FR3_fr0_seed42\\global_metrics.csv",
+   "sha256": "bbb15e0d819e6f4e4df2254ec7ecf3a700b756a01f96e33ed94c099dacd1d547"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_cifar10_noniid_FR3_fr0_seed42\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_cifar10_noniid_FR3_fr0_seed42\\run_config.json",
+   "sha256": "28f4e7145df841f0be6cb6541bb61c9b14fa6e7962c2e7d81db38a2c4677a9ee"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_mnist_iid_FR3_fr0_seed42\\client_metrics.csv",
+   "sha256": "910280bd8405a4e121fbd8bad79ed2c198a7284f34700cf1321c0dcad72802f2"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_mnist_iid_FR3_fr0_seed42\\global_metrics.csv",
+   "sha256": "78636227b3bb43089484870ca3e2582be4d01c694d79398b024fd3c0d988c2d3"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_mnist_iid_FR3_fr0_seed42\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_mnist_iid_FR3_fr0_seed42\\run_config.json",
+   "sha256": "fe8ae934f81480b23f364cd6f04bf6c178a37bdbef31f48181acbf110d824642"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_mnist_noniid_FR3_fr0_seed42\\client_metrics.csv",
+   "sha256": "80af2bd71cee3b3301f250ae1fdee26e1a825413e7cf0147d044dc18bd631435"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_mnist_noniid_FR3_fr0_seed42\\global_metrics.csv",
+   "sha256": "8ebed568836466f7f0a21d932e4437f28ca8741564d6e9af2047b456026634ac"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_mnist_noniid_FR3_fr0_seed42\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review2_01_honest_seed42\\paired_mnist_noniid_FR3_fr0_seed42\\run_config.json",
+   "sha256": "67ac398a061f498dab975b2dde637091a783675f3ebbea6fce78c7b5ec321be2"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR1_fr40_seed42\\client_metrics.csv",
+   "sha256": "c9f80942b129bdc5f6f7b72641c370c43e840c1033cf986b6de97a0c93a19d94"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR1_fr40_seed42\\global_metrics.csv",
+   "sha256": "77b8379a13243c5129fc668388ef08dfa09c71193a731119618ea656e2ddc9d0"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR1_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR1_fr40_seed42\\run_config.json",
+   "sha256": "e800bc659e327e92c98a6e8ae140cb12dcb8b7a1906e6d8d754fedbbb6f355b8"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR2_fr40_seed42\\client_metrics.csv",
+   "sha256": "64b9ac9acc03017fb6809ba22532993b7a50dc25722e15e9e9133ab12fc18c45"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR2_fr40_seed42\\global_metrics.csv",
+   "sha256": "308d7fdf8d1c0a79ef55c7b38dbdc8f3e719a68a73f803d18a88588abc032139"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR2_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR2_fr40_seed42\\run_config.json",
+   "sha256": "7abcfa423bdf2bf899844112fa6d846abcc60284150addac25ca2f812197e00a"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR3_fr40_seed42\\client_metrics.csv",
+   "sha256": "eb748d79223381181d25f2cb45faa50faccd0e175193fcbf32ab33ec129b4346"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR3_fr40_seed42\\global_metrics.csv",
+   "sha256": "67eccbece4a85357321620383a6f13fe0a9687365c7b10e0a75d958650d59269"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR3_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR3_fr40_seed42\\run_config.json",
+   "sha256": "b11fda6456a3b1f9141e681d895d3191ab383b1222fce4d40b6e6e709181aff2"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR4_fr40_seed42\\client_metrics.csv",
+   "sha256": "854b9f09c5e2396e61d1e2a1b2d20f260db1b72e0d3117dc391ab3c3c4efca61"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR4_fr40_seed42\\global_metrics.csv",
+   "sha256": "cbe491cedfba56974fe1a4e00cf1c106b9723dd7a1f3d7fb2de0e5d60ea264db"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR4_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_iid_FR4_fr40_seed42\\run_config.json",
+   "sha256": "14d6a7ae68b3efab2422a0455675cabe86a862163e4b3784b1a3dc2a5a1cf00e"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR1_fr40_seed42\\client_metrics.csv",
+   "sha256": "320ad7288ca4d5ab10b9ff7e1a42a87055755890d8da50c871a7ca0ec5d64914"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR1_fr40_seed42\\global_metrics.csv",
+   "sha256": "5735202f3db2bca4aaf8012d719ca3304d92722b2ff52c9bc827ca98282c12c2"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR1_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR1_fr40_seed42\\run_config.json",
+   "sha256": "d7ba9e1a7abc986c965358c11a59ddf47a23f908d727a50876be58a840957ea0"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR2_fr40_seed42\\client_metrics.csv",
+   "sha256": "1057e31d8214004729820c70badb9c17b54bf86bc4e0721bc98e9a483556e30e"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR2_fr40_seed42\\global_metrics.csv",
+   "sha256": "268b679843fe22da66da799e5cd4b056107dbacb5e5ca66fd5ec6ba8874a4434"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR2_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR2_fr40_seed42\\run_config.json",
+   "sha256": "2d0318105138de196b9635a70ede0a2d6278c106a762f9a264b31b25119bf36c"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR3_fr40_seed42\\client_metrics.csv",
+   "sha256": "d89657b94b55e89a5cc1e31025e82b79f8c431dfe8ba48586c267d45af588156"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR3_fr40_seed42\\global_metrics.csv",
+   "sha256": "fdddd1681840357f2cea5a2e3c5e23d4fd52bcf35e26e4a06552b7609a27ba9f"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR3_fr40_seed42\\removals.csv",
+   "sha256": "28f829c79318e7dad4194c76eed38d1f73b3a5d6217b3deaf9ac0e266284bc22"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR3_fr40_seed42\\run_config.json",
+   "sha256": "8fcf81d0937621eeb6e9dbbadbd84aef1389d1b1fbcfb90a22910714c658a56c"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR4_fr40_seed42\\client_metrics.csv",
+   "sha256": "e147effdbac638d1261559713f3f398e8a439da14e5d68657d4afede460cc7ab"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR4_fr40_seed42\\global_metrics.csv",
+   "sha256": "6d904bce89f471f15f79be40bff34bce83618fb697ca43c4a6339d6344fc75fa"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR4_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_cifar10_noniid_FR4_fr40_seed42\\run_config.json",
+   "sha256": "094b5bf52ae4a8436c1f9c822f837112c96dafcd57800786cf855d72c96fdc3e"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR1_fr40_seed42\\client_metrics.csv",
+   "sha256": "5836220213f57cb42102b82326285a09beb16ae74d7cf91bba5277560a6ba202"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR1_fr40_seed42\\global_metrics.csv",
+   "sha256": "e55abf31412b08480683b9392b531862c53e9b7f3680b5fee2c3b4de8a17cde6"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR1_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR1_fr40_seed42\\run_config.json",
+   "sha256": "8c7df6e28aa84392110c0f57f94a409860ce78696671c98b6fd06d0f927dc59c"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR2_fr40_seed42\\client_metrics.csv",
+   "sha256": "5877217bba7f183a0ed1f74af07e9e7cbcedcbe5254792d43b9cfd68ee593439"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR2_fr40_seed42\\global_metrics.csv",
+   "sha256": "4e18e715a3dfbe8949bc6e0fbd6bd859c130d1e5f3512043c71467e9030269ab"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR2_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR2_fr40_seed42\\run_config.json",
+   "sha256": "2e53db44beb682c8d1807cd9f1ebcfd7c40ccf3c6ba3e3c09d88e47bf9c0a86a"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR3_fr40_seed42\\client_metrics.csv",
+   "sha256": "7eb5560c78f1817cc616408bd0fb07cf2087a5fd9221e82de4e2b1a865ded9f9"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR3_fr40_seed42\\global_metrics.csv",
+   "sha256": "251e5ae1fa351c74079275a95ec2a2db8261846d72226dc781d73e5fc1adb53a"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR3_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR3_fr40_seed42\\run_config.json",
+   "sha256": "45276de3cc0f72607823e2c18044ee496dca22fe7d366ca5ba677d137a8f4792"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR4_fr40_seed42\\client_metrics.csv",
+   "sha256": "04760f6c8da9c72fa8813d97b3e960c6afc8d9431c35fa3117f40b63f306a049"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR4_fr40_seed42\\global_metrics.csv",
+   "sha256": "499f9f66b545a9ab63f88ab5e6466355eb76b8fa07bf82f0c497b60fc6ac1649"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR4_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_iid_FR4_fr40_seed42\\run_config.json",
+   "sha256": "81586b7b3377ef965b7db6b63c2e0cf835b4a523f7aece62046da9c85714a3ac"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR1_fr40_seed42\\client_metrics.csv",
+   "sha256": "93536ee0399f0270ad72f91c37405db446c61acc19be6b847898c6b7d4712078"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR1_fr40_seed42\\global_metrics.csv",
+   "sha256": "ebb510c92f9814b9077386bfc3f3508a2bab12f771b9c49c78553cd658e022dc"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR1_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR1_fr40_seed42\\run_config.json",
+   "sha256": "fc62994f54a0d525ecc3ce1d57062c81adb8ded0c90cfd0ff5b315cb7b6222f6"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR2_fr40_seed42\\client_metrics.csv",
+   "sha256": "d5ac7cd73b7d5cad80b94df884409942325c237fe8de9184d21706b143f1d18b"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR2_fr40_seed42\\global_metrics.csv",
+   "sha256": "edbbab9caaa6b37d4b43255058268b49a5ba8b4af04b65f29839ad3a079959cf"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR2_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR2_fr40_seed42\\run_config.json",
+   "sha256": "dfeb1698987513827b6e963125db2bfcf43b34b988da4b9cb91a230de5826b8b"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR3_fr40_seed42\\client_metrics.csv",
+   "sha256": "be3fd747d7983a6aea9d72258693c5a558e0a1c18df1961755712537272bc8a2"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR3_fr40_seed42\\global_metrics.csv",
+   "sha256": "c3c435d73c9dda58b2e8d385c834789e556cb8593138cb7d13b595117cadbdc1"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR3_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR3_fr40_seed42\\run_config.json",
+   "sha256": "ba2f7cb581f32f19194fb7f8e5223c2dd848c1b177d1ca6a50a231dfc7ecb674"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR4_fr40_seed42\\client_metrics.csv",
+   "sha256": "09b5e268adefd32c15ce7be67c50d2694cb200c7459df34ed239c1f2f71d77f1"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR4_fr40_seed42\\global_metrics.csv",
+   "sha256": "938be849c51a921041570e8ecf7744e638c67a4a4d27d6a4c756398fa93e37b6"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR4_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_03_passive_seed42\\passive_mnist_noniid_FR4_fr40_seed42\\run_config.json",
+   "sha256": "fe4cedc6854800b85cd002294a2779b0085a320414056b40c105dc0ef89fca87"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_cifar10_iid_FR3_fr30_seed42\\global_metrics.csv",
+   "sha256": "8b50a2d114c2c30844b5f6b2cd4cbe6233c3163c4542606fe66f30e57bbfbf0c"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_cifar10_iid_FR3_fr30_seed42\\run_config.json",
+   "sha256": "1d75abc7938c9e0479d93174d738a4a36c7500f7471df65e1a96299e8650c140"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_cifar10_iid_FR3_fr40_seed42\\global_metrics.csv",
+   "sha256": "8b34a4e06f55dd629df6f648a16bfb05ce10afd867ae3f8d2117fca4244c0958"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_cifar10_iid_FR3_fr40_seed42\\run_config.json",
+   "sha256": "a3b8547c640a97d72e407416c1b7113e5f42907dde294b303b2b42a83d0cbe31"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_cifar10_noniid_FR3_fr30_seed42\\global_metrics.csv",
+   "sha256": "e1a39e11ffbaa1831c14c1b93cbc8a7ea747e504672138a43ad8e56bbf84f01a"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_cifar10_noniid_FR3_fr30_seed42\\run_config.json",
+   "sha256": "2696718aad9d50870a47cda4efc5e749c9a877a8d06dd53f70d2a1cb233cb6b2"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_cifar10_noniid_FR3_fr40_seed42\\global_metrics.csv",
+   "sha256": "6053dadfc2d71a8a2c7322a415af099e8b8652929755fe439314854ca93226bf"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_cifar10_noniid_FR3_fr40_seed42\\run_config.json",
+   "sha256": "00a650e455277d67772b75db123a2647135495bc322547a381a0c06bed285c35"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_mnist_iid_FR3_fr30_seed42\\global_metrics.csv",
+   "sha256": "752b25a03ec540bbd5c446154324f86fe7883bc5360561b09eea446d2566f22f"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_mnist_iid_FR3_fr30_seed42\\run_config.json",
+   "sha256": "10fb72d72dfe87fe5a3c3573254a1411f87393522e518cac0822bf39b1607de6"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_mnist_iid_FR3_fr40_seed42\\global_metrics.csv",
+   "sha256": "bafac96952271f60b73b9db94c9cf9e2780f05d5fedba1908f7c0391e4a67912"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_mnist_iid_FR3_fr40_seed42\\run_config.json",
+   "sha256": "e2c0a675d365a3dde621993c914bcec79bbecac1871d22c740294969e44e56ed"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_mnist_noniid_FR3_fr30_seed42\\global_metrics.csv",
+   "sha256": "919144ce2bafc43f147b7a915c3a59018efabb5c0a43910b59ff25ae6d2c9118"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_mnist_noniid_FR3_fr30_seed42\\run_config.json",
+   "sha256": "e12733515da296fcfafbe80ee7894cab056cb64812889c10e3af0afd692e30f0"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_mnist_noniid_FR3_fr40_seed42\\global_metrics.csv",
+   "sha256": "cdcc3074cbe1eefbb15210c05bfbdcff2366563440a466066047783d54eaf7a5"
+  },
+  {
+   "path": "results\\review2_04_oracle_seed42\\oracle_mnist_noniid_FR3_fr40_seed42\\run_config.json",
+   "sha256": "ca555f9a7e172c89c681e0d72e2bf6e897e06746aab23672334c47ed3846ae37"
+  },
+  {
+   "path": "results\\review2_05_published_attacks_seed42\\paired_mnist_noniid_FraboniDecay_fr30_seed42\\client_metrics.csv",
+   "sha256": "57a4f6ca87ef304e9fa473548dd84988870612a5d016be513c592ca643a19c15"
+  },
+  {
+   "path": "results\\review2_05_published_attacks_seed42\\paired_mnist_noniid_FraboniDecay_fr30_seed42\\global_metrics.csv",
+   "sha256": "981bb66dafca5bc69ce6f3e6ba6dfad6bc7ebfc02c3fba366766d48e66d8a705"
+  },
+  {
+   "path": "results\\review2_05_published_attacks_seed42\\paired_mnist_noniid_FraboniDecay_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_05_published_attacks_seed42\\paired_mnist_noniid_FraboniDecay_fr30_seed42\\run_config.json",
+   "sha256": "f3b3b6a8043557a6cacaa6df67d868544580e6d96c85c2c0c28029450983b52f"
+  },
+  {
+   "path": "results\\review2_05_published_attacks_seed42\\paired_mnist_noniid_FraboniDecay_fr40_seed42\\client_metrics.csv",
+   "sha256": "346505852dfc834bbc9a07472199f647332bd0b399cd9c9c34ede9d85b19aeb4"
+  },
+  {
+   "path": "results\\review2_05_published_attacks_seed42\\paired_mnist_noniid_FraboniDecay_fr40_seed42\\global_metrics.csv",
+   "sha256": "388b6664e9791c11580822fe1d519307ddcd5d577093a9b2c3c69e893c4130d0"
+  },
+  {
+   "path": "results\\review2_05_published_attacks_seed42\\paired_mnist_noniid_FraboniDecay_fr40_seed42\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review2_05_published_attacks_seed42\\paired_mnist_noniid_FraboniDecay_fr40_seed42\\run_config.json",
+   "sha256": "345066a8312806853d3928219ac08e5f98a6a4b6523c92d6ec033518e39fbd9b"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR1_fr30_seed42\\client_metrics.csv",
+   "sha256": "83ec350ba30b1363b1f7b28b231ca67dfbd570937ef4998855aaf579fd699a4f"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR1_fr30_seed42\\global_metrics.csv",
+   "sha256": "571a5565440c99b42f6c08c04e448edc5725760ef554be81fde75e321ef76480"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR1_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR1_fr30_seed42\\run_config.json",
+   "sha256": "e3c6b42dfd3ce7f288a42d14078430cfc895883f34423d6738670a354cc03a05"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR2_fr30_seed42\\client_metrics.csv",
+   "sha256": "93ce428e7522f7aaba0567a3fdc0d318ee90744bb009a9f62c1ea6ca4b06b4fe"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR2_fr30_seed42\\global_metrics.csv",
+   "sha256": "75d954f69cda115b41f447d846e4366d51c39a1acc73392969ede1f3cc682e00"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR2_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR2_fr30_seed42\\run_config.json",
+   "sha256": "a97c6009364bc7648191d857cc1f94c5e5aaefddf5f9a295872444eb6e37a0fa"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR3_fr30_seed42\\client_metrics.csv",
+   "sha256": "5ea4e01a749006bd0cdeed0bad970f4e5f49d18149fc7b80a1232387344dc97c"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR3_fr30_seed42\\global_metrics.csv",
+   "sha256": "9a33f92047cbd86c4c3c32e7d5ab1e31ad51faf456ff1106c34044f77ac08e76"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR3_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR3_fr30_seed42\\run_config.json",
+   "sha256": "2893c99679e86fea505028ef8adc7aaf82a0df9f6d424cd6b7e414bf34d47c20"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR4_fr30_seed42\\client_metrics.csv",
+   "sha256": "0d3dbd86a50dd11ddd85b8833750e34d2b983b9c71c89de9e3d114ac1d815df8"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR4_fr30_seed42\\global_metrics.csv",
+   "sha256": "e825286ae36bb4c72566ff3802e2c2cc6a9a059f11fca607aa55ad3dafd179f2"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR4_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_iid_FR4_fr30_seed42\\run_config.json",
+   "sha256": "3a0782939713b7145283a81028bcd85d1b6db8d13cf1f1f386660bca4cf58b48"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR1_fr30_seed42\\client_metrics.csv",
+   "sha256": "abe327cb3a4ef94cb4100271c502f14a68e5fd54ec01dea75313640138d36a5a"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR1_fr30_seed42\\global_metrics.csv",
+   "sha256": "4694f7db9141270ba8ba15900bdeb19d56b420225005949bc061c205654f75a1"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR1_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR1_fr30_seed42\\run_config.json",
+   "sha256": "a71a28f2a107fca94ee0f4c2198267c0963bce8c8b5fbb4d2e60ecc3170a9423"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR2_fr30_seed42\\client_metrics.csv",
+   "sha256": "5f632b864286599a97058f28284c8c6b123feaf8ba9c55dc742314b96680da3f"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR2_fr30_seed42\\global_metrics.csv",
+   "sha256": "5cd872b8e414882089deb49a1725b23445bf284e75e59290a7bc936e4e02c0b5"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR2_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR2_fr30_seed42\\run_config.json",
+   "sha256": "6616b33859d6561868e77e68be66e6cf3abc627292ab59ebe65a2e25d5991468"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR3_fr30_seed42\\client_metrics.csv",
+   "sha256": "f2590b2efa1bd3969d2bf351b77991df315dad66206f039af401be298d2024d3"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR3_fr30_seed42\\global_metrics.csv",
+   "sha256": "2f2a7fc0855ee0313336cd41c8f1e63802e3a7770e647c27650ca621c143d281"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR3_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR3_fr30_seed42\\run_config.json",
+   "sha256": "5d5395e1a1bb1caf46204b49ca47a2bb00f4856222024802497823cd0eca8152"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR4_fr30_seed42\\client_metrics.csv",
+   "sha256": "faaa4f19f9318b9c04c86de96389225ef6541d95218997460cbe2e21422b32dc"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR4_fr30_seed42\\global_metrics.csv",
+   "sha256": "3de26508407c6c35ea4247a989dfbf52f25938fb5be611ca26d195025d61f132"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR4_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_cifar10_noniid_FR4_fr30_seed42\\run_config.json",
+   "sha256": "492037691571c053a91def585fa3deb0d63d7e708d9fb119901c9efba0a00465"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR1_fr30_seed42\\client_metrics.csv",
+   "sha256": "8408cc7cab36aa7337401e496d91cf6e8a92512022da13ad9190c2d935c99c29"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR1_fr30_seed42\\global_metrics.csv",
+   "sha256": "70c2a64f2a32c550515d8f3b47b5325e0fa0b9813bc39ff77cb275d6a83c74e4"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR1_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR1_fr30_seed42\\run_config.json",
+   "sha256": "f952679283fdc1d3893bfcc622277f4b5db6e77daa2798f57a882b3fb7f859a5"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR2_fr30_seed42\\client_metrics.csv",
+   "sha256": "0569533adf1e4957b4436177017a14972525f8a7129a97fa5b8df54dce53e903"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR2_fr30_seed42\\global_metrics.csv",
+   "sha256": "05be399025f794642068b3d2b1f5808336e897b01a7d9ea7aa5f058cbd580990"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR2_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR2_fr30_seed42\\run_config.json",
+   "sha256": "f58f31f944417f0bcfba6e8dff53906756a97c93422451bb2ec3cc8bf6616295"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR3_fr30_seed42\\client_metrics.csv",
+   "sha256": "35467d34e5e90b87dbce254b2b30470a8f7b523da71d8d44c8ac72adb29d118e"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR3_fr30_seed42\\global_metrics.csv",
+   "sha256": "11d4381d0282f5ea6b16ae2d7fe7c4e0f1798e0067c4654780f461da462b194f"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR3_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR3_fr30_seed42\\run_config.json",
+   "sha256": "820f479023ce5a6d71adb34e88ed5d21542fc5690a53accd735ce2fef2df6feb"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR4_fr30_seed42\\client_metrics.csv",
+   "sha256": "1480bf87f90a12e7d1775ebbc10123ec19904f901f7e780bb13bbfc141a28c03"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR4_fr30_seed42\\global_metrics.csv",
+   "sha256": "e843f7865839a062a044ba6b080c5e52b69550ed1e859b602cda4228097fb1c6"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR4_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_iid_FR4_fr30_seed42\\run_config.json",
+   "sha256": "0aa3986669fffd8d955d86a727f691a7e1295dbff434d7cd67c620c347c3f36b"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR1_fr30_seed42\\client_metrics.csv",
+   "sha256": "bdeae7a685632630b8a52a5250ad004b6fb26870711d18c0b6ffc6ffc9c58738"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR1_fr30_seed42\\global_metrics.csv",
+   "sha256": "f1632eaa9dbfff0043821e928746d9ac68c258a476e1a16b8a3cf91735db8c74"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR1_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR1_fr30_seed42\\run_config.json",
+   "sha256": "871968c19425275cea170d9eab213e10a71f8c0b4413d3638f8d165b1ed4e684"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR2_fr30_seed42\\client_metrics.csv",
+   "sha256": "426ac8b2119fbc882f69fdcd6a843ae7ec1ce99953b2741c41aef5cd208c69fa"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR2_fr30_seed42\\global_metrics.csv",
+   "sha256": "2340acb0ab6582504a2c22b72356e6b4c225726c6463c258824796def709061d"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR2_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR2_fr30_seed42\\run_config.json",
+   "sha256": "2c0f84e212f040d70bb4d744d528469521c1642d657067fb601b89804f027b5b"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR3_fr30_seed42\\client_metrics.csv",
+   "sha256": "9dd61109305227dca5776a83549757631f99df5fbb4658d17cc57ffad82b9b03"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR3_fr30_seed42\\global_metrics.csv",
+   "sha256": "f8709d6031354b7505ecd0300ba1cd34c28008bd109132bbdb6c8e30e3028542"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR3_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR3_fr30_seed42\\run_config.json",
+   "sha256": "e8b55f63a5b5bbf1c6f0459bcbb373075debd70818239bc7b56fa69f567226aa"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR4_fr30_seed42\\client_metrics.csv",
+   "sha256": "edede611434461557c801b037bbe0968db58d03b19952210a8c7e98fbdebb85f"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR4_fr30_seed42\\global_metrics.csv",
+   "sha256": "7c71b9ab125b4746899f63c184a7262477911365ba481c73701dcb22dfc23d35"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR4_fr30_seed42\\removals.csv",
+   "sha256": "1c48edb7158a39c29b95c9b43a93ab4b658e96a06b8dda2b7e02ba83ea2c4b36"
+  },
+  {
+   "path": "results\\review2_07_passive_fr30_seed42\\passive_mnist_noniid_FR4_fr30_seed42\\run_config.json",
+   "sha256": "4499d02359440b92732f00add3bb288ddcf614aad6a48997acf8beeceaa2755d"
+  },
+  {
+   "path": "results\\review3_00_analysis_seed42\\metrics_scaling_and_std_checks\\analysis.json",
+   "sha256": "610d176eb326643388a1368933fef2084cc9809c5a269313f72ba637ce43f03c"
+  },
+  {
+   "path": "results\\review3_00b_lin_validation_seed42\\lin_mnist_iid_dwa_eta0p3\\global_metrics.csv",
+   "sha256": "9c5e3ef8c86a7c1d881eacd42320115460849030cc49589701450ac628b53da9"
+  },
+  {
+   "path": "results\\review3_00b_lin_validation_seed42\\lin_mnist_iid_dwa_eta1p0\\global_metrics.csv",
+   "sha256": "3eb4ad934077c089850bac69a21b6183f20a822addae21892de7145b0134329d"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "540c7ae49b2c2947e03ec7aa8ae80ef963b4a732b887387d5f158085ba0daae5"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "b4b6b762a2afa65cd373a21770221ca592847cb3d2af6511a2f52141a82c2dd5"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "3f2291e7f73172eedaf37df740b58e97d27047c36997777b08a2a2a01813c749"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "7b7710e573d4dd25a90cfb251ede2e6bbeb5d93cd182936cc8001ce1cb0b3cf2"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "76636d8766375f6d5ba21937c6a233fc90dffaea5bd0028421df70ee5ee7f6da"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "fffdf982fcbaf7b3c7d83291920dbd2afc1df0e6091653a5dae42c562d67d731"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "73bda5988ba2e52f8fe49cefeb240c7dd2b3ba9f368d8bbeed13aeda30b14199"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "45a4b9e4b315ce248bce4b40a97b8a6147140a63806bff1f54f0bbb7a854a0d8"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "283121bd624570ee574a40ef60520c5cb49afbcacd6ad2a7abbda5bb802e62d5"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "b608da42d8899285571f397553b34413de0ee39b6a27d2330275f55f01eaf756"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "d74880cb36bca50f1f075628a5d346b5e2d724fa88b193605105fac92e9881ab"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "e61c13cfe551fadb08d0da911a2e04baea1a8c3a48b5bc1b99ff9cd646042932"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "de950c28e98d85d64c5905c5086ca9fa721917f401c5c0de12dfea431ec86149"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "f32989913c0d3b5df0f6f7ca159b3d5ab75345f085e5fefa4fcbb1b0cd4667de"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "966c6e75c8569f45c8f818121c2992d1970604c7fd8caaddfcfe68144760879c"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "4b649ea75341e7969510d3c0d8fd2226d5f3f0d3e36ed442c9abeafc8ec844fe"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "5191299c854ffcd59260192402da529561613b7ee374ef969118dac05e458b91"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "50d93a5a7f2751267b168f1d7ea6b1e3784f48cd77b1db6736c148e1428a42cf"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "3e053996acd16b91b27d37433b62d79eaf90adfc34057e5e852e9a76303ef673"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "c806fbb9fa469febea2c7b8777eff386d8e4e8103848c85356d221a5912bb182"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "ec9f78239f7c01c50ccac6b2b2f109fca85de2daa92e50b67494e94b4ec1f825"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "85b0d7ece33ecf063b8d371bf51fe0dd28ba4a2d944918c1e420f13a69c916a0"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "85b0572459f8ce3d912bec415e6a9f974cb6157b6c19a35e922355c62a3c213f"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "a809217149869b21f1988d673eb68d2d8b485054b7b35eb5f320bf195c9a1c0b"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "ac3779063f2896ded93c099431313a1866ea31eb26be60b09f8010869840c36f"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "ba599ed1589e47e1a40ce1e046cee7f9c71fba34bbde9d8a92d88b64a80f19ea"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "39d208a84800c9bf5f789c5096835b900e69894d15271dce28277ced67e2cbb9"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "75c0d896073fd13086a427e71b35bbe56edb16c2561cdfbf5de63906be804b1a"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "5c9476697fc325dc3979b517a7f1285569891cecc213afdfd0e3a6f6a7e7ed57"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "627e511331bd18c28f24edb2c2d2b2b1c4e4a151d96bd979395e764e27a4bdb3"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "bb8c9c57ae1e1dc6d997f4ed0d24a76498ffdb9a852c6bb5e50317e2313d9ed1"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "fa8bdd60b816db2f4ac2f9bfd4bfa125a517e0e9f50f587c324bd676ab41e673"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "edf01039442b0eadafb1f0164113d1ade0d5d8c86e3090d8c0a2c8f9321e0752"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "210b780aa5dada22474e1192f29bdac43c41196db0308015d410620470593e62"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "b58b34e4697900b92391819388fdf3d70a870ac9ef86cab58286a1a3e4354074"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "e9d83029126fa443e60ac890afe28a3c209fa94cfbe1da4e439a0459a9610604"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "0c68c3b59912fd2f7432385bd68114a255f804d50771b736e0bd7e50618f96f7"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "3f1a1ba53eae9b1fc228a76b0af24bba0ea8a7d6958e709cc04d78d10d0c9af1"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "174e23ffe0c594ddff16cab7d1cbdea5f9eb0cfd319f599f9e96a336a252efd2"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "2b0c2702dc410d313258539d1ba7231533d27752057c39ae85b53d9b25478fce"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "0f59cf453cfabefb515572b68c83894ba9bbe28a54bdaa677f5c9eb942873b70"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR1_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "e2a6cae6a83f703d8802de72f88a5f010f421986e9a83d26e775513641dba98b"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "65644532d86a0a05a001a1f4b50e5f3538d2eaab57e6eb7c4b9b61d326608c28"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "6053bf000b92a04e8cd8c196dc26eaa92626276bdd03157c4d6e11d01a2277ca"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR2_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "d7db6339790fd76f226ac5aa3992e469f40667f64a30ad2d2bd7bb8edbcc652a"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "6c83184e51c6a386cd90b140a0ef5937cc59bce23cef47a54f4c63f583af9141"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "102ff20e42156fab031237044722fa9fac25313103290f51bf3cd4b37171b97e"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "3711c4aa43555fee6c8c973e2b9c9b985141d4ca86637e57640468505d004276"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "0bceaab8fb8d2e2396175290b3c18e6bb488afc6cc08463ef7765af5bf4131dd"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "f21a8ebecb8ef706f2e6ab01734910418744afc52ddf60aae8d6404303d11c54"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "4b3525f12b7684fceaaa3934232bc3e834da0bf9d316584aa6def2941824c548"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "ce65326e07838d023ad0b070b5082443cad80a886162949a4e4e6fbb96c78d5b"
+  },
+  {
+   "path": "results\\review3_01_perturbation_control_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p0_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "8c8309cd020c7c515d76867a6dd85b71a416c33f72293a7eff774d6929565e16"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_no_memory_fr40\\client_metrics.csv",
+   "sha256": "e47c41b41aa4ceab352ee3bb1a8e8b511b9b9103e784133cea93d2cb87b713a0"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_no_memory_fr40\\global_metrics.csv",
+   "sha256": "8307c1a7a63e3f7cdd0f036c4ffe08abf2c24954394cfa0044022d79298c5e57"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_no_memory_fr40\\run_config.json",
+   "sha256": "dc4c80ed855c08730032350b36cb43a92beb633999e5cc2aa379f65c595923b0"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_norm_only_fr40\\client_metrics.csv",
+   "sha256": "6b373da2663c2dbfb8901f877dd7db01dc2e6353bad2755faa0ef85a64376ea9"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_norm_only_fr40\\global_metrics.csv",
+   "sha256": "6bd05300d85850853ac8ffbd9157aadac681c87106f5f4982cb004898cea260c"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_norm_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_norm_only_fr40\\run_config.json",
+   "sha256": "cbfa9421d49a68eb522d4c5ac78a1b18babccab6f8bef9c62d9436359179fce5"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_profile_only_fr40\\client_metrics.csv",
+   "sha256": "d326954d2ecd71e00e4c27642f3f0e334effb0bd19aa574cf51760bf1770e68b"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_profile_only_fr40\\global_metrics.csv",
+   "sha256": "eb2f5f906a03f41b2e9822061cd86207680d0f9e3bc90f44b4223934ac585f93"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_profile_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_profile_only_fr40\\run_config.json",
+   "sha256": "899196295d71270993ec705eb3988818097d125875d2076e857a0e67a08f9776"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "e47c41b41aa4ceab352ee3bb1a8e8b511b9b9103e784133cea93d2cb87b713a0"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "db25c6bc0dedc4cd1efcb516a98b7be698d6d6bae1e3247e60cf9ee7c73cb4df"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_sendback_only_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR1_sendback_only_fr40\\run_config.json",
+   "sha256": "c770995dea1e6d8694f00fb818264e7dd0d553bdae05ef82eaa4dc84d2fe1171"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_no_memory_fr40\\client_metrics.csv",
+   "sha256": "6c4e079f812d18c251f46eaae85af4d310a5bc540d1f20fb445f6e20e6a1e038"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_no_memory_fr40\\global_metrics.csv",
+   "sha256": "8cca258f694eb315ba94bef156febffea8ddb45977ffb3b89ba152bc407ac08f"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_no_memory_fr40\\run_config.json",
+   "sha256": "41ce4c3de4f9d2615ce6e55b09b1e801a86f07dfb279bdb3bb27fd114390bccb"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_norm_only_fr40\\client_metrics.csv",
+   "sha256": "6cd9d2f3dc3b40bd2c933030c4dc69242630c247ab2bdb4cf942b9c7800b31b3"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_norm_only_fr40\\global_metrics.csv",
+   "sha256": "16008f076c02964cf310adc267727d62596a9a9c8d1675def349d598627948bf"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_norm_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_norm_only_fr40\\run_config.json",
+   "sha256": "045790b522a899be4c36bb2936dc067bced3ffba75c948cd98968e977422a362"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_profile_only_fr40\\client_metrics.csv",
+   "sha256": "89ce6dbcb56c41ac9c0b887e301c8bff8581ae552e961e10e4ed464a9405cfe7"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_profile_only_fr40\\global_metrics.csv",
+   "sha256": "3a37b9c1d6f36fac2e6f560326b203cc915af65e26b4ad7628ff24e01042a3a2"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_profile_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_profile_only_fr40\\run_config.json",
+   "sha256": "fe7ecac81842a7a3c6b92b89eb533a6d2ed4e0e9b807d77fbedad866452dd92d"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "912f4499ed5b52aceb07843f73caa408b19c3d6d2dfb3c4a1e9567af09a2d857"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "931c2a0c1b61de05a3812bde93e3a6ad21bed481c3c52729d1c2820e97207bdf"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_sendback_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR2_sendback_only_fr40\\run_config.json",
+   "sha256": "655add36cf26faef9b4043df837d7226eaf4b9fdf4fe41e53f50703783666906"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_no_memory_fr40\\client_metrics.csv",
+   "sha256": "6606eb3a96f033ca17dd9974aa393d51c3d87ef8a60d46f60c8652e3da2e5727"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_no_memory_fr40\\global_metrics.csv",
+   "sha256": "42f657cd7f455c5e882a6a20d8d6ae27d96aec68a135d225f50eacbb57d2a844"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_no_memory_fr40\\run_config.json",
+   "sha256": "f9fbd0986783dadbea3c7e34d62b23b12967f9c09877376418ddb35b2c8b2a4c"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_norm_only_fr40\\client_metrics.csv",
+   "sha256": "6606eb3a96f033ca17dd9974aa393d51c3d87ef8a60d46f60c8652e3da2e5727"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_norm_only_fr40\\global_metrics.csv",
+   "sha256": "7eb3a5f375abefa1c0e84cecff26298077800bbd88fa2cd3dca712c4f9a13dbe"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_norm_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_norm_only_fr40\\run_config.json",
+   "sha256": "4c5a8c08382de7788f1b70cecff089a4bac90501c986a599bda7a7c9189ae513"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_profile_only_fr40\\client_metrics.csv",
+   "sha256": "6a85ec195919e1fceb38c379251ff2c32ffb5fc97e9973e34ec4a14623a92255"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_profile_only_fr40\\global_metrics.csv",
+   "sha256": "b5a081ffa54d00f664138b560b940495eaddaa9247b6ff40d3696d307b9d70d6"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_profile_only_fr40\\removals.csv",
+   "sha256": "5829454af59b3fd38ca348664544be61749764c00d33f3ff11fb4ef5145d23d5"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_profile_only_fr40\\run_config.json",
+   "sha256": "e913bdae862c56ebfac12b922a7fa96e12c5d96d975a4088d496b7c026976993"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "a14c997ae725e6818ce1e35079ba00f046a208c9b622d63659ab701abb25d71e"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "7c4959e1fd35b67d69dcf336922e7211a1bc0738525cc0fc32d64ad776fdcf99"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_sendback_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR3_sendback_only_fr40\\run_config.json",
+   "sha256": "5d4b780d4aa6439cf6f8e3dff07f7c822ea5adcf312a18b3c1765ea836dff5a1"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_no_memory_fr40\\client_metrics.csv",
+   "sha256": "459521c186563b6b268320c51c2205124ce668562c6119ea45c958ad7870ee40"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_no_memory_fr40\\global_metrics.csv",
+   "sha256": "ed20860f27582849fc256c12e6a32ac6f97e6e1fd81d03b20c04c2aaee9c91a6"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_no_memory_fr40\\run_config.json",
+   "sha256": "c47ee3d5be304e97e581eb795c2f37a5212e82844c63f51465b42a19f01efae5"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_norm_only_fr40\\client_metrics.csv",
+   "sha256": "459521c186563b6b268320c51c2205124ce668562c6119ea45c958ad7870ee40"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_norm_only_fr40\\global_metrics.csv",
+   "sha256": "9cb70509e49a22e947cc4c2a3942b7d161b3e0937c1fe65442d7f850072be9c4"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_norm_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_norm_only_fr40\\run_config.json",
+   "sha256": "970a1556dbfbdd7975f741a8d8cf3ebd9a71f01a53bcb1828a9e25cd49eede28"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_profile_only_fr40\\client_metrics.csv",
+   "sha256": "56b2f665f670f15faebc56f706f7062e003bdd9dea0975f1f6ddc3bb0e0bea23"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_profile_only_fr40\\global_metrics.csv",
+   "sha256": "db69a26f74d12a2548e77a73faa4a05f8eff72608c30b9c58cbc9179bb469bb9"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_profile_only_fr40\\removals.csv",
+   "sha256": "7ef6ef54ded69857db3e9393b8b795da71fc7db31dfe7c3039ee2e6b08e9c749"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_profile_only_fr40\\run_config.json",
+   "sha256": "d1abbbe98865ab8196c1b6617614605343306d454b992b8b1d6a8674c605ac94"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "7149c462457bfdbd53e5d77311ed7bb07b5782ba7dd0dafecb27c26f80d9a9c9"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "7f41efb0b5f048529958dc40f10b41ea249a08eff24988761fd94fa8c190f042"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_sendback_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_iid_FR4_sendback_only_fr40\\run_config.json",
+   "sha256": "0093bd56cfc77b941ee66566379276d2ec78ffa174703ef690cb60913a1af6ed"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_no_memory_fr40\\client_metrics.csv",
+   "sha256": "37dbc4ed653fb5ef905c83daeffd8100bec42b3e520baafcb4056f0ccd46e999"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_no_memory_fr40\\global_metrics.csv",
+   "sha256": "7ac4c31953762f4f309daffa42e0ac084637b7866d135f13dc192f3b63e11ead"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_no_memory_fr40\\run_config.json",
+   "sha256": "8183037ac3ed2015db7ab20ffb08374e06f4a52f1da68849edd6f4e86f93f57d"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_norm_only_fr40\\client_metrics.csv",
+   "sha256": "eaaf2e131ed00f2fd20d1e4a200fcfdd49701e2502d1500c9021e57bc3f47ff3"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_norm_only_fr40\\global_metrics.csv",
+   "sha256": "d374d33f002ca34d7e0dac46421d4470ca0e3c71cbf1f10a7e8f19061cf5a0a0"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_norm_only_fr40\\removals.csv",
+   "sha256": "27d9f5fd0ec58659ca0481bc80f4b6ec5ed3e278b31f3e1c47ac879a0c3e6d6a"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_norm_only_fr40\\run_config.json",
+   "sha256": "3fb8a202c7aa5fa7537ae0a35063f4541a7b6e7c23820ac4fd33463adf833457"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_profile_only_fr40\\client_metrics.csv",
+   "sha256": "b2e7f8a0cb5f26d93f7da8a4b28e4b6db289254c2028ae94c623b8e8997fc0a1"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_profile_only_fr40\\global_metrics.csv",
+   "sha256": "eb68f3cb4811ff6990aba2cb1040271a5affe7692b4037f3d1c0522e549345b5"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_profile_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_profile_only_fr40\\run_config.json",
+   "sha256": "019f390b82b53d6a413a3cac004b26a1a9db2749f362f8390979f59769a9fddb"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "37dbc4ed653fb5ef905c83daeffd8100bec42b3e520baafcb4056f0ccd46e999"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "afea179a0c25831ef6bb507cf450d20a8f98384ad62c24c6d9b170c2a661eae4"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_sendback_only_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR1_sendback_only_fr40\\run_config.json",
+   "sha256": "7cc4fba67bf1702be48060a1d64d9ca105f137b78d6213503e984dd269a70636"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_no_memory_fr40\\client_metrics.csv",
+   "sha256": "42ee963a88443524c3217af1cbcb6c30b636d248063dc08b9a8f59dfbc32d8d4"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_no_memory_fr40\\global_metrics.csv",
+   "sha256": "56ccde0e23faec98f3a2257610a2e46851a2d4d2f3ad9264bf4faba574f59761"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_no_memory_fr40\\run_config.json",
+   "sha256": "2c8e0bb1f87ea2c9b2ae7ec35c775a58d799180f87f17d3e6e0005296ec7c65c"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_norm_only_fr40\\client_metrics.csv",
+   "sha256": "8f490eff18e1a2d3f956fc2408dd522e51a6035c4dc56a8729b0ad20af559f34"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_norm_only_fr40\\global_metrics.csv",
+   "sha256": "5cfb5213cff2c6f48d69ad89e6beeead2de43452ab5654994a37b56180285d00"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_norm_only_fr40\\removals.csv",
+   "sha256": "2c9646869c5fe6cefa74969675c0aff6e1fba1abf4321254eee9e4edbc83f96e"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_norm_only_fr40\\run_config.json",
+   "sha256": "0af7842045ba91065df99d54a49c472865a9a3993ebff74070e83dceabf527a7"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_profile_only_fr40\\client_metrics.csv",
+   "sha256": "50c3be8da0f8c5003fc7eadbc44e246ce67eaf43f29cc844cd68585a5c59f907"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_profile_only_fr40\\global_metrics.csv",
+   "sha256": "e8bf4aabfa664d01772214ad6d1e4d3bc9e213a4fd1d5fb48611556cced9b2f9"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_profile_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_profile_only_fr40\\run_config.json",
+   "sha256": "a3a7dd66b226f6314744ad7af360f81c04967e31c417d9ac00d0fc34f0a829d7"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "1cd14af566182e9f9516546ed5098af5fe7bccd11f71d57226a06116ddb29ff6"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "235f91465225280bc71f0e000fd067c077b5d3bd02c562afdb24d907c57f239e"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_sendback_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR2_sendback_only_fr40\\run_config.json",
+   "sha256": "bd54470f561a61457baffbbee17625458af1735ea35803b0ae0b8d93823bdd41"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_no_memory_fr40\\client_metrics.csv",
+   "sha256": "20a2c1d6b23906b0b0608762f412a7cac6767ac5e67b374b15b3c6a29ddf3357"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_no_memory_fr40\\global_metrics.csv",
+   "sha256": "1b989594662d8061f7a6ed15ab987d4021c31bf71c219be2bfda35e7a8716c46"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_no_memory_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_no_memory_fr40\\run_config.json",
+   "sha256": "e24b6aa7694253a5a1f79b4bbe74255af5e607539b47647d2608b84ee82ec5b2"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_norm_only_fr40\\client_metrics.csv",
+   "sha256": "d3e7e96fd9c3c5c9984c9672eeaf0a75d5dd2129982dadbecada16657c684259"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_norm_only_fr40\\global_metrics.csv",
+   "sha256": "b0fee6f25161cc17e51b27c9889cdbe35cc4b0c5f95c99fd00e5c2253cd2998e"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_norm_only_fr40\\removals.csv",
+   "sha256": "26dad389d229e9189acdca88defaf65526a5cc1bcab6a0c477b9ac578c0c5a2d"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_norm_only_fr40\\run_config.json",
+   "sha256": "1988253a1b9115fb0aff29e093457287a22051033d02341d9d4540450e944146"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_profile_only_fr40\\client_metrics.csv",
+   "sha256": "d630b5c55991aab537be5b139d601fbf55f5ce3698c933e4746224f07d59aa02"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_profile_only_fr40\\global_metrics.csv",
+   "sha256": "35598f1adc269cc86ddb1a10a2f51f517fa325a917141d1c61bf580a81b01bc1"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_profile_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_profile_only_fr40\\run_config.json",
+   "sha256": "144cb7ed582da5bc13284474d713615f8e342533d74aa28b96c59066411a5ddc"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "d630b5c55991aab537be5b139d601fbf55f5ce3698c933e4746224f07d59aa02"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "980672e171bef8a0f71269d76098f8b173c1f00bce6f0a1899409d72f4737ca4"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_sendback_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR3_sendback_only_fr40\\run_config.json",
+   "sha256": "b4a8b18f159a0b5728f4294f703aca6f4f8afa7d87e8ff1546a9e0359904d8ea"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_no_memory_fr40\\client_metrics.csv",
+   "sha256": "22271aef325e2a916f19d78cf2dc2b638c88ef774ed7fd25742d7112a3edbe2a"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_no_memory_fr40\\global_metrics.csv",
+   "sha256": "40e0898878f5da9a833576e84d03b50ed7db96e85b2636d4659f63fd28da1263"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_no_memory_fr40\\run_config.json",
+   "sha256": "b7bf2bea2461c083629b7e6874119688a416804568cf2daf746f586e3acb9473"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_norm_only_fr40\\client_metrics.csv",
+   "sha256": "e4fed5229054e50a5deb1c15df202f6cafb4843bec9efcf955c218d096ed5209"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_norm_only_fr40\\global_metrics.csv",
+   "sha256": "2612619443142e2bf1eefe5a3215aa6b6ba14d4597b7a8e12a6c1dfc907936f9"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_norm_only_fr40\\removals.csv",
+   "sha256": "14eb51d114707140f80a4e69958d2c7b588fec7d74b0ab45ab3b4df7bbccc900"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_norm_only_fr40\\run_config.json",
+   "sha256": "0e756a0771f53a8b4ff63ab2e9ff120a6aecf80e467b351fc924c5a359fbc1ef"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_profile_only_fr40\\client_metrics.csv",
+   "sha256": "567b2c7e23f6544bf57c02207b4ebc18b5d4db518710077b9090b3c7d66fc6b6"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_profile_only_fr40\\global_metrics.csv",
+   "sha256": "b3c83fcfce7dc5519bad06701506c1ff760e1e0299890978db76847b0fef034a"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_profile_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_profile_only_fr40\\run_config.json",
+   "sha256": "9a9ec89bb2c2de300c1436c47318e71f6a88e40fe9cbf1f826a3967c215d937f"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "472b2cd057ed9a55388e26afe23d29ef527928c7952e1d23b8ee8a5c21d8f8e5"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "174466da9b2f29b06d9724d307cb3023cd0989060b2888ddc92ea9d8cb8933b8"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_sendback_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\cifar10_noniid_FR4_sendback_only_fr40\\run_config.json",
+   "sha256": "e4527073d7f7e509546d1b7a78b6a352d02a4e7473b2f82944ccdf96fe7c9550"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_no_memory_fr40\\client_metrics.csv",
+   "sha256": "083d6b7091a932f65275599f5e6198135eff03bb523bfa3321c641cfeb14e219"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_no_memory_fr40\\global_metrics.csv",
+   "sha256": "c54b482322700ed4e8cb829a716b4688f67f379735dbb32312c1199bb8235e04"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_no_memory_fr40\\run_config.json",
+   "sha256": "73e669b5c8665a2e11b2e68c1fb39af3ca85b01c271006f0014dc30665b0c096"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_norm_only_fr40\\client_metrics.csv",
+   "sha256": "083d6b7091a932f65275599f5e6198135eff03bb523bfa3321c641cfeb14e219"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_norm_only_fr40\\global_metrics.csv",
+   "sha256": "7798472bbb3d16fb5537995abbac197100d44b51409862524ef9e2b1c550ee3a"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_norm_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_norm_only_fr40\\run_config.json",
+   "sha256": "c9214b34800f09d31b2bff7036948e9d8b49c5f6c32fa664f86db0694f070f4f"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_profile_only_fr40\\client_metrics.csv",
+   "sha256": "083d6b7091a932f65275599f5e6198135eff03bb523bfa3321c641cfeb14e219"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_profile_only_fr40\\global_metrics.csv",
+   "sha256": "1fbb8809cfdaed1bd32b64a6d8c1a22fbe41b6f1062fec2267ca5e1b3ee5a572"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_profile_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_profile_only_fr40\\run_config.json",
+   "sha256": "20bc053e54be2f543c9b7d19b604f4726cfe897bb745e4ac4f6dc07109ea5cee"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "083d6b7091a932f65275599f5e6198135eff03bb523bfa3321c641cfeb14e219"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "8715a17fe45d416281c3ecb2235efd2d97dd942bd24cc206efc01659f0e2b1a3"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_sendback_only_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR1_sendback_only_fr40\\run_config.json",
+   "sha256": "03f93cca882126ccec56dacd9163ddc4814663b6a9bc7a869754b3d304612768"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_no_memory_fr40\\client_metrics.csv",
+   "sha256": "89129e875ef7660a6afaf613943867f53ad359d221cabf47b4204d5b7ea8a5de"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_no_memory_fr40\\global_metrics.csv",
+   "sha256": "2e8e974a24cb647d48fb80ed44ce9f1ea9789fdec7269bae40b88dd72f2ca286"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_no_memory_fr40\\run_config.json",
+   "sha256": "8d77292dd34721ed9d5377071c20dc3f43186d5a86e89f18e0b37e1fda936700"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_norm_only_fr40\\client_metrics.csv",
+   "sha256": "256898b95b72ba88c336d1f42f7af7ee88247fab62b06a85b097ee777acf56f0"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_norm_only_fr40\\global_metrics.csv",
+   "sha256": "2ff6c4f7b1fea2e0144a655acb6a0999f0d49403eec03d5c27518e1f7e628fa8"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_norm_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_norm_only_fr40\\run_config.json",
+   "sha256": "5d8f92d8466276966e0f4ef4d9b970645efe900e4d71ff80d2ea126dcee0e3db"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_profile_only_fr40\\client_metrics.csv",
+   "sha256": "89129e875ef7660a6afaf613943867f53ad359d221cabf47b4204d5b7ea8a5de"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_profile_only_fr40\\global_metrics.csv",
+   "sha256": "34e210d9fca5ebc94b965ae7ce0c3e3fdb9c080f9e43f2d081e81ff7c5b8114e"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_profile_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_profile_only_fr40\\run_config.json",
+   "sha256": "8db8db7590b286e3c37fec3bc31c295d71dfdc8196f7f0f6b80be120e476a480"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "a78fd2df579de2ec6ea2c950aa4b82f20e179e6e01039bd4b986b532874cc95e"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "58549cfc225002b07035f3836c0478b84b70190e710d58d077dd1193009c8593"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_sendback_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR2_sendback_only_fr40\\run_config.json",
+   "sha256": "a380e67db03da8794b5ccab57961374e44e1ea2195879ef3db3f52bad84b91ea"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_no_memory_fr40\\client_metrics.csv",
+   "sha256": "0c96e7074f0ad3e187dc9f3e5c421646d4239cc15304239514d9bfa6b58d502e"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_no_memory_fr40\\global_metrics.csv",
+   "sha256": "94ea6c887adbb488ed6e3e067482691517b9388f065e290865355b02ec7559ed"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_no_memory_fr40\\run_config.json",
+   "sha256": "62245fa1ab34428f3293dd26436a6a561ab34f2ab840aaa1b95a7ef27afb2697"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_norm_only_fr40\\client_metrics.csv",
+   "sha256": "b4cb4b33dc8c27a1981ec6832c075c324a9855a793a2a5f1036830f17633160b"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_norm_only_fr40\\global_metrics.csv",
+   "sha256": "41b81d61c007bd699c330d8204f6c9c6baf8753c69054605cb804bfee94ad168"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_norm_only_fr40\\removals.csv",
+   "sha256": "bdcf465db268edae54df13251dae854e6a17806f8d3c06e1a1142fa9aa56a091"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_norm_only_fr40\\run_config.json",
+   "sha256": "7eff0a61f5cc4350a5c0a91595ff6356b5a9ca8642328f8354ec75c1fd98bfa0"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_profile_only_fr40\\client_metrics.csv",
+   "sha256": "0c96e7074f0ad3e187dc9f3e5c421646d4239cc15304239514d9bfa6b58d502e"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_profile_only_fr40\\global_metrics.csv",
+   "sha256": "1dbb5d53f3abf17ed6b29952d30e600eaf78e93d3a68c81f4b2eb9a2db9c36af"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_profile_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_profile_only_fr40\\run_config.json",
+   "sha256": "4f7872a9d7bf6055f93b7aebffb4b48e987423449d9291c9ec8063e14bff5b95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "966406d8a49c4febd7d178f78ecd89fcb41d09bcdab48a60be78cf4f3410141d"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "7d5a0d8058d9f4fc5aef49e500532774ea9eb30ebafabc5ee09322afa73e8e4c"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_sendback_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR3_sendback_only_fr40\\run_config.json",
+   "sha256": "f42f25b26b6e06b24662a90f281685a9306ad0e17a472bc2f945de00e6f4d85a"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_no_memory_fr40\\client_metrics.csv",
+   "sha256": "be5c9c776cc7968ab5e2c3184328eadb048d0c042ab7bf05f908da5558e933b5"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_no_memory_fr40\\global_metrics.csv",
+   "sha256": "affabba47afa93c383ff70b6e2b6745802b556d170fa27ab0e7cf2a26e63726e"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_no_memory_fr40\\run_config.json",
+   "sha256": "6ec0a2cef29b447855572120a4b90a47b047a817b2750ad9f19b7b798333e5b6"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_norm_only_fr40\\client_metrics.csv",
+   "sha256": "ad371de7220881735525e0d63991f47d21d0558a787b0ee7f91099bf42cf5fc4"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_norm_only_fr40\\global_metrics.csv",
+   "sha256": "5a5ffdb164440079568c5d32f0fc63835c2c182f1ed0fde436c18bfc8cd69ac4"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_norm_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_norm_only_fr40\\run_config.json",
+   "sha256": "016a4d42dcfd139ab9a8a8e55c615683c4e055c2319a5436b14f36e0ae8b0bd3"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_profile_only_fr40\\client_metrics.csv",
+   "sha256": "826b6dabc1943184f4ab194ba1ce88d7b987776a6299c49a1a6fb08b7865788f"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_profile_only_fr40\\global_metrics.csv",
+   "sha256": "5eedcbcbe1fbc87a0bd81afe5895f98d83af9b4d0488bc62f47917562a7c3ceb"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_profile_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_profile_only_fr40\\run_config.json",
+   "sha256": "30a5cb7e582309772b3b8ea512e3dd9261a42220a6d3c4b18da91facc4724469"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "620d32d02a801a34d8decb2496a0a41f7e5857a865f0b84ea29e33176ed6ccf9"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "6744e7640025a38d89512c8377b176be45d8ba833cbebde4fafaaa8c9b0b9376"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_sendback_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_iid_FR4_sendback_only_fr40\\run_config.json",
+   "sha256": "4433f395ef3cdb55092277ef9658aefb770150172e3d628833c4963c78e40e4c"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_no_memory_fr40\\client_metrics.csv",
+   "sha256": "28e7087c8f7b7d464c6075fa0e278f6cb9b16a624975d216d30be1efaea2b8d8"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_no_memory_fr40\\global_metrics.csv",
+   "sha256": "39254b33a3c9373a2a7f591188bee72d2306fe0fe1b4c4561b37805f78132581"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_no_memory_fr40\\run_config.json",
+   "sha256": "928ccc8b55c742261b4b2f5ac37637a4956a7b3ef39897e602cc6bb0caa272e7"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_norm_only_fr40\\client_metrics.csv",
+   "sha256": "22755d1105c3264cfbcdb522c76fa320e96a85be8d14d42b3626ad609232fae8"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_norm_only_fr40\\global_metrics.csv",
+   "sha256": "03741da913dbcaae7df267ad8755b9f43d9e417f0bb138217cfbd1829885a983"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_norm_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_norm_only_fr40\\run_config.json",
+   "sha256": "43ac12e5ea42e72a605dd4e723444e623df63f38e81ccbd0bab8fbb129bdf5c7"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_profile_only_fr40\\client_metrics.csv",
+   "sha256": "7b829230b6394f72584253d39507f3765d85526d22542c0a242ca8b223971810"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_profile_only_fr40\\global_metrics.csv",
+   "sha256": "dae6862a33b07bb59b11aa92560f134d6461f26c5de083c5ab075d817f7f42ce"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_profile_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_profile_only_fr40\\run_config.json",
+   "sha256": "51eb165a17b598c70f7bd04e5afe4ff20dce7c556f898925dfa4c7b580814820"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "28e7087c8f7b7d464c6075fa0e278f6cb9b16a624975d216d30be1efaea2b8d8"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "c4cec2e9eb70810468c88add763a9eb78c32638b79c3baa75ce84cfd87e14268"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_sendback_only_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR1_sendback_only_fr40\\run_config.json",
+   "sha256": "fbcbbeeed920723ddfed2e5f0255bb154a42fd134c412b5f2d202fb12416e8b7"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_no_memory_fr40\\client_metrics.csv",
+   "sha256": "680e7bbfe2be2aad428bb296db6bb17ec7af47c01e7367c7b0c1a4314dc70782"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_no_memory_fr40\\global_metrics.csv",
+   "sha256": "af98b0f705c2e3f0bf292461b7cefcf3ae22e86d2e099776a4cf02aa0ab88d56"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_no_memory_fr40\\run_config.json",
+   "sha256": "b2fbb338f2d56b750033a6c9c5b93e9d156a87875636950a527d460620b52966"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_norm_only_fr40\\client_metrics.csv",
+   "sha256": "71d474b1d99bd32d491968beac3be5a2353251281d11fef82517f368faa75d98"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_norm_only_fr40\\global_metrics.csv",
+   "sha256": "5e04e03c2f29141e636c87f04cd248580d319ed8b7a45f16f4d054376e76ae7e"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_norm_only_fr40\\removals.csv",
+   "sha256": "77d3e9a18eb4bbe96b15462d9396fe71ae20acbaf78b70bac382fa0565a00e0b"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_norm_only_fr40\\run_config.json",
+   "sha256": "5a7950a651ce606ff3014a283c45f0ffdfc70c80535cfdc44ecbc3c308599210"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_profile_only_fr40\\client_metrics.csv",
+   "sha256": "39aa32203ddbae64aa24684b0eb3c269868e99228bb784e15e5391f103603134"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_profile_only_fr40\\global_metrics.csv",
+   "sha256": "31c607e66cf2175ef5978f38931dd27e453d021e3ec1d2a8a3dd9a5c6fb73d97"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_profile_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_profile_only_fr40\\run_config.json",
+   "sha256": "24ca394ac3d0cc93280a52987e1fcc1ff932d1b73c7b687e087e5ccc958dbef9"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "57d7b6e421ae0eda7416bbdde3d600a4880bfa5463b911bfffdad0c6c58c247f"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "8f962fb2088a0520a882fd0cc89af3db9e042a6c49f6e588ec5108858b6e3f08"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_sendback_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR2_sendback_only_fr40\\run_config.json",
+   "sha256": "2c2611adb500e961ac12c32af3d41e95aa82f01293e6010d1206bf123e4e1684"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_no_memory_fr40\\client_metrics.csv",
+   "sha256": "113cc27c0f5faa659e76dfcf44c7e10b895071d157aff38e0490aafc1b60d4c2"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_no_memory_fr40\\global_metrics.csv",
+   "sha256": "f707c25c06fcfdc2896eb7ac54a2e9135cee2759fc523de629b77f34803f1953"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_no_memory_fr40\\run_config.json",
+   "sha256": "4fb41399bb75ca89f463bcfdb881929cbd058fb599ff92c7356c36b96aab05dd"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_norm_only_fr40\\client_metrics.csv",
+   "sha256": "1616ad96c9887e7211edd3f5d7c5321417972a740f3205f270c67c526e8a453f"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_norm_only_fr40\\global_metrics.csv",
+   "sha256": "db86d429218ca70166a83748a77607c2f3d06a5df4b5b423506b0267b2023e5d"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_norm_only_fr40\\removals.csv",
+   "sha256": "ff4b75247353b9bda77c37c0d9dc41137f96b4a4df628aa1e18c0facc2bc5346"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_norm_only_fr40\\run_config.json",
+   "sha256": "c5fea98e213c8f80401bc1822989a531c107668fee42c6233bd85cbc1df98dfd"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_profile_only_fr40\\client_metrics.csv",
+   "sha256": "f2997ec013906ae3d971e1da4ec50ae5897e6556cad072c508df0f8209ba12ea"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_profile_only_fr40\\global_metrics.csv",
+   "sha256": "5a4cd0b747466bd30091e3029e7f9a2c261a1a16bfca4e3d92e840ad40fd53a8"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_profile_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_profile_only_fr40\\run_config.json",
+   "sha256": "a9866ba71ec747534e8a102f9f606df6dbda35dc78a868f89bd2a43447980465"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "9f4762dc58f6b65ab4f226c1b40cf8aa6864437e9fff182bc21c5d0d0da6af38"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "100fe2dbbadf6e4f5b31fcfb62521936802f067b3eca250897e799c4ddbf114f"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_sendback_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR3_sendback_only_fr40\\run_config.json",
+   "sha256": "ae69a3b12a3eab23897d4d6bb7190188fa8c86d14a2a70f4690a03cd6400ab28"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_no_memory_fr40\\client_metrics.csv",
+   "sha256": "9c1d81a4a618cb71ff7294958ba4f9469733c4cf74d962d2b761da536137be80"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_no_memory_fr40\\global_metrics.csv",
+   "sha256": "ec7236bad3a778d4fb9e74ecaca601ee9e70ac6562d2aa269cbf8915090f3802"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_no_memory_fr40\\removals.csv",
+   "sha256": "ec8af7648a2a1782693d455dadc5a62d8f510aac8f395c1d994d440f8eb5f485"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_no_memory_fr40\\run_config.json",
+   "sha256": "74e1a2f49879b9e52f996018e6e3e6006b04fe1b8be9b3c2ed26ed0b26a74cdf"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_norm_only_fr40\\client_metrics.csv",
+   "sha256": "89b25bf42da88cbf2d1963c5325236d22da4ba586dfc555bcaea78238e29c110"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_norm_only_fr40\\global_metrics.csv",
+   "sha256": "f008dec6a9fc774838e4497d93c8b849994065b2858fdc658bf16abb77874513"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_norm_only_fr40\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_norm_only_fr40\\run_config.json",
+   "sha256": "925e19ab282a81904c8a7ed0c2254c7e92be881e7dc376e9e9e0ab19b1e40f5c"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_profile_only_fr40\\client_metrics.csv",
+   "sha256": "f8acb4c59a3b0e0d273e30968a599b9a868fc41d4b6c8d03a034e0245a85fae7"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_profile_only_fr40\\global_metrics.csv",
+   "sha256": "b77497326b7dfc01fde0a499034ed834315f8a06a2126c8d4bfbc596587880a5"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_profile_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_profile_only_fr40\\run_config.json",
+   "sha256": "58aa7ca9109bd815a8ea8c47892437110b6f86729cf0671996a7dfc07b5bae71"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_sendback_only_fr40\\client_metrics.csv",
+   "sha256": "f8acb4c59a3b0e0d273e30968a599b9a868fc41d4b6c8d03a034e0245a85fae7"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_sendback_only_fr40\\global_metrics.csv",
+   "sha256": "982fe63c0e8d91660a3270b59a6e956b78a2c8aeb6b2a14b4ab03d2193e29577"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_sendback_only_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_02_components_seed42\\mnist_noniid_FR4_sendback_only_fr40\\run_config.json",
+   "sha256": "fd6b963f40c534bd48b03cf975cb392187c3a35b7c8b51ab636094c09a2f2571"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_iid_MixedFR_combined_fr40\\client_metrics.csv",
+   "sha256": "3e1bb5c331d592a595aae89c642f2d8e189f8e598888709f11c8fa6d98903032"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_iid_MixedFR_combined_fr40\\global_metrics.csv",
+   "sha256": "05f9b082cf47566313fb28dcb70613f647586b0fc28e71e77338206a7d22db5e"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_iid_MixedFR_combined_fr40\\removals.csv",
+   "sha256": "e1c29f344e7c44b8a8e3b98f4df3bdf6a4a69d87939916c2e32352a7d632ffdc"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_iid_MixedFR_combined_fr40\\run_config.json",
+   "sha256": "8fa7c63c90fe5672db1b3118ae7832d317ec3b6a19993cfb0e56eea84cb39b4a"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_iid_OracleNormMatchedFR4_combined_fr40\\client_metrics.csv",
+   "sha256": "8ca82414b532c72365bda08a02b224cc61216fa3d1fcf06c1f0893cb8675e916"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_iid_OracleNormMatchedFR4_combined_fr40\\global_metrics.csv",
+   "sha256": "0808b713752d732224a0be4f8d69e7cfebc18179a00147209f064150ab264d81"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_iid_OracleNormMatchedFR4_combined_fr40\\removals.csv",
+   "sha256": "713abfce8b115b231cbc6baaaec270365247f3856f397009131e3dd50625f470"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_iid_OracleNormMatchedFR4_combined_fr40\\run_config.json",
+   "sha256": "7bae6bd745d380ab2da9c814083caa499c86f36f6e9b73062435b5466d79b5b7"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_noniid_MixedFR_combined_fr40\\client_metrics.csv",
+   "sha256": "17c1033661dd44392f1d0bf41d6b7462b5f272a3c0e6960a3c5fc6a9c84893c5"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_noniid_MixedFR_combined_fr40\\global_metrics.csv",
+   "sha256": "a01b0784da183049d1d4d8f6326d5b233032b41034f6bbb51f68db36013717c3"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_noniid_MixedFR_combined_fr40\\removals.csv",
+   "sha256": "8825f668072b6d8955ba792cc5824c77a4091f2d18e658413ae1901312c1c5f2"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_noniid_MixedFR_combined_fr40\\run_config.json",
+   "sha256": "d9feb331cb465359eb80d19eed7423f9411631e8c64cbbf5db3c88d7129a603e"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_noniid_OracleNormMatchedFR4_combined_fr40\\client_metrics.csv",
+   "sha256": "f6ede66b2e3943537e71875bffb0b602c657d743a349e074cc832847e0ae1122"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_noniid_OracleNormMatchedFR4_combined_fr40\\global_metrics.csv",
+   "sha256": "ce900b4c09c142b446e0cd932e437fa82ae917a3dfe8f77f652fb4f6c5765d5f"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_noniid_OracleNormMatchedFR4_combined_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\cifar10_noniid_OracleNormMatchedFR4_combined_fr40\\run_config.json",
+   "sha256": "79a1ddc346d04070e02b629bb2dceba24df01bfb851f0c22a5524719c5b563d8"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_iid_MixedFR_combined_fr40\\client_metrics.csv",
+   "sha256": "cc66047b7b50d02c91f6ab1edfe298c53714dee4b8d5f164858bd00608554cb6"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_iid_MixedFR_combined_fr40\\global_metrics.csv",
+   "sha256": "0042ae816d5141da322a26f9923aba38013dc0653662446c5757439ff9cb5c0a"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_iid_MixedFR_combined_fr40\\removals.csv",
+   "sha256": "c727392167b8a3910700f35790d1839edcb80ec35214f1322b3a5d871f441c7e"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_iid_MixedFR_combined_fr40\\run_config.json",
+   "sha256": "b55d72786171b2cd4d15e9e07cab51f884c976dd3e64136c38504ac29ad55031"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_iid_OracleNormMatchedFR4_combined_fr40\\client_metrics.csv",
+   "sha256": "ba53ba2ac61ee8fa274767123dd014f82f822cd2a87cc8800149bed71b2cc353"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_iid_OracleNormMatchedFR4_combined_fr40\\global_metrics.csv",
+   "sha256": "d4a4a9974b6d9471e4807b1f4c257b5bc074b360d190df33899d69a57465f298"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_iid_OracleNormMatchedFR4_combined_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_iid_OracleNormMatchedFR4_combined_fr40\\run_config.json",
+   "sha256": "2ab7805e7d0e32a389d02c00c4b636f74ca0a40e088be58d14a17fd2b80f11bf"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_noniid_MixedFR_combined_fr40\\client_metrics.csv",
+   "sha256": "452cbac797efbffb3914025d1a0c81f6da0a4f5f921dbc5ce535e78fb832bb4f"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_noniid_MixedFR_combined_fr40\\global_metrics.csv",
+   "sha256": "8ce941ebfe68430ef3fe55e74e5e28264f0befcf2103e9390c370f44126d0c9e"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_noniid_MixedFR_combined_fr40\\removals.csv",
+   "sha256": "c727392167b8a3910700f35790d1839edcb80ec35214f1322b3a5d871f441c7e"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_noniid_MixedFR_combined_fr40\\run_config.json",
+   "sha256": "c7b2d4414dc73a3e5f9d3967fcd350a3e937f6917e22b7ea5867a329461e6b60"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_noniid_OracleNormMatchedFR4_combined_fr40\\client_metrics.csv",
+   "sha256": "f497c8730ad29f8a1c30c696ae9c92c8155868c56005c42ff65e45ba70fc8f88"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_noniid_OracleNormMatchedFR4_combined_fr40\\global_metrics.csv",
+   "sha256": "6c3f52e6e1310193874dacfadf49a069d67a7a27e16d3042bd164a0ea488f0fd"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_noniid_OracleNormMatchedFR4_combined_fr40\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_03_attacks_seed42\\mnist_noniid_OracleNormMatchedFR4_combined_fr40\\run_config.json",
+   "sha256": "1042fb69acfe4034bf1bf72114f3b450ea8c6c52b3b062fc3de9cc5e5a4787fb"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr0_dirichlet_alpha0p1\\client_metrics.csv",
+   "sha256": "6fc5cea5d9a22288ee263b78b76479240730d130017d4ecbb2936484afb763f5"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr0_dirichlet_alpha0p1\\global_metrics.csv",
+   "sha256": "25b7a049575885a6a6d242fd604633f4c9e48c5e3fdd839ff14013f08e13accb"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr0_dirichlet_alpha0p1\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr0_dirichlet_alpha0p1\\run_config.json",
+   "sha256": "23265eb23f093c9ecb64d40d2c4d5a29481d4b23ba8313f9203acd5b8e7acb4a"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr0_dirichlet_alpha1p0\\client_metrics.csv",
+   "sha256": "47809aeb879c18afcad95460124898563496b23b5fbcb38436a2a7e0eab2a3bf"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr0_dirichlet_alpha1p0\\global_metrics.csv",
+   "sha256": "7d96ed5d362664b095f935ba9378066bf9df39bbce21283ec48bdf97fa1c1a66"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr0_dirichlet_alpha1p0\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr0_dirichlet_alpha1p0\\run_config.json",
+   "sha256": "69acc93555a5def7ae1d38cdb1e8383eabe9c8f1b42b881bba2359f3ba28e9a1"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr40_dirichlet_alpha0p1\\client_metrics.csv",
+   "sha256": "4fa5d297c755de03a0d2b58c9bede8100ab1ce33388765847dc46a05f39081c6"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr40_dirichlet_alpha0p1\\global_metrics.csv",
+   "sha256": "115e83750507452660ea887c8ba8eca90b2876ed0b859626be768a80451b6f71"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr40_dirichlet_alpha0p1\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr40_dirichlet_alpha0p1\\run_config.json",
+   "sha256": "a85fac4f26dc6954cf7bfab494fab70a353be367efafceac513ccf0fdba1855a"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr40_dirichlet_alpha1p0\\client_metrics.csv",
+   "sha256": "c8b4d597be41be406460dbd9b5ff901475b338130345996dc84d0e9fd2cf138f"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr40_dirichlet_alpha1p0\\global_metrics.csv",
+   "sha256": "586c16e5544ef09a9f58609da3bd423a9cb562dd61523d059dba6670eca42bbd"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr40_dirichlet_alpha1p0\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR3_combined_fr40_dirichlet_alpha1p0\\run_config.json",
+   "sha256": "bb1ec43e7c2980ec8bd87fba0fe45991825d9d291b0bfcca5f9747ee21acfa09"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR4_combined_fr40_dirichlet_alpha0p1\\client_metrics.csv",
+   "sha256": "c8e30c8ed986f3b24f41d82f6322c1d3b70f6e2414c8126ea66698cd68c7c972"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR4_combined_fr40_dirichlet_alpha0p1\\global_metrics.csv",
+   "sha256": "b0eb44d7a783f9ca4f00fd1cb86872c36f6a0bde517730ace8b2be9e6c16c176"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR4_combined_fr40_dirichlet_alpha0p1\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR4_combined_fr40_dirichlet_alpha0p1\\run_config.json",
+   "sha256": "bab98a9fa78d775b2e991c5fe70f352eadda9899b8cdbda7a58278394a29d349"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR4_combined_fr40_dirichlet_alpha1p0\\client_metrics.csv",
+   "sha256": "ff7711eddf7f141d05d3f70258d3b8d30c8864bce286efc46db15ccdaf06f2ff"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR4_combined_fr40_dirichlet_alpha1p0\\global_metrics.csv",
+   "sha256": "2f645c5a8e771f50534865640d329461cc31d81bab9dd98d105fdeb8cebba4e2"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR4_combined_fr40_dirichlet_alpha1p0\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\cifar10_noniid_FR4_combined_fr40_dirichlet_alpha1p0\\run_config.json",
+   "sha256": "af1062b19a27654176e1945ea215dae0ce7da71c9845050b02434d77c4f39624"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr0_dirichlet_alpha0p1\\client_metrics.csv",
+   "sha256": "a3de80a5a88f1ec7d542a2c4180066009147f32eeea250d60cd1c5234f6ad0af"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr0_dirichlet_alpha0p1\\global_metrics.csv",
+   "sha256": "1fd3a7bf97841f0cb41f0d337c12ae404bbc7c3d25ab362d326f5b2954a07188"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr0_dirichlet_alpha0p1\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr0_dirichlet_alpha0p1\\run_config.json",
+   "sha256": "04ecef53259e3d9addeef22d43578371a34da8b9cca3eda26a3499748d1006f9"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr0_dirichlet_alpha1p0\\client_metrics.csv",
+   "sha256": "db5f695ad25bb309b833cf4358c43a73a48e36a05c2d51c7815352718d515aa8"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr0_dirichlet_alpha1p0\\global_metrics.csv",
+   "sha256": "56d2d26a9e0c6423696ab72f6b405ec46d66e0fdc724f54aebdbe5e688e06d39"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr0_dirichlet_alpha1p0\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr0_dirichlet_alpha1p0\\run_config.json",
+   "sha256": "e1e13939461651053daf3398d26375a676fa3488f282a7e1cef09ad36dd5df9d"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr40_dirichlet_alpha0p1\\client_metrics.csv",
+   "sha256": "ea98deeae4904f1f2fdceb7382c1ffbc2b1926c510e1f5e6df20f4f27fd6a1f3"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr40_dirichlet_alpha0p1\\global_metrics.csv",
+   "sha256": "62c70f2e1020e00bd44007e9af69f9d72275d3befa2994b4eafe63be7127188f"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr40_dirichlet_alpha0p1\\removals.csv",
+   "sha256": "d37f015bcfbf475b797ca35eba5544693f6cc236ccd39dcdcdba00ec8758629b"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr40_dirichlet_alpha0p1\\run_config.json",
+   "sha256": "4a2ab79e8a830aacd2921168977bb759ebb881d50858ae60aeedbf21e9224ba5"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr40_dirichlet_alpha1p0\\client_metrics.csv",
+   "sha256": "aae5951e18dea7275c25f8bcfae52a7904bc5d96807754ea110039d77ca9c49d"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr40_dirichlet_alpha1p0\\global_metrics.csv",
+   "sha256": "15ff52efa014dc95358e262f6c8d98f4d8df477229d337e81ad1cc101e258386"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr40_dirichlet_alpha1p0\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR3_combined_fr40_dirichlet_alpha1p0\\run_config.json",
+   "sha256": "7f8fc86b7df1ea24707a854de17df63357ccf46fc6d7772edb503bd616cffac2"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR4_combined_fr40_dirichlet_alpha0p1\\client_metrics.csv",
+   "sha256": "b8823f43ca665678a04cc3005224ca6613146c9270d59a231314ccf8e81562d6"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR4_combined_fr40_dirichlet_alpha0p1\\global_metrics.csv",
+   "sha256": "6b8c7b28ce28433c20be882f02b3dc874605781209b74cba5620ca186552c51a"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR4_combined_fr40_dirichlet_alpha0p1\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR4_combined_fr40_dirichlet_alpha0p1\\run_config.json",
+   "sha256": "d7befa8a13b11d76e2664c1ad11be814998edbfe2d96e99e65bfe242bc9cbb11"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR4_combined_fr40_dirichlet_alpha1p0\\client_metrics.csv",
+   "sha256": "0255fa51e3111aeac5e6d56e6aeac14a6b362a27735d41161ca6188a0f730634"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR4_combined_fr40_dirichlet_alpha1p0\\global_metrics.csv",
+   "sha256": "5d3476e5ac6b31920d0233b21e2bdd1eeba998f68aa353d20f38ac5314d8c902"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR4_combined_fr40_dirichlet_alpha1p0\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_04_heterogeneity_seed42\\mnist_noniid_FR4_combined_fr40_dirichlet_alpha1p0\\run_config.json",
+   "sha256": "75a44e92f7499ebee7da033d560943b239144605711504c9c9c3fb9a1251beaf"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "79878ca463caee9f67f57ecab0636acea0374be11be86ab4017b91814b7d63a2"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "dccf500e943530f766efa6d14e35d3c4848ace465910e4ce775453d50131bd4e"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "4689e39bb7d17fc793e02b164177ed92e570a3ff7aed28a5200f43987ff68dcf"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "2d143ec5f738ecd02dd2a9c8795a6b743e5752f30f3a8ddb1753945561e8e91f"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "65306680549615ac5012b8c8d461a5c67bb43d08db48ab1325620886ec6ab1bb"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "d73846fccfc2894ba7f7978fea6062397a80073960287b6a19adc0d58aaf4bf9"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "64e847faeb090f339a6a47cee77f631d9d809700186bb3796f7111c8062627c4"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "826e51a9b8e6f79b77658b90ed9157dd7d0a523464baffd98ecdba42a0e4e863"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "c7950bb468d626d853c85ce9b8a308cd41e0ea982810755cc5e5b4c19214ac07"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "d154960462dc10466b9d0507e4778a3eeff7822e4f444aeac8a72a127fa1a4df"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "648304077a649791ffa164271fb7b212cb3defdde99b7c4ee90cad77f1b50c13"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "5fa608b3dea95aa74078605eaa30489ecb2c3911dd4284e2f7e78d31c733043a"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "34f9a88a1439537f58ded50dd4e9d51a908041ceccb7908ad52683e569669a52"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "0d86f4e9d18fee8ea9bcc0adad4a3efd90e5b81c38a5a2b7a09e1f35c068778d"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "d862f99950f765642f313cc959481eb0829d77e9c6175562c650b0464a33882b"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "0b9353524dcaedb19ab35c558dd75545b0d1faa916500b3591535c8d03ef7c50"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "bd3c435c40715f7c71802a68ea42203a34f3367e716c474e3b9ea263fce6c5ed"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "d47325d6c8f8ff35b3d1ebff99c27fb770007f2847d18b9bf568ec204c983045"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "304a196937d5ff6cd09c01c4a1835a717eafe1161810bd58646eff2676520c29"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "18ae7acf42058de87b07c75023f84bce9cfd7efe9c68e0ff25432fa521f5c547"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "6da7551400362c3babb3dc6fa38bfd882b392dd08e11bed32359663774d321d7"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "a65c7932a5d0fd1a4c728360c81852dc4d239b0aa0ccfb1805de71e8b64d7acf"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "1beb448fa1eb04302b8332dbe2eff52a24c44e29ca86a995ebe5992ffeee9c77"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_iid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "301e53c0112e8223214c1e55c28d98fbea96ecf52a187aa9f12f0897e946d765"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "40247d12544cf8b79ad4db15e876895efe0c9c1d015fe441e899b1819e5b8241"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "d0c2881db6fa8d6c98a89265edb38250280d18ed546dbd6979e830aecc0c94d8"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "3fa5a3915614619b29aaf47de0327eb00356e9f14111bc1d1dcf924e9f1ab6de"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "c6b92112f0f87d638df59faf7d7a6d4ba952b94d44b528e485cfe44359dbf315"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "412fe15c3f94d12a3582b1f073e00477fc3b691f1f196e7d6545fac6af3a3d99"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "ee8534bef0b9a70e48fbd86b837531203dfad4b4eaa8353843f54aaeff571b3a"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "738969996413801cad73324862544390fb78b6d4636949d03157d8851104b476"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "96b3c8f5c6196a2ed632f87d8ff3f3f182c6d1fec651ee08764580756424fe0a"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "2aed902f53eeafbb66526549a97163783e9f8445b6aef1eb998d5f18463e8e8a"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "c8cb38896071495528ab285c527ae7b96e6be81cac031d92a014712b0e13ad67"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "12a538d8e8f9f913194cd81de27c6aa841f75956f95efeddbb3566fc9f42c8b4"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "ac80de4cdb3f02fddc5d612e02d1cdf7f6e53fd5ab9b6afe557dbb544dc39fee"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "8f885fa5f315ccef6460328c30f2605c651ecff2cde2be3b2320e436255b5f62"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "cbe8854b71bf23a56795d39545fbfd7ab649fa41e06ea9ef3907f8bc58753fdf"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "211e6796d71526afa4208317c6bb6d3ea5630341460438f18c901d6c7c3e09a3"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "07e4a63a51c39baf36b97327e6cc2ecbecf6fc61466a41bbc90558c931a0a208"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "0390ee8137bf9efbd287473348193cd11718f57e895430f3dd1857d547d6ff62"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "083c5b9e7015b96655e432f56d458e8e8088b02cdf0875cd407c130517d5c967"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "a02dafcd0dcbe6eafd211207f05e7ccad6bc6840679d8d1896dff051eb243150"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "52d6f76491a3a3713cc1dce978f100d8a444ad6a1638e2ced19ee5280d07ef11"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "bd8edcb33da2443cd1a1e6ee848b4f5ee8b0a776332737dbac3df22e071b6607"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "d1eae23c7e454e19cf8512d8925aaee8766f3b408eee458a8e301f582411d629"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "2e9641e59bd3ae83ae5f77ef747c261f980ce9e1fcebe9dfffd5c625e70413bb"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\cifar10_noniid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "51928f8b5bd0189f9c797ef410d22c1fe57d7c1516a58cd69ee224b5887fab49"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "fcef322410e0f851629637e457b26d093a488be40d08a6b3a22b0dfa085319a1"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "47498fc126a0d95f96a1312e29dad51ed0fa95bdf1d75883cc81d0f545ac38ed"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "bb2b094e23fef6e06e921c33c51dc550ffbb5a2d50710553e98a3e94a54b7979"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "7cf85221ab0bd47e233e166e66dde28ddae516912382f656a0965ed4fe0787b1"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "3ed2833ff52131186977434ef8428e49c8eb25fa5ad770f313091f966a5f9695"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "4f19dc36bf247f6406cc79bd437c060c40c46a755ff2df2dd7d24940dd481e97"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "5d9a5731bf03e1164cbd06f92a5d8053079b2800d73f31007b09ad4f26bf6cd3"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "82f9e7b99f3003943d00f634b5cb4007267454201fc8805f353893ca72a0f744"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "e89ea56304186fefb701ce877874b4f11233a7b3c413a7ab108894f68dd4c49c"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "b12eba812ef85635a0ea456c603efa7ed826dc224134349afa5b288ad55fe562"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "b5aa2448cd77079ca38bb58051186f46cd30d7a02861db3b6fbc8d12ab666124"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "81ce0be46feae0b7e4fd44ae47777736f9ada4117bbd549e96b6229b437d52a7"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "67090e70217e02c9503bd14d17b2fde09164775079befd4adb7721d0474b1106"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "ce6b6866120dea5d446aab4892c39bbc7a458ee204421df688beffadb1e3440e"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "9fa07b8c4f90beaec93e59a02ea7bf229e7a829dbd2665aff5bd29cc92b1a8bc"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "65471cd25241111aee57a094a70dd023078ecf428747d70cef0d5a6d409caab0"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "709a5e620f26c4795e6d9a7d7a4f6ca7afedfc9b769be11189ad62291206f839"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "6a2221d75f9cc69c5b5a553d0593a7a8829e7e74ddb9ed249db2bb9387cc681a"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "f94b9b502d3e274f5974ba0678567256cab434f91e1538198398d0dee94c3ddd"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "df3d6ae11a68fa34764085233a278933b41282b87b3fd737d78bc12f5214bfca"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "2e8179ebeac8f128e1b129a97cb2fb8f3804d0dcfe828aa9a11cf653575df0be"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "88452325ddf2c5ee7c3a490a514ba66e2fa5f85d6992f7b33ad7ca504b139dd4"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "63d2f91519efef4e901b1796aacbb416341accdb0bd9c78abc2bfa0dcea1c356"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "f017d6ac2cb9266c300e0272caf11a9cb383ac1d69447980be756acca8ee70c8"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_iid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "022fc6f1cce321e9eb635d8c65888e651c57cf7d1d99a7978c18d4ae082be553"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "3a8d6dce7cb66e3e7955c21b7d1ec1617c092697649d1846446ec59f16b04eaf"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "0d512b1f129682b2c55382e2d94bc092938c1b03555d26cb4f59ba7522d3cfbd"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "ba64df5cb0fd832d02e25d7689b5b7aace5f6f28a3acd10d3d8bc37b6e5fcf61"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "32d77a0302f04c9923a40b3d8c4d3a27d4eee8dda8cc3f9d4c06cbbf99f16240"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "11d9a98036ed7bc31907e2dc01f68487b2c5684709341c1e8ff26c6732f7c4ba"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "6c5314ee019f16322b640c45002064ccd970eda3e755a18f0fd1e5abccb77bb0"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "53b5aff4816b76fd5035000aabd312ff2705523b22ccb0d0e19651f4ed29b4bd"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "08b660d34a54e1f55349871e3812a62db77ef184a3549273922f5aa80603b7c8"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "16673bb9791c4391d05d4068fb05e28e627f4bfedaae155dac1f602778fca987"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "b429cc30851ef65ff6e683ebd598fbf533e51414757c3f652b55c3a8a6b3b65a"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "203b3bca3de083e67d73acaea3a4ad8c3627399c4a3225212a0ec001bd824669"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "abc3e8af529cd9f637f0046632565c97bd72c97df7b1112da9ada1c583f02d32"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR3_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "90fecee73457515e91af339421f9792befbbf644c977ac9fe252d6b032774ed1"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "7ba38f1ed3274592356f59b042aaee443cfcc2ad2608ede1f40d5c02074e594c"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "3741beccdf73c4e444ec463be7a988ec19d7dace9464d873193836d056981b98"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p005_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "b529768408996ae7d0d55597d16fead6ab1e22dfd17c5ce90245f3a0b6aed0ed"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "2693493e27fdd22182ed3fc874f55fcd226707cb814682075eb78096315708f3"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "40d0af9d53004915ae8cd55dc4507c5158fe5e2656991495a24c8c2bceaa6f20"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p01_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "28d8397a0a394eec9f9ce4e60d958eb60357d1e4577a2c276c8fac98638a06ac"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\client_metrics.csv",
+   "sha256": "119916555b4d3838157513fcb4e3ab166ac003b12e27ab184c5e4bca8161c72c"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\global_metrics.csv",
+   "sha256": "3706012490f7cd796295a89021c4a3e75f6e734fb35ad7b4c4f6138542d78aa0"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\removals.csv",
+   "sha256": "88c74e3260b58fac2088d990a03f55b5453d28048e534199ebdfcd84ad790c95"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p02_num_rounds30_unperturbed_challengesFalse\\run_config.json",
+   "sha256": "9982711b5be145556788d7f283c82de4a54b3b2b79615ab99866b5b6dd5ab866"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\client_metrics.csv",
+   "sha256": "e8a70478765577aa56e6677dc0b8cb3843f95ee97db137e9d48b27c9e0fd3054"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\global_metrics.csv",
+   "sha256": "85360694178df3be2711b416d073ccd37cea99982a3e08458a2c0634c8cfa32b"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\removals.csv",
+   "sha256": "54d4667c5a4c923e0dacec849ee7e70611206d96a5a0dc89ed77617d67b07366"
+  },
+  {
+   "path": "results\\review3_05_gamma_sweep_seed42\\mnist_noniid_FR4_combined_fr40_trap_noise_scale0p0_num_rounds30_unperturbed_challengesTrue\\run_config.json",
+   "sha256": "cad65bb588e7cce74a9c4f4f37774e05d2070253a97e6dda450c9c31f136ccc6"
+  }
+ ]
+}

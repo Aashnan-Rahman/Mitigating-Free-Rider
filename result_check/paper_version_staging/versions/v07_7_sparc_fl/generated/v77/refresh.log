@@ -1,0 +1,301 @@
+{
+ "N": {
+  "ordinary_runs": 32,
+  "ordinary_fr_removed": 1120,
+  "ordinary_fr_total": 1120,
+  "ordinary_honest_removed": 0,
+  "ord_wh_max_30": 1.2,
+  "chal_wh_min_30": 11.0,
+  "chal_wh_max_30": 16.571428571428573,
+  "same_round_30": 15,
+  "acc_diff_max_30": 0.6200000000000045,
+  "ord_wh_max_40": 0.7,
+  "chal_wh_min_40": 11.0,
+  "chal_wh_max_40": 18.483333333333334,
+  "same_round_40": 15,
+  "acc_diff_max_40": 0.28000000000000114,
+  "frozen_runs": 16,
+  "frozen_removed": 488,
+  "frozen_complete": 11,
+  "norm_only_runs": 16,
+  "norm_only_removed": 640,
+  "norm_only_complete": 16,
+  "norm_only_honest": 24,
+  "norm_only_honest_runs": 5,
+  "profile_only_runs": 16,
+  "profile_only_removed": 480,
+  "profile_only_complete": 12,
+  "profile_only_honest": 0,
+  "profile_only_honest_runs": 0,
+  "sendback_only_runs": 16,
+  "sendback_only_removed": 160,
+  "sendback_only_complete": 4,
+  "sendback_only_honest": 0,
+  "sendback_only_honest_runs": 0,
+  "no_memory_runs": 16,
+  "no_memory_removed": 600,
+  "no_memory_complete": 15,
+  "no_memory_honest": 0,
+  "no_memory_honest_runs": 0,
+  "arm_runs_total": 64,
+  "attack_runs": 8,
+  "published_completed": 2,
+  "published_total": 8,
+  "hetero_completed": 12,
+  "oracle_settings": 4,
+  "acc_max_shortfall": 0.4999999999999858,
+  "acc_mean_shortfall": 0.08656249999999988,
+  "nodef_max_shortfall": 2.730000000000004,
+  "tot_ordinary": [
+   640,
+   16,
+   0
+  ],
+  "tot_full": [
+   640,
+   16,
+   0
+  ],
+  "tot_frozen": [
+   488,
+   11,
+   0
+  ],
+  "tot_no_memory": [
+   600,
+   15,
+   0
+  ],
+  "tot_norm_only": [
+   640,
+   16,
+   24
+  ],
+  "tot_profile_only": [
+   480,
+   12,
+   0
+  ],
+  "tot_sendback_only": [
+   160,
+   4,
+   0
+  ],
+  "ablation_missed_by_attack": {
+   "ordinary": {},
+   "full": {},
+   "frozen": {
+    "FR4": 3,
+    "FR3": 2
+   },
+   "no_memory": {
+    "FR3": 1
+   },
+   "norm_only": {},
+   "profile_only": {
+    "FR4": 3,
+    "FR3": 1
+   },
+   "sendback_only": {
+    "FR2": 4,
+    "FR3": 4,
+    "FR4": 4
+   }
+  },
+  "ablation_honest_runs": {
+   "ordinary": 0,
+   "full": 0,
+   "frozen": 0,
+   "no_memory": 0,
+   "norm_only": 5,
+   "profile_only": 0,
+   "sendback_only": 0
+  },
+  "scale_feat_100": 0.2885565999992347,
+  "scale_dec_100": 0.029789366672048345,
+  "scale_feat_500": 6.92745073333693,
+  "scale_dec_500": 0.13540130000910722,
+  "scale_feat_1000": 27.92853816668503,
+  "scale_dec_1000": 0.26690843333684217,
+  "scale_feat_exp": 1.9858171923474346,
+  "scale_dec_exp": 0.9523010260073799,
+  "hetero_cells": {
+   "mnist_honest": [
+    [
+     "--",
+     0,
+     98.6
+    ],
+    [
+     "--",
+     0,
+     99.03999999999999
+    ],
+    [
+     "--",
+     0,
+     99.08
+    ]
+   ],
+   "mnist_FR3": [
+    [
+     "39/40",
+     3,
+     98.24000000000001
+    ],
+    [
+     "40/40",
+     0,
+     98.92999999999999
+    ],
+    [
+     "40/40",
+     0,
+     98.83999999999999
+    ]
+   ],
+   "mnist_FR4": [
+    [
+     "0/40",
+     0,
+     98.58
+    ],
+    [
+     "40/40",
+     0,
+     98.98
+    ],
+    [
+     "40/40",
+     0,
+     98.8
+    ]
+   ],
+   "cifar10_honest": [
+    [
+     "--",
+     0,
+     73.19
+    ],
+    [
+     "--",
+     0,
+     77.64
+    ],
+    [
+     "--",
+     0,
+     78.59
+    ]
+   ],
+   "cifar10_FR3": [
+    [
+     "0/40",
+     0,
+     63.839999999999996
+    ],
+    [
+     "40/40",
+     0,
+     74.89
+    ],
+    [
+     "40/40",
+     0,
+     76.3
+    ]
+   ],
+   "cifar10_FR4": [
+    [
+     "0/40",
+     0,
+     68.94
+    ],
+    [
+     "40/40",
+     0,
+     75.14
+    ],
+    [
+     "40/40",
+     0,
+     76.23
+    ]
+   ]
+  },
+  "gamma_same_settings": 7,
+  "inventory_total": 356
+ },
+ "queue": {
+  "review2_01_honest_seed42": {
+   "completed": 4,
+   "total": 4,
+   "state": "completed"
+  },
+  "review2_02_low_share_seed42": {
+   "completed": 48,
+   "total": 48,
+   "state": "completed"
+  },
+  "review2_03_passive_seed42": {
+   "completed": 16,
+   "total": 16,
+   "state": "completed"
+  },
+  "review2_07_passive_fr30_seed42": {
+   "completed": 16,
+   "total": 16,
+   "state": "completed"
+  },
+  "review3_00_analysis_seed42": {
+   "completed": 1,
+   "total": 1,
+   "state": "completed"
+  },
+  "review3_00b_lin_validation_seed42": {
+   "completed": 2,
+   "total": 2,
+   "state": "completed"
+  },
+  "review3_01_perturbation_control_seed42": {
+   "completed": 16,
+   "total": 16,
+   "state": "completed"
+  },
+  "review3_02_components_seed42": {
+   "completed": 64,
+   "total": 64,
+   "state": "completed"
+  },
+  "review2_05_published_attacks_seed42": {
+   "completed": 3,
+   "total": 16,
+   "state": "recovering"
+  },
+  "review3_03_attacks_seed42": {
+   "completed": 8,
+   "total": 8,
+   "state": "completed"
+  },
+  "review3_04_heterogeneity_seed42": {
+   "completed": 12,
+   "total": 12,
+   "state": "completed"
+  },
+  "review3_05_gamma_sweep_seed42": {
+   "completed": 32,
+   "total": 32,
+   "state": "completed"
+  },
+  "review2_04_oracle_seed42": {
+   "completed": 12,
+   "total": 12,
+   "state": "completed"
+  },
+  "review2_06_heldout_multiseed_last": {
+   "completed": 25,
+   "total": 70,
+   "state": "running"
+  }
+ }
+}

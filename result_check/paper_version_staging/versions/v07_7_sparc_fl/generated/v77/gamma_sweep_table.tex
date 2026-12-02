@@ -1,0 +1,15 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Sensitivity of SPARC-FL-C to the challenge strength $\gamma$.}\label{tab:gamma-sweep}
+\begin{tabular}{lll cccc}\toprule
+Dataset & Partition & Attack & $\gamma{=}0$ & $\gamma{=}0.005$ & $\gamma{=}0.01$ & $\gamma{=}0.02$ \\ \midrule
+MNIST & IID & FR3 & \textbf{14} & 40 & 40 & 40 \\
+MNIST & IID & FR4 & \textbf{0} & 40 & 40 & 40 \\
+MNIST & non-IID & FR3 & \textbf{16} & 40 & 40 & 40 \\
+MNIST & non-IID & FR4 & \textbf{0} & 40 & 40 & 40 \\
+CIFAR-10 & IID & FR3 & 40 & 40 & 40 & 40 \\
+CIFAR-10 & IID & FR4 & 40 & 40 & 40 & 40 \\
+CIFAR-10 & non-IID & FR3 & \textbf{0} & \textbf{0} & \textbf{0} & \textbf{0} \\
+CIFAR-10 & non-IID & FR4 & \textbf{0} & \textbf{0} & 40 & 40 \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize 40\% free riders, 30 rounds and one run per setting. Cells give the free riders removed by round 30, the first removal opportunity, out of 40. $\gamma=0.01$ is the setting used everywhere else. $\gamma=0$ sends an unperturbed frozen copy. No honest client was removed in any run. Bold: incomplete removal by round 30.}
+\end{table}

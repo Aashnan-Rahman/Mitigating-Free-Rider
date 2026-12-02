@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,array,enumitem,xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{topsep=2pt,itemsep=1pt,parsep=0pt,leftmargin=1.4em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\definecolor{revgray}{gray}{0.35}
+\newcommand{\reviewer}[1]{\par\smallskip{\color{revgray}\itshape #1}\par\smallskip}
+\newcommand{\where}[1]{\par\textbf{Where:} #1\par}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\begin{document}
+
+Thank you for your detailed and valuable review.
+
+In v7.7, the method was renamed from BaitFL to SPARC-FL (Statistical
+Peer Auditing with Repeated Confirmation). The original design used
+perturbed models to test whether free riders responded differently to a
+challenge. In the 32 matched settings below, auditing ordinary training
+rounds reached the same removals and withheld fewer honest updates.
+The revised name reflects the peer comparisons and repeated
+confirmation used for removal.
+
+\section*{M1. The traps are never shown to matter}
+\reviewer{Run a matched ablation: (a) no traps, same statistics on
+ordinary rounds; (b) norm only; (c) profile only; (d) send-back only;
+(e) without retained certificates. Report recall, false removals and
+completion round for each FR type.}
+
+\textbf{(a) No traps.} SPARC-FL, which uses the same statistics on
+ordinary rounds, was compared with the trap version in all 32 settings
+(both datasets and partitions, FR1--FR4, 30\% and 40\% free riders). Both
+removed all 1,120 free riders and no honest client. Completion rounds were
+identical in 30 settings, and in the other two (CIFAR-10 non-IID FR3)
+SPARC-FL finished earlier, at round 30 instead of 80 at 30\% and at round
+50 instead of 60 at 40\%. Final accuracy differed by at most 0.62
+percentage points. SPARC-FL withheld at most 1.2\% of honest updates,
+against 11.0--18.5\% with traps.
+
+Regarding FR4, subtracting the dispatched model does cancel its direct
+addition, as the review notes. A trap can still enter FR4's history-based
+term. In the matched experiment, perturbation did not improve removals
+over sending the ordinary global model. Two further controls support this. Sending an
+unperturbed frozen copy ($\gamma=0$) removed only 488 of 640 free riders
+and failed on FR3 and FR4 in five settings. In a 30-round sweep of the
+trap strength, $\gamma=0.005$, $0.01$ and $0.02$ removed the same number
+of free riders in seven of eight settings.
+
+The traps were originally kept for a reason beyond detection power. A
+fresh audit model was meant to stop colluding free riders from preparing,
+sharing or replaying responses, so that no client could escape an audit.
+The matched runs did not support this trade. The traps gave no detection
+gain, they discarded 11.0--18.5\% of honest training, and, as point (iv)
+of M2 notes, a perturbed model can itself be recognized by colluders who
+compare what they receive. The paper therefore proposes auditing ordinary
+rounds and keeps the trap design as an ablation (Section IV-E).
+
+\textbf{(b)--(e) Component arms} (64 runs, 40\% free riders, all four
+strategies, both datasets and partitions).
+\begin{itemize}
+\item \emph{Norm only} removed all 640 free riders but also 24 honest
+clients in five non-IID runs, and was slower for FR3 (rounds 80--90 on
+MNIST).
+\item \emph{Profile only} removed no honest client but only 480 of 640
+free riders. It missed FR4 in three of four settings and CIFAR-10 non-IID
+FR3.
+\item \emph{Send-back only} removed exactly the 160 FR1 clients and
+nothing else.
+\item \emph{Without retained certificates} (certificates counted only
+from adjacent cycles) removed 600 of 640 and failed only on CIFAR-10
+non-IID FR3, where certificates arrive in non-adjacent cycles.
+\end{itemize}
+The full detector removed all 640 free riders and no honest client in the
+same trap-version settings. The norm-only variant matched recall in this
+grid and removed 24 honest clients. The combined configuration reached
+the same recall with zero honest removals. The
+single-statistic arms also change nomination and disable send-back, so
+they compare complete variants rather than isolating one decision step,
+and the paper says so.
+
+\where{Section V-F, Tables IV and X, Fig.~5, Appendix Tables A7 (every
+arm, strategy and setting, with completion rounds) and A8.}
+
+\section*{M2. The threat model is too weak}
+\reviewer{Add 5\%, 10\% and 20\% free riders, mixed strategies in one run,
+a norm-matched FR4, Fraboni et al.'s disguised free rider and the adaptive
+attack in S2-WEF. If the cohort rule cannot be relaxed, state in the
+abstract that statistical removal needs at least $\lceil\sqrt n\rceil$
+suspects.}
+
+\textbf{Lower prevalence} (48 runs). At 10\% and 20\% every free rider
+was removed under every strategy, with one honest removal (CIFAR-10
+non-IID FR3 at 10\%). At 5\% only FR1 was removed, through send-back, and
+FR2--FR4 were missed in every setting. The cohort rule was fixed in
+advance and was not relaxed, and the abstract now states that statistical
+removal requires at least ten suspects among 100 clients.
+
+\textbf{Norm-matched FR4.} Each FR4 update was rescaled to the median
+honest norm of the previous round, which gives the attacker oracle
+information. It evaded removal in three of four settings and was removed
+only on CIFAR-10 IID, at round 70. This confirms point (iii) of the
+review, and the paper reports it as a limitation.
+
+\textbf{Mixed strategies} (ten free riders of each type). All 40 were
+removed on CIFAR-10. On MNIST only the ten FR1 clients were removed,
+because a cohort built from different fabrications is too spread out to
+pass the certificates.
+
+\textbf{Fraboni's disguised free rider} was removed completely at round
+30 at both 30\% and 40\% (MNIST non-IID).
+
+\textbf{S2-WEF (scope decision).} The S2-WEF attack is built to evade the
+weight-evolution matrices that WEF-Defense asks clients to upload.
+SPARC-FL never receives these matrices, so in this setting the attack has
+no feature to target, and implementing it would first require the WEF
+client protocol, which the lightweight design deliberately avoids. To
+test the same idea against SPARC-FL's own features, I ran the
+norm-matched FR4 described above, which imitates the honest update norm
+with oracle knowledge. It is the strongest attack in the paper and is
+reported as the main limitation.
+
+\textbf{Collusion.} As explained under M1, SPARC-FL sends every client
+the same model, so colluders cannot identify audit rounds by comparing
+what they receive.
+
+\where{Abstract, Section V-G, Tables XI and XIII, Fig.~6, Section VII.}
+
+\section*{M3. There is no working detection baseline}
+\reviewer{Fix or replace the STD-DAGMM setup (match Lin et al.'s
+configuration) and compare detection, not only time. Add WEF-defense, a
+simple norm or cosine threshold, and ideally FLET or FRIDA where
+feasible. Use the same decision endpoint for all.}
+
+\textbf{STD-DAGMM in Lin et al.'s setting.} I approximated their MNIST
+experiment with one free rider among 100 clients (Table XIV). At global
+learning rate 0.3, STD-DAGMM ranked the free rider first in every round
+and flagged it in all ten rounds. At 1.0 its mean AUROC fell to 0.54 and
+it flagged the free rider in four rounds while flagging about 11 honest
+clients per round. This shows that the implementation can separate the
+responses in at least one approximate setting. The cause of its poor
+result in our main setting has not been identified.
+
+\textbf{Decision endpoint (scope decision).} STD-DAGMM, as published,
+flags responses in each round and defines no removal rule. A comparison
+on permanent removal would need a removal rule of my own design, which
+would no longer be Lin et al.'s method. I therefore report STD-DAGMM on
+its published endpoint (flags and rankings) and SPARC-FL on removals, and
+the paper does not rank the two.
+
+\textbf{Simple thresholds.} A one-round median/MAD norm threshold at 40\%
+flagged no honest client but caught every free rider in only 5 of 16
+settings, because 40\% fabricated norms distort the median and MAD. A
+cosine threshold is being evaluated on the same round-20 responses and
+will be reported in the next version. The paper already notes two
+reasons for caution: FR4 follows the recent global direction, and FR1
+returns a zero update that has no direction.
+
+\textbf{WEF-Defense, FLET and FRIDA (scope decision)} were not
+re-implemented, because each needs information that SPARC-FL does not use: client-uploaded
+weight-evolution matrices, test tasks, or canary training and property
+inference. The paper compares them with SPARC-FL by what they require
+(Appendix Table A1) and makes no claim that SPARC-FL detects better. The paper
+states the checking-time difference against our STD-DAGMM implementation
+and notes that this implementation flagged no free rider in the timed runs.
+
+\where{Section V-H, Tables VII and XIV, Appendix Table A1.}
+
+\section*{M4. The ``lightweight'' claim uses a misleading denominator}
+\reviewer{Report checking time in absolute milliseconds and as a share of
+server-only work. Report wasted client computation as its own cost.
+Explain the CIFAR-10 training gap and the client diagnostic evaluation.
+Add a scaling test (100, 500, 1,000 clients).}
+
+\begin{itemize}
+\item \textbf{Absolute and server-only cost.} Checking averaged 215~ms per
+round on MNIST and 791~ms on CIFAR-10. Against server work alone, this is
+87.8\% and 89.2\% of checking plus aggregation, about seven and eight
+times the cost of aggregation. The share of total computation is still
+given, but only with the explanation that it includes client training,
+and it was removed from the abstract. These runs used the trap version,
+and challenge construction accounts for 1.8 and 18~ms of the totals.
+SPARC-FL omits this step and otherwise runs the same checking code, so
+the paper quotes these times for it. Instrumented runs of SPARC-FL itself
+are being made and will be reported in the next version.
+\item \textbf{Withheld client work} is reported as its own cost for every
+configuration (Table IV). SPARC-FL withholds at most 1.2\% of honest
+updates in the 32 matched settings. The cost is reported as the share of
+honest contributions withheld, which is the quantity the server
+controls.
+\item \textbf{Client diagnostic evaluation} is a simulator-only stage that
+scores fabricated responses for reporting. It is not a detector input and
+is not needed in deployment.
+\item \textbf{CIFAR-10 training gap.} The timing records do not identify
+the cause of the 8.95~s difference, so the paper compares the checking
+stages rather than total round time.
+\item \textbf{Scaling.} For one audit decision on synthetic profiles, the
+leave-one-out features took 0.29, 6.93 and 27.93~s at 100, 500 and 1,000
+clients, close to quadratic growth, while the split and certificates took
+0.03 to 0.27~s. The paper states that larger federations would need a
+sampled peer reference or incremental medians.
+\item ``Lightweight'' is defined once, as measured server computation at
+100 clients with the evaluated architectures.
+\end{itemize}
+
+\where{Section V-D, Tables IV, VII and VIII.}
+
+\section*{M5. Honest-client harm is under-tested}
+\reviewer{Add honest-only runs and $\alpha\in\{0.1,0.5,1.0\}$. Report
+false removals per honest client with a confidence interval across runs.
+Either drop the ``unresolved'' label from outcome reporting or show it has
+a use.}
+
+\textbf{Honest-only runs.} Eight federations without free riders removed no client. The first four cover both datasets with IID partitions and non-IID partitions drawn at $\alpha=0.5$. Four more use non-IID data at
+$\alpha=0.1$ or $1.0$. Under an independent common-risk binomial model,
+the two-sided 95\% interval for any honest removal in a federation would
+be $[0,0.37]$. The settings vary, and this interval illustrates the
+uncertainty from eight trials.
+
+\textbf{Heterogeneity} ($\alpha=0.1$, $0.5$ and $1.0$, all runs complete).
+At $\alpha=1.0$, the trap version removed every FR3 and FR4 free rider on both datasets
+with no honest removal. At $\alpha=0.1$ detection largely failed. On
+MNIST, FR3 was removed (39 of 40) together with three honest clients,
+while MNIST FR4 and both strategies on CIFAR-10 were not removed at all.
+Stronger heterogeneity therefore raised honest removals, as the review
+expected, and also prevented detection. The paper reports both as
+limitations.
+
+\textbf{False removals across runs.} Over three repetitions of the main
+settings, 3 of 6,240 honest client-cases were removed, all under MNIST
+non-IID data at 40\% (Table IX), an observed rate of about 0.048\%.
+A run-level interval for this rate needs more repetitions. Seventy
+further repetitions on held-out data partitions and free-rider
+identities are running now, and the interval will be reported in the
+next version.
+
+\textbf{Unresolved label.} It is no longer used as an outcome. It is
+defined once in Table II, together with the other statuses, and the text
+explains that it does not exclude a client.
+
+\where{Sections V-E and V-G, Tables II, IX and XII.}
+
+\section*{M6. References and positioning}
+Every link was rebuilt from the \texttt{.bib} file and checked in the
+compiled PDF. FLET, WEF-Defense, S2-WEF and FLoomChecker are cited and
+discussed in Section II, together with the information each method
+requires (Appendix Table A1).
+
+\section*{Minor comments}
+\begin{enumerate}
+\item The abstract states the cohort minimum, the non-adaptive threat
+model and the honest responses withheld by SPARC-FL (at most 1.2\%).
+Table IV gives the corresponding result for perturbed audit models
+(11.0--18.5\%).
+\item Client diagnostic evaluation is explained in Section V-D and is not
+needed in deployment.
+\item ``Lightweight'' is defined in Section V-D as measured server
+computation at 100 clients.
+\item The equations and Table I were checked in the compiled PDF.
+\item The caption of Fig.~3(b), and the text that introduces the
+score-geometry figures in the appendix, state that the plotted averages
+differ from the per-slot removal test.
+\item Table II defines each status once, and the text uses only those
+terms.
+\end{enumerate}
+
+\section*{Summary}
+\small
+\begin{tabular}{@{}L{.05\linewidth} L{.45\linewidth} L{.44\linewidth}@{}}
+\toprule
+Point & Done in this version & Comment \\
+\midrule
+M1 & Matched comparison in 32 settings: same removals, less honest work withheld by SPARC-FL. All four component arms. & Stress tests use the trap version, which removed the same free riders as SPARC-FL in every matched setting (scope decision). \\
+M2 & Low prevalence, mixed strategies, oracle norm matching and Fraboni. Cohort minimum in the abstract. & S2-WEF targets client-uploaded features that SPARC-FL does not use (scope decision). Fraboni on the remaining datasets and partitions, 6 runs (next version). \\
+M3 & Median/MAD norm threshold. STD-DAGMM validated in Lin et al.'s setting. & STD-DAGMM reported on its published endpoint (scope decision). Cosine threshold (next version). \\
+M4 & Absolute and server-only cost, withheld work, scaling to 1,000 clients. & Instrumented SPARC-FL runs (next version). The CIFAR-10 training gap cannot be explained from the records. \\
+M5 & Eight honest-only federations, $\alpha=0.1$, $0.5$ and $1.0$. & Run-level interval from 70 held-out repetitions, running now (next version). \\
+M6 & Links rebuilt, closest work added. & \\
+\bottomrule
+\end{tabular}
+\normalsize
+
+Please let me know if there are further things you would like me to address.
+
+\end{document}

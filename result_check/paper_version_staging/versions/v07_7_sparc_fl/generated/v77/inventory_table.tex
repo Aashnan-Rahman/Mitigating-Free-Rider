@@ -1,0 +1,22 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Completed experiment sets.}\label{tab:inventory}
+\begin{tabular}{llcrrl}\toprule
+Set & Config. & FR (\%) & Rep. & Runs & Purpose \\ \midrule
+Detection grid & SPARC-FL & 30, 40 & 1 & 32 & Main result \\
+No defense & FedAvg & 30, 40 & 1 & 32 & Accuracy ref. \\
+Oracle exclusion & FedAvg & 30, 40 & 1 & 8 & Accuracy ref. \\
+Repeated grid & SPARC-FL-C & 30, 40 & 3 & 96 & Repeatability \\
+Honest only & SPARC-FL-C & 0 & 1 & 4 & False removal \\
+Lower prevalence & SPARC-FL-C & 5, 10, 20 & 1 & 48 & Cohort size \\
+Heterogeneity & SPARC-FL-C & 0, 40 & 1 & 12 & Label skew \\
+NM-FR4 and mixed & SPARC-FL-C & 40 & 1 & 8 & Adaptive \\
+Fraboni attack & SPARC-FL-C & 30, 40 & 1 & 2 & Published \\
+Component arms & variants & 40 & 1 & 64 & Ablation \\
+Frozen ($\gamma{=}0$) & variant & 40 & 1 & 16 & Ablation \\
+$\gamma$ sweep & SPARC-FL-C & 40 & 1 & 32 & Sensitivity \\
+STD-DAGMM (Lin) & STD-DAGMM & 1 & 1 & 2 & Baseline \\
+\midrule
+\multicolumn{4}{l}{Completed runs} & 356 & \\
+\bottomrule\end{tabular}
+\par\smallskip\parbox{\columnwidth}{\scriptsize Config.: configuration used by the set (Section~\ref{sec:variant}). Rep.: independent repetitions per setting. All sets use 100 clients and 100 rounds, except the 10-round STD-DAGMM check and the 30-round challenge-strength sweep. Variants modify SPARC-FL-C.}
+\end{table}

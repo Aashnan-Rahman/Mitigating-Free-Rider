@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2pt]{standalone}
+\input{figures/diagram_style.tex}
+\newcommand{\dsm}{\fontsize{9}{10.2}\selectfont\color{black!72}}
+\begin{document}
+\begin{tikzpicture}[
+ box/.style={process,rounded corners=2pt,font=\normalfont\fontsize{10}{11.5}\selectfont,
+   inner sep=4pt},
+ slot/.style={box,text width=1.5cm,minimum height=.95cm},
+ stage/.style={box,text width=2.3cm,minimum height=2.0cm},
+ lab/.style={font=\normalfont\fontsize{8.5}{9.5}\selectfont,text=black!72,inner sep=2pt}]
+
+% Dispatch
+\node[box,text width=1.1cm,minimum height=2.0cm] (global) at (0,0) {Global\\model\\$w_t$};
+\node[slot] (a) at (2.05,.72) {Slot A\\[-1pt]{\fontsize{9}{10}\selectfont $w_t$}};
+\node[slot] (b) at (2.05,-.72) {Slot B\\[-1pt]{\fontsize{9}{10}\selectfont $w_t$}};
+\draw[flow] (global.east)--(a.west);
+\draw[flow] (global.east)--(b.west);
+
+% Statistical path
+\node[stage,anchor=west] (score) at ([xshift=.42cm]a.east|-global) {%
+ Peer scores\\[2pt]{\dsm\ignorespaces norm and profile vs.\ same-slot peers}};
+\node[stage,anchor=west] (cert) at ([xshift=.42cm]score.east) {%
+ Cohort certificate\\[2pt]{\dsm\ignorespaces Otsu split, ${\geq}10$ suspects at $n{=}100$}};
+\node[stage,anchor=west,draw=removal,line width=.7pt] (conf) at ([xshift=.42cm]cert.east) {%
+ \textcolor{removal}{Confirm, then remove}\\[2pt]{\dsm\ignorespaces same statistic on both slots, in two cycles}};
+\draw[flow] (a.east)--(score.west|-a.east);
+\draw[flow] (b.east)--(score.west|-b.east);
+\draw[flow] (score)--(cert);
+\draw[flow] (cert)--(conf);
+
+% Sendback path: exact match, no cohort needed
+\node[box,anchor=north west,minimum height=.6cm,inner sep=3pt] (send)
+ at ([yshift=-.5cm]global.south west) {Sendback: zero update or unchanged model};
+\draw[flow] (b.south)--(b.south|-send.north);
+\draw[flow,rounded corners=3pt] (send.east)-|(conf.south);
+\node[lab,anchor=south] at ($(send.east)!.5!(send.east-|conf.south)$) {two cycles, no cohort needed};
+
+% Dispatch key
+\node[lab,anchor=north west,align=left,text=challenge,inner sep=0pt]
+ at ([yshift=-.22cm]send.south west)
+ {Both slots are ordinary training rounds.};
+\end{tikzpicture}
+\end{document}
