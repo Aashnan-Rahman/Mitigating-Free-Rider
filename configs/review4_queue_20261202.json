@@ -1,0 +1,36 @@
+{
+ "description": "2 Dec 2026: the 25 Nov queue followed by the review4 phase (SPARC-FL timing, cosine threshold, deferred Fraboni settings), which starts after the held-out repetitions.",
+ "plans": [
+  "configs/review2_01_honest_seed42.json",
+  "configs/review2_02_low_share_seed42.json",
+  "configs/review2_03_passive_seed42.json",
+  "configs/review2_07_passive_fr30_seed42.json",
+  "configs/review3_00_analysis_seed42.json",
+  "configs/review3_00b_lin_validation_seed42.json",
+  "configs/review3_01_perturbation_control_seed42.json",
+  "configs/review3_02_components_seed42.json",
+  "configs/review3_03_attacks_seed42.json",
+  "configs/review3_04_heterogeneity_seed42.json",
+  "configs/review3_05_gamma_sweep_seed42.json",
+  "configs/review2_04_oracle_seed42.json",
+  "configs/fedavg_mnist_baseline_seed73_fr30_fr40.json",
+  "configs/fedavg_mnist_baseline_seed43_fr30_fr40.json",
+  "configs/review2_06_heldout_multiseed_last.json",
+  "configs/review4_01_sparcfl_timing_seed42.json",
+  "configs/review4_02_cosine_threshold_seed42.json",
+  "configs/review4_03_fraboni_remaining_seed42.json"
+ ],
+ "primary_seed": 42,
+ "heldout_seeds": [
+  101,
+  103,
+  107,
+  109,
+  113
+ ],
+ "derived_from": "configs/review3_priority_queue_amended_20261125.json",
+ "deferred": [
+  "configs/review2_05_published_attacks_seed42.json"
+ ],
+ "freeze": "Original registered sources/plans unchanged; Block B has separate hashes. Optional WEF reproductions not scheduled."
+}

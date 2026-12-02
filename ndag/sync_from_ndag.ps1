@@ -8,7 +8,9 @@ $logFile = Join-Path $dest 'sync.log'
 $remote = '~/Desktop/AAR/SPARCFL'
 New-Item -ItemType Directory -Force $dest | Out-Null
 $stamp = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
-$remoteCmd = "cd $remote && tar -czf - --exclude='*.pt' --exclude='.runtime' --exclude='*.tmp' --ignore-failed-read TRACKER.md results ndag/state ndag/logs 2>/dev/null"
+# results/*_segment_timing_20261103 are symlinks to ndag's own ndag_*_segment_timing
+# folders (needed by review3_analysis.py); the real folders are copied, so skip the links.
+$remoteCmd = "cd $remote && tar -czf - --exclude='*.pt' --exclude='.runtime' --exclude='*.tmp' --exclude='results/*_segment_timing_20261103' --ignore-failed-read TRACKER.md results ndag/state ndag/logs 2>/dev/null"
 # cmd.exe keeps the binary stream intact between ssh and tar.
 cmd /c "ssh -o BatchMode=yes -o ConnectTimeout=20 antiflipper-gpu `"$remoteCmd`" | tar -xzf - -C `"$dest`""
 $code = $LASTEXITCODE

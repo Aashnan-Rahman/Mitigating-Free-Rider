@@ -1,0 +1,209 @@
+{
+ "workflow": "review4",
+ "job": "cosine",
+ "batch_name": "review4_02_cosine_threshold_seed42",
+ "results_root": "results",
+ "description": "One-round cosine threshold requested by the reviewer (M3): SPARC-FL runs to round 20 in the 16 settings of review2_03 at 40%; cosine to the mean (primary) and coordinate-wise median (secondary) update, lower-tail median/MAD at alpha 0.01, the registered norm-MAD rule on the same responses. Runs stop at round 30, the shortest horizon the v15 configuration accepts.",
+ "defaults": {
+  "methodology_version": "swtcp_v15_4",
+  "dataset": "mnist",
+  "num_clients": 100,
+  "num_rounds": 30,
+  "warmup_rounds": 10,
+  "surveillance_groups": 10,
+  "v15_cycle_rounds": 10,
+  "v15_audit_interval_rounds": 10,
+  "v15_candidate_review_cycles": 2,
+  "v15_candidate_cooldown_audits": 2,
+  "cycle_strong_cycles_for_removal": 2,
+  "cycle_suspect_clean_cycles": 2,
+  "cycle_candidate_clean_cycles": 2,
+  "cycle_reference_probation_cycles": 1,
+  "free_rider_pct": 0.4,
+  "device": "cpu",
+  "save_checkpoints": true,
+  "checkpoint_keep_last": 2,
+  "seed": 42,
+  "num_workers": 0,
+  "local_epochs": 3,
+  "download_data": false
+ },
+ "experiments": [
+  {
+   "id": "cosine_mnist_iid_FR1_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "mnist",
+    "distribution": "iid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR1",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_mnist_iid_FR2_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "mnist",
+    "distribution": "iid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR2",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_mnist_iid_FR3_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "mnist",
+    "distribution": "iid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR3",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_mnist_iid_FR4_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "mnist",
+    "distribution": "iid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR4",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_mnist_noniid_FR1_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "mnist",
+    "distribution": "noniid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR1",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_mnist_noniid_FR2_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "mnist",
+    "distribution": "noniid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR2",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_mnist_noniid_FR3_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "mnist",
+    "distribution": "noniid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR3",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_mnist_noniid_FR4_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "mnist",
+    "distribution": "noniid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR4",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_cifar10_iid_FR1_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "cifar10",
+    "distribution": "iid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR1",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_cifar10_iid_FR2_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "cifar10",
+    "distribution": "iid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR2",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_cifar10_iid_FR3_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "cifar10",
+    "distribution": "iid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR3",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_cifar10_iid_FR4_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "cifar10",
+    "distribution": "iid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR4",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_cifar10_noniid_FR1_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "cifar10",
+    "distribution": "noniid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR1",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_cifar10_noniid_FR2_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "cifar10",
+    "distribution": "noniid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR2",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_cifar10_noniid_FR3_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "cifar10",
+    "distribution": "noniid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR3",
+    "seed": 42
+   }
+  },
+  {
+   "id": "cosine_cifar10_noniid_FR4_fr40_seed42",
+   "variant": "passive",
+   "config": {
+    "dataset": "cifar10",
+    "distribution": "noniid",
+    "free_rider_pct": 0.4,
+    "attack_type": "FR4",
+    "seed": 42
+   }
+  }
+ ]
+}

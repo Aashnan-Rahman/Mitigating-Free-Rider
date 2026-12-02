@@ -200,7 +200,7 @@ if ($Plan) {
         $planConfig = Get-Content -LiteralPath $_ -Raw | ConvertFrom-Json
         if (-not $planConfig.batch_name) { throw "Recovery requires a fixed batch_name in each plan." }
         $workflow = if ($planConfig.workflow) { [string]$planConfig.workflow } else { 'v15_detection' }
-        if ($workflow -notin @('v15_detection', 'fedavg_no_detection', 'review2')) {
+        if ($workflow -notin @('v15_detection', 'fedavg_no_detection', 'review2', 'review4')) {
             throw "Unsupported workflow in recovery queue: $workflow"
         }
         $planResults = if ([IO.Path]::IsPathRooted($planConfig.results_root)) {
@@ -332,7 +332,7 @@ try {
         if (-not (Test-DetectionGate $scheduled.GateBatch $scheduled.GateRun)) {
             throw "Validation gate failed or is incomplete before: $($scheduled.Label)"
         }
-        if ($scheduled.Workflow -eq 'review2') {
+        if ($scheduled.Workflow -in @('review2', 'review4')) {
             if (Test-Path -LiteralPath $scheduled.Batch) {
                 if (Test-BatchComplete (Get-Item -LiteralPath $scheduled.Batch)) {
                     Write-Host "Review batch is complete: $($scheduled.Label)"
@@ -340,7 +340,9 @@ try {
                 }
             }
             Write-Host "Starting/resuming priority review batch: $($scheduled.Label)"
-            & $python (Join-Path $projectRoot 'run_review3_batch.py') --plan $scheduled.Plan
+            # review4 (2 Dec 2026) has its own registration and supervisor; review2/review3 plans are unchanged.
+            $supervisor = if ($scheduled.Workflow -eq 'review4') { 'run_review4_batch.py' } else { 'run_review3_batch.py' }
+            & $python (Join-Path $projectRoot $supervisor) --plan $scheduled.Plan
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             if (Test-Path -LiteralPath (Join-Path $scheduled.Batch 'STOP_REQUESTED')) { exit 0 }
             if (-not (Test-BatchComplete (Get-Item -LiteralPath $scheduled.Batch))) {

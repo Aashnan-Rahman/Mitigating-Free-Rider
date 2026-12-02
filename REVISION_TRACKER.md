@@ -1,7 +1,7 @@
 # SPARC-FL revision tracker
 
-Last updated: 26 November 2026, 19:40 (Asia/Dhaka machine time). Paper is now
-v7.5 (`result_check/paper_version_staging/versions/v07_5_sparc_fl/`).
+Last updated: 1 December 2026 (Asia/Dhaka machine time). Paper is now
+v7.7 (`result_check/paper_version_staging/versions/v07_7_sparc_fl/`).
 This file is the single place to track the response to the v7.1 review: what is
 done, what is running, what is deliberately not done, and roughly when the queue
 finishes. Keep the same file on both branches.
@@ -108,6 +108,40 @@ returned models, at measured server cost below 1 s per round at N = 100.
 
 ## 4. Change log
 
+- **2 Dec 2026: review4 phase registered and scheduled on both PCs**
+  - Covers what the v7.7 response letter says will be in the next version.
+  - **Plans:**
+    - `review4_01_sparcfl_timing_seed42`: 2 instrumented SPARC-FL runs, MNIST and CIFAR-10 non-IID FR3 at 40%, 100 rounds;
+    - `review4_02_cosine_threshold_seed42`: 16 SPARC-FL settings at 40%, run to round 30. Round 20 is scored with a cosine threshold (to the mean update, primary, and to the median update, secondary) at lower-tail MAD α = 0.01. The norm-MAD rule is applied to the same responses.
+    - `review4_03_fraboni_remaining_seed42`: the 6 Fraboni settings of `review2_05` not yet run, with the unchanged engine and a new batch directory.
+  - **Registration:** `configs/review4_registration.json`. New code is `run_review4_batch.py`, `review4_jobs.py`, `segment_timing_review2.py` and `build_review4_plans.py`.
+    - The timing and cosine hooks are added to the engine by an AST transform at load time. No registered file is changed.
+  - **Windows (this PC):**
+    - queue `configs/review4_queue_20261202.json`, set in `active_experiment_schedule.json`. It runs after `review2_06`, which was 25/70 on 2 Dec.
+    - `resume_experiments.ps1` gained a `review4` workflow branch (backup `.bak_20261202`).
+    - Estimated length about 27 h, so finishing around 8–9 Dec.
+  - **ndag PC:**
+    - the files were copied and their hashes verified;
+    - `ndag_runner.py` gained a `review4` kind, and the queue has cosine and Fraboni after the seed-42 phases and timing (exclusive) last (backups `.bak_20261202`);
+    - the runner was restarted;
+    - `STOP` was kept, so it stays paused until the user resumes it.
+  - **Not scheduled (scope decisions in the letter):** the S2-WEF attack, an STD-DAGMM removal endpoint, and the copy-a-trained-update attack.
+- **1 Dec 2026**
+  - Paper v7.7 written in `v07_7_sparc_fl/`. The evidence cutoff is 1 Dec 12:00 UTC.
+  - Every registered phase is included except the held-out repetitions
+    (`review2_06`, 17/70, expected about 7 Dec) and the deferred published
+    attacks (12 runs).
+  - New evidence:
+    - CIFAR-10 IID oracle, so all accuracy cells are filled (max SPARC-FL
+      shortfall 0.50 pp);
+    - the γ sweep as Supplementary Table S8.
+  - The two configurations are now named SPARC-FL (ordinary rounds, the method)
+    and SPARC-FL-C (challenge variant, defined once in Section IV-E). Every table
+    states its configuration.
+  - The text has no semicolons and a moderate tone. The validator enforces the
+    naming and the absence of semicolons.
+  - The response letter is still the v7.5 letter.
+  - ndag: paused by the user on 1 Dec 13:24, 185/515 runs.
 - **27 Nov 2026**
   - Second (internal) review of v7.5 addressed in place, with the evidence cutoff
     unchanged (26 Nov 13:29 UTC, now fixed in `refresh_v75_evidence.py`; same 125

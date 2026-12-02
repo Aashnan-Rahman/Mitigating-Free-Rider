@@ -1,0 +1,19 @@
+{
+ "created_utc": "2026-12-02T12:49:56.333050+00:00",
+ "purpose": "Items the v7.7 response letter states will be reported in the next version: instrumented SPARC-FL timing, a cosine threshold, and the deferred Fraboni settings.",
+ "outcomes_available_at_registration": "none of review4",
+ "cosine_rule": "see review4_jobs.COSINE_RULE",
+ "plan_sha256": {
+  "configs/review4_01_sparcfl_timing_seed42.json": "5664e0bef706f0a718a8670d5ecac546f6fe1ba809b2ccfb30e8918263df1656",
+  "configs/review4_02_cosine_threshold_seed42.json": "73207b109927aeca46a3ba4bd75db582fd1928bb61fdc63505edfa5fdf1db2a0",
+  "configs/review4_03_fraboni_remaining_seed42.json": "f91c6554acbdd40d6cbc21deb51fa135c4c8f8cb062ca68217ff6bcb62366191"
+ },
+ "source_sha256": {
+  "run_review4_batch.py": "d8121a1ec989cca086d8cc4ccd78a19e24a99d7a1a4a2719098a4072acd499af",
+  "review4_jobs.py": "49e0ccfbd9fb69096875e37953efe0b60ac84ad0c4b7323c6ab58ce19e1ab6e9",
+  "segment_timing_review2.py": "c498cdbaed99ac3f28bcd934b69896053301d4fbd29a1be21ec536f4acd99295",
+  "segment_timing.py": "690b0b8cf6f1a94dbff5553badb98740f72317aac469ba40e163d47ec97b6de6",
+  "build_review4_plans.py": "2a1993443ec48b6b11f0ed67de227b4de224519b705ffdc106cbb069932558e5",
+  "review3_analysis.py": "a9798ffe4eb58e5ece873397fcdc012fd834f7d2babbe5f652996565c82f9bd0"
+ }
+}
