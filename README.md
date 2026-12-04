@@ -1,40 +1,24 @@
-# SWT-CP Free-Rider Federated Learning Simulator
+# Free-Rider Detection in Federated Learning
 
-This repository implements the `guidelines.md` specification for Suspicion-Weighted
-Trap Detection with Cumulative Penalty.
+This repository contains federated learning simulations for studying clients that participate without carrying out the expected local training.
 
-## Run
+## SPARC-FL
 
-```powershell
-python run_experiment.py
-```
+SPARC-FL compares client updates with their peers and requires repeated evidence before removing a client. The paper evaluates the detector on MNIST and CIFAR-10 under IID and non-IID data.
 
-Use JSON config files or CLI overrides to run experiment variants:
+- [SPARC-FL manuscript v7.7](https://github.com/Aashnan-Rahman/Mitigating-Free-Rider/blob/v15.4-paper-version/result_check/paper_version_staging/versions/v07_7_sparc_fl/paper_v7_7_all_in_one.pdf)
+- [Paper code and experiment branch](https://github.com/Aashnan-Rahman/Mitigating-Free-Rider/tree/v15.4-paper-version)
+- [Run guide for the paper branch](https://github.com/Aashnan-Rahman/Mitigating-Free-Rider/blob/v15.4-paper-version/RUN_GUIDE.md)
 
-```powershell
-python run_experiment.py --set attack_type='"FR2"' --set free_rider_pct=0.2
-python run_experiment.py --config configs/example.json
-```
+## Earlier SWT-CP simulator
 
-Quick data-flow check:
+The default branch contains the earlier Suspicion-Weighted Trap Detection with Cumulative Penalty simulator. From the repository root, install the dependencies and run the small data-flow check.
 
-```powershell
+```sh
+python -m pip install -r requirements.txt
 python run_experiment.py --smoke
 ```
 
-Or open `experiment_notebook.ipynb` in Jupyter/VS Code and edit the parameters
-in Section 2.
+To run a configuration file, use `python run_experiment.py --config configs/example.json`. The [experiment notebook](./experiment_notebook.ipynb) provides a notebook entry point, and [guidelines.md](./guidelines.md) describes the original simulator.
 
-Outputs are written under `output_dir/run_name/`:
-
-- `trap_matrix.csv`
-- `global_metrics.csv`
-- `client_metrics.csv`
-- `penalty_tracker.csv`
-- `removals.csv`
-- `run_config.json`
-- `detection_summary.csv`
-
-The trap model perturbation is configurable through `trap_noise_scale` and
-`trap_noise_floor`; all detection and attack hyperparameters are centralized in
-`config.py`.
+Each run writes its configuration, global and client metrics, and detection records under `output_dir/run_name/`. Set the output directory and run name in [config.py](./config.py) or in a JSON configuration.
